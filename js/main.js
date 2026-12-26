@@ -1,0 +1,66 @@
+/* Başlanğıc: üst panel, mövzu, dərslərin yüklənməsi, offline, quraşdırma */
+(function () {
+  'use strict';
+  const D = window.D, esc = D.esc, t = D.t;
+  D.THEMES = {
+    sakura: { bg: '#ffeaf4', accent: '#c94a78', ink: '#4a2533', line: '#8c4a62', side: '#b07c55', out: '#f7bfd8', n: 'Sakura', e: '🌸' },
+    night: { bg: '#13203f', accent: '#5fa8ff', ink: '#e6f0ff', line: '#6ea8fe', side: '#2d467a', out: '#0b132b', n: 'Gecə', e: '🌙' },
+    lilac: { bg: '#f3ecff', accent: '#7a4cc2', ink: '#33254f', line: '#6d5796', side: '#a7794f', out: '#dccdf5', n: 'Yasəmən', e: '💜' },
+    mint: { bg: '#e7f8f2', accent: '#2a8f6c', ink: '#173a2e', line: '#2c6f58', side: '#c58c45', out: '#d3efe4', n: 'Nanə', e: '🌿' },
+    persimmon: { bg: '#f3e3c8', accent: '#6b2d0c', ink: '#4a200c', line: '#6b3418', side: '#a86a3a', out: '#fbd0b8', n: 'Payız', e: '🍂' },
+    plum: { bg: '#2a1724', accent: '#ff9dbf', ink: '#ffeaf2', line: '#c47a97', side: '#5d3350', out: '#1b0d17', n: 'Gavalı', e: '🍇' },
+    notebook: { bg: '#fdfcf6', accent: '#3467b1', ink: '#24324a', line: '#5876a3', side: '#b07c55', out: '#e6edf6', n: 'Dəftər', e: '📓' }
+  };
+  const lum = c => { const v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+  D.contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  D.paint = c => { const r = document.documentElement; ['bg', 'accent', 'ink', 'line'].forEach(k => /^#[0-9a-f]{6}$/i.test(c[k]) && r.style.setProperty('--' + k, c[k])); r.toggleAttribute('data-dark', lum(c.bg) < .2); ['side', 'out'].forEach(k => c[k] ? r.style.setProperty('--' + k, c[k]) : r.style.removeProperty('--' + k)); r.style.setProperty('--on-accent', D.contrast('#ffffff', c.accent) >= 3.4 ? '#fff' : '#1c1018'); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = c.accent; };
+  D.colors = () => { const s = D.settings; if (s.theme === 'custom' && s.custom) return s.custom; if (s.theme === 'sakura' && D.site.theme) return { ...D.THEMES.sakura, ...D.site.theme }; return D.THEMES[s.theme] || D.THEMES.sakura; };
+  D.applyTheme = () => { const c = D.colors(); D.paint(c); D.favicon(c); if (D.setBackdrop) D.setBackdrop(); };
+  D.fxPicker = () => `<h3>${t('Hərəkətli fon')}</h3><div class="themes">${Object.entries(D.FX).map(([k, [e, n]]) => `<button data-act="fx" data-id="${k}" style="padding:6px 14px" aria-pressed="${(D.settings.fx || 'auto') === k}">${e} ${t(n)}</button>`).join('')}</div>`;
+  const recolor = () => { const h = D.$('#themebox'); if (h) h.innerHTML = D.themePicker() + D.fxPicker(); if (D.current === 'profile') D.render(true); else D.renderChrome(); };
+  D.acts.fx = b => { D.settings.fx = b.dataset.id; D.saveSettings(); D.setBackdrop(); recolor(); };
+  D.acts.themeMenu = () => D.modal('🎨 ' + t('Saytın rəngi'), '<div id="themebox" class="stack"></div>', { wide: 1 }) && recolor();
+  D.themePicker = () => { const c = D.settings.custom || D.colors(); return `<div class="themes">${Object.entries(D.THEMES).map(([k, v]) => `<button data-act="theme" data-id="${k}" aria-pressed="${D.settings.theme === k}"><i style="background:linear-gradient(135deg,${v.bg} 50%,${v.accent} 50%)"></i>${v.e} ${k === 'sakura' && D.site.theme ? t('Saytın rəngi') : t(v.n)}</button>`).join('')}<button data-act="theme" data-id="custom" aria-pressed="${D.settings.theme === 'custom'}"><i style="background:linear-gradient(135deg,${c.bg} 50%,${c.accent} 50%)"></i>${t('Öz rənglərim')}</button></div>${D.settings.theme === 'custom' ? `<div class="row">${[['bg', t('Fon')], ['accent', t('Əsas rəng')], ['ink', t('Yazı')], ['line', t('Çərçivə')]].map(([k, n]) => `<label class="f" style="align-items:flex-start">${n}<input type="color" data-col="${k}" value="${c[k]}"></label>`).join('')}</div>` : ''}`; };
+  D.acts.theme = b => { if (b.dataset.id === 'custom' && !D.settings.custom) { const { bg, accent, ink, line } = D.colors(); D.settings.custom = { bg, accent, ink, line }; } D.settings.theme = b.dataset.id; if (b.dataset.id !== 'custom') D.settings.day = D.THEMES[b.dataset.id] && lum(D.THEMES[b.dataset.id].bg) > .2 ? b.dataset.id : D.settings.day; D.saveSettings(); D.applyTheme(); recolor(); };
+  document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.col; if (k) { D.settings.custom[k] = e.target.value; D.saveSettings(); D.applyTheme(); } });
+
+  // ---------- üst panel ----------
+  const NAV = [['', 'home', 'Dərslər', '📖'], ['words', 'words', 'Lüğət', '📚'], ['stories', 'stories', 'Hekayələr', '🌙'], ['test', 'test', 'Test', '📝'], ['friends', 'friends', 'Dostlar', '🏆']];
+  const themeE = () => (D.THEMES[D.settings.theme] || { e: '🎨' }).e;
+  // Bildirişlər
+  const ns = Object.assign({ read: [], gone: [], mute: false }, D.store.get('notes', {})), keep = () => { ns.read = ns.read.slice(-300); ns.gone = ns.gone.slice(-300); D.store.set('notes', ns); };
+  D.onEvent('reset', () => { ns.read = []; ns.gone = []; keep(); });
+  D.notes = () => { const a = []; if (D.user) { D.inRequests().forEach(x => a.push({ id: 'req:' + x.id, e: '👋', x: t('{n} sizə dostluq sorğusu göndərib', { n: x.n }), to: 'friends/chat' })); D.unreadFrom().forEach(x => a.push({ id: 'msg:' + x.id, e: '💬', x: t('{n} sizə yazıb', { n: x.n }), to: 'friends/chat' })); D.tasksOpen().forEach(x => a.push({ id: `task:${x.c.id}:${x.lesson}:${x.at || 0}`, e: '📌', x: `${t('Tapşırıq')}: ${D.tr(x.l.title)}`, to: 'lesson/' + encodeURIComponent(x.lesson) })); } const d = D.srs.due().length; if (d) a.push({ id: 'due:' + D.day(), e: '🔁', x: t('{n} sözün təkrar vaxtı çatıb', { n: d }), to: 'words/review' }); return a.filter(n => !ns.gone.includes(n.id)).map(n => ({ ...n, read: ns.read.includes(n.id) })); };
+  D.ping = m => { if (!ns.mute) D.toast(m); };   // səssiz rejimdə ekrana çıxmır
+  const bellBox = () => { const h = D.$('#bellbox'); if (!h) return; const a = D.notes(); h.innerHTML = `<div class="row"><button class="btn soft sm" data-act="note" data-do="mute" aria-pressed="${ns.mute}">${ns.mute ? '🔔 ' + t('Səsi aç') : '🔕 ' + t('Səssizə al')}</button>${a.length ? `<button class="btn soft sm" data-act="note" data-do="readall">✔️ ${t('Hamısı oxundu')}</button><button class="btn soft sm" data-act="note" data-do="delall">🗑️ ${t('Hamısını sil')}</button>` : ''}</div>${ns.mute ? `<p class="muted">${t('Səssizdir: bildirişlər ekrana çıxmır, amma burada qalır. Zənglər yenə gəlir.')}</p>` : ''}${a.map(n => `<div class="item note-i ${n.read ? 'read' : ''}"><button class="grow nt" data-act="note" data-do="open" data-id="${esc(n.id)}" data-to="${esc(n.to)}"><span style="font-size:22px">${n.e}</span> <b>${esc(n.x)}</b></button>${n.read ? '' : `<button class="btn soft sm" data-act="note" data-do="read" data-id="${esc(n.id)}">✔️ ${t('Oxundu')}</button>`}<button class="iconbtn sm" data-act="note" data-do="del" data-id="${esc(n.id)}" aria-label="${t('Bildirişi sil')}">🗑️</button></div>`).join('') || `<p class="empty">${t('Yeni bildiriş yoxdur')} ✨</p>`}`; };
+  D.acts.note = b => { const { do: w, id } = b.dataset, all = D.notes().map(n => n.id); if (w === 'mute') ns.mute = !ns.mute; if (w === 'read' || w === 'open') ns.read.push(id); if (w === 'readall') ns.read.push(...all); if (w === 'del') ns.gone.push(id); if (w === 'delall') ns.gone.push(...all); keep(); if (w === 'open') { D.closeModal(); return D.go(b.dataset.to); } D.renderChrome(); bellBox(); };
+  D.acts.bell = () => { D.modal('🔔 ' + t('Bildirişlər'), '<div id="bellbox" class="stack s"></div>'); bellBox(); };
+  D.acts.contact = () => D.toast('✦ ' + t('Bu sayt {a} tərəfindən {b}-cı ildə yaradılıb.', { a: D.cfg.creator, b: D.cfg.year }));
+  const LANG = () => D.cfg.languages.length > 1 ? `<button class="iconbtn" data-act="lang" style="font-weight:700;font-size:.85rem" aria-label="${t('Saytın dili')}">${D.settings.lang.toUpperCase()}</button>` : '';
+  D.renderChrome = () => {
+    const dark = document.documentElement.hasAttribute('data-dark'), s = D.site, title = s.title || D.cfg.title, n = D.socialCount ? D.socialCount() : 0, cus = D.safeImg(dark ? s.logoNight : s.logoDay), logo = cus ? `<img src="${cus}" alt="">` : D.logoSvg(), word = title.toLowerCase() === 'dilcate' ? D.wordSvg() : `<span>${esc(title)}</span>`;
+    if (D.portal) { const P = { pms: ['PMS', t('Personal məlumat sistemi')], tms: ['TMS', t('Tələbə məlumat sistemi')] }[D.portal];
+      D.$('#top').innerHTML = `<a class="brand" href="#/" aria-label="${esc(title)}">${logo}</a><div class="grow"><b style="font-size:1.35rem">${P[0]}</b><div class="muted">${P[1]}</div></div><div class="top-r"><button class="btn soft sm" data-act="portal" data-id="">🏠 ${t('Sayta keç')}</button>${LANG()}<button class="iconbtn theme-b" data-act="themeMenu" aria-label="${t('Saytın rəngi')}">${themeE()}</button>${D.portal === 'pms' && D.user ? `<button class="btn soft sm" data-act="logout">${t('Çıxış')}</button>` : ''}</div>`;
+      D.$('#foot').innerHTML = `<span>${esc(title)}</span><span>${esc(D.cfg.copyright)}</span>`; document.title = `${P[0]} — ${title}`; D.renderMia(); return; }
+    const nn = ns.mute ? 0 : D.notes().filter(n => !n.read).length;
+    D.$('#top').innerHTML = `<a class="brand" href="#/" aria-label="${esc(title)}">${logo}${word}</a><nav class="nav" aria-label="${t('Əsas menyu')}">${NAV.map(([to, v, l, e]) => `<a href="#/${to}" ${D.current === v || (v === 'home' && D.current === 'lesson') ? 'aria-current="page"' : ''}><span class="ne ${v === 'friends' ? 'on' : ''}">${e}</span>${t(l)}${v === 'friends' && n ? `<span class="dot">${n}</span>` : ''}</a>`).join('')}</nav><div class="top-r"><button class="iconbtn" data-act="bell" aria-label="${t('Bildirişlər')}">${ns.mute ? '🔕' : '🔔'}${nn ? `<span class="dot">${nn}</span>` : ''}</button><button class="pill" data-act="person" data-id="me" title="${t('XP və təqvim')}">🔥 ${D.p.xp} XP</button><button class="ava" data-act="cabinet" aria-label="${t('Kabinet')}">${D.user && D.me ? D.avaHtml(D.me) : '👤'}</button><button class="iconbtn" data-act="themeMenu" aria-label="${t('Saytın rəngi')}">${themeE()}</button></div>`;
+    D.$('#foot').innerHTML = `<button class="fpill sm" data-act="contact">${t('Əlaqə')}</button><span>${t('Bu sayt {a} tərəfindən {b}-cı ildə yaradılıb.', { a: `<b>${esc(D.cfg.creator)}</b>`, b: esc(D.cfg.year) })}</span><a href="${esc(D.cfg.instagram)}" target="_blank" rel="noopener">📷 Instagram</a>${D.cfg.languages.length > 1 ? `<button class="fpill sm" data-act="lang" aria-label="${t('Saytın dili')}">🌐 ${D.settings.lang.toUpperCase()}</button>` : ''}<span>${esc(D.cfg.copyright)}</span>`;
+    D.renderMia();
+    document.title = `${title} — ${D.tr(D.course().name)}`;
+  };
+  const net = () => { const b = D.$('#offline'); b.hidden = navigator.onLine; b.textContent = t('İnternet yoxdur. Dərslər işləyir, irəliləyişiniz bağlantı qayıdanda göndəriləcək.'); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) D.visit(); });
+  addEventListener('online', () => { net(); D.saveProgress(); }); addEventListener('offline', net);
+  let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => D.onResize && D.onResize(), 150); });
+
+  // ---------- quraşdırma ----------
+  let prompt = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; });
+  D.acts.install = () => { if (matchMedia('(display-mode: standalone)').matches) return D.toast(t('Tətbiq artıq quraşdırılıb')); if (prompt) { prompt.prompt(); prompt = null; return; }
+    D.modal(t('Tətbiq kimi quraşdır'), `<p><b>iPhone, iPad:</b> ${t('Safari-də Paylaş düyməsinə, sonra "Ana ekrana əlavə et"ə toxunun.')}</p><p><b>Android:</b> ${t('Chrome menyusunda (üç nöqtə) "Tətbiqi quraşdır" seçin.')}</p><p><b>${t('Kompüter')}:</b> ${t('Chrome və ya Edge-də ünvan sətrinin sağındakı quraşdırma işarəsinə basın.')}</p>`); };
+
+  // ---------- başla ----------
+  const load = f => new Promise(ok => { const s = document.createElement('script'); s.src = `lessons/${f}.js`; s.async = false; const n = Object.keys(D.fileLessons).length; s.onload = () => { if (Object.keys(D.fileLessons).length === n && !D.lessonErrors.some(e => e.startsWith(f))) D.lessonErrors.push(`${f}.js: ${t('faylda yazı səhvi var və ya id təkrarlanır')}`); ok(); }; s.onerror = () => { D.lessonErrors.push(`${f}.js: ${t('fayl tapılmadı')}`); ok(); }; document.head.appendChild(s); });
+  document.documentElement.lang = D.settings.lang; D.applyTheme(); net(); const lp = window.DILCATE_IMG ? Promise.resolve() : Promise.all((window.DILCATE_LESSON_FILES || []).map(load));
+  lp.then(() => { D.visit(); D.render(); if (D.lessonErrors.length) console.warn('Dərs faylları:', D.lessonErrors); setTimeout(D.startCloud, 300); });
+  if (!window.DILCATE_IMG && 'serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(e => console.warn('sw', e));
+})();
