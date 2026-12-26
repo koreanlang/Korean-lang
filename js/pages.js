@@ -209,3 +209,44 @@
     D.$('[data-pl]', main).onclick = async () => { const me = run = {}; for (const [i, l] of p.lines.entries()) { if (run !== me) return; const el = D.$(`.sline[data-i="${i}"]`, main); el.style.background = 'var(--panel)'; await D.audio.say(l.w); el.style.background = ''; } if (run === me && !D.p.lessons['story:' + s.id]) { D.p.lessons['story:' + s.id] = { score: 100, ts: Date.now() }; D.addXP(10); D.toast(t('Hekayə bitdi') + ' +10 XP'); } };
   };
 })();
+
+/* ===== Hekayə və dərsdəki sözləri lüğətə əlavə etmək ===== */
+(function () {
+  'use strict';
+  const D = window.D, esc = D.esc, L = (az, en) => D.tr([az, en]), has = w => D.p.myWords.some(x => x.w === w);
+  document.head.insertAdjacentHTML('beforeend', `<style>.tip{pointer-events:auto}.tip .btn{margin-top:7px}.tapw{border:0;background:none;padding:1px 2px;border-radius:6px;font:inherit;color:inherit;border-bottom:1.5px dashed var(--accent)}.tapw:hover,.tapw.on{background:var(--hover)}.turn .say .ko{display:inline}.turn .say .tr{display:block}.turn .say .iconbtn{margin-left:6px;vertical-align:middle}.wordcell .addw{left:7px;right:auto}</style>`);
+  // Lüğət: əlavə olunan dərs sözləri də "Öz sözlərim"də görünür
+  const words = D.words, del = D.acts.delWord;
+  D.words = () => words().map(w => has(w.w) ? { ...w, mine: true } : w);
+  D.acts.delWord = b => { const s = D.p.srs[b.dataset.w]; del(b); if (s && words().some(x => x.w === b.dataset.w)) { D.p.srs[b.dataset.w] = s; D.saveProgress(); } };
+  const save = w => { if (has(w.w)) return; D.p.myWords.unshift({ w: w.w, tr: w.tr.slice(), ...(w.lat ? { lat: w.lat } : {}), c: D.settings.course }); if (!D.p.srs[w.w]) { D.srs.add(w.w); D.p.srs[w.w].due = D.day(); } D.saveProgress(); D.renderChrome(); D.toast('📚 ' + w.w + ' — ' + L('lüğətə əlavə edildi', 'added to your dictionary')); };
+  // Sözə toxunanda açılan pəncərə
+  let tip = null, y = 0;
+  const hide = () => { if (tip) tip.remove(); tip = null; D.$$('[data-word].on').forEach(b => b.classList.remove('on')); };
+  const open = b => {
+    const was = b.classList.contains('on'); hide(); if (was) return;
+    const c = b.dataset.word.replace(/[.,!?"“”()]/g, ''); if (!c) return;
+    const [v, id] = D.route(), s = v === 'stories' && (D.stories().find(x => x.id === id) || D.stories()[0]), r = D.lookup(c, s && D.parseStory(s).gloss);
+    b.classList.add('on'); D.audio.say(c); y = scrollY; tip = document.createElement('div'); tip.className = 'tip';
+    tip.innerHTML = `<b class="ko">${esc(r ? r.w + (r.tail ? ' + ' + r.tail : '') : c)}</b> [${esc(D.latin(c))}]<br>${r ? esc(D.tr(r.tr)) : L('Lüğətdə yoxdur', 'Not in the dictionary')}<br><button class="btn soft sm"></button>`;
+    const k = D.$('button', tip), ok = () => { k.disabled = true; k.textContent = '✅ ' + L('Lüğətinizdədir', 'In your dictionary'); };
+    k.textContent = '➕ ' + (r ? L('Lüğətə əlavə et', 'Add to my dictionary') : L('Mənasını özüm yazım', 'Write the meaning myself')); if (r && has(r.w)) ok();
+    k.onclick = () => { if (r) { save(r); ok(); return; } hide(); D.acts.addWord(); const f = D.$('#modal form'); f.w.value = c; f.m.focus(); };
+    document.body.appendChild(tip); const q = b.getBoundingClientRect(), w = tip.offsetWidth / 2 + 8, up = q.top - tip.offsetHeight - 6;
+    tip.style.left = Math.min(innerWidth - w, Math.max(w, q.left + q.width / 2)) + 'px'; tip.style.top = (up > 6 ? q.top - 6 : q.bottom + tip.offsetHeight + 6) + 'px';
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-word]'), a = e.target.closest('.addw');
+    if (b || a) { e.stopPropagation(); e.preventDefault(); }
+    if (b) open(b); else if (a) { const w = D.words().find(x => x.w === a.dataset.w); if (w) save(w); a.textContent = '✅'; } else if (!e.target.closest('.tip')) hide();
+  }, true);
+  addEventListener('scroll', () => { if (Math.abs(scrollY - y) > 60) hide(); }, { passive: true }); addEventListener('hashchange', hide);
+  // Dialoq, qrammatika və söz kartlarına düymələri qoy
+  const dress = () => {
+    D.$$('#main .turn button.say').forEach(b => { const d = document.createElement('div'); d.className = 'say'; d.innerHTML = b.innerHTML; D.$('.ko', d).insertAdjacentHTML('afterend', D.sayBtn(b.dataset.text, { sm: 1 })); b.replaceWith(d); });
+    D.$$('#main .turn .say .ko:not(.taps), #main .ex .grow > .ko:not(.taps)').forEach(k => { k.classList.add('taps'); k.innerHTML = k.textContent.split(/\s+/).filter(Boolean).map(x => `<button class="tapw" data-word="${esc(x)}">${esc(x)}</button>`).join(' '); });
+    D.$$('#main .words .wordcell:not(.dressed)').forEach(c => { c.classList.add('dressed'); const w = D.$('.flip', c).dataset.say; c.insertAdjacentHTML('afterbegin', `<button class="iconbtn sm addw" data-w="${esc(w)}" aria-label="${L('Lüğətə əlavə et', 'Add to my dictionary')}: ${esc(w)}">${has(w) ? '✅' : '➕'}</button>`); });
+    if (tip && !D.$('[data-word].on')) hide();
+  };
+  new MutationObserver(dress).observe(D.$('#main') || document.body, { childList: true, subtree: true });
+})();
