@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Dilcate — Koreya dili",
+  "short_name": "Dilcate",
+  "description": "Koreya dilini sıfırdan öyrənin: hərflərin yazılışı, sözlər, qrammatika, dialoqlar.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffeaf4",
+  "theme_color": "#be4770",
+  "lang": "az",
+  "categories": ["education"],
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Təkrar", "url": "./index.html#/words/review", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Yazı dəftəri", "url": "./index.html#/write", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

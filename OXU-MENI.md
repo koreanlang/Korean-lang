@@ -1,0 +1,79 @@
+# dilcate — qurmaq və idarə etmək
+
+Zip-ə sağ düymə ilə basıb **Extract All** seçin, sonra yeni qovluqdakı `index.html`-i açın. (Zip-in içindən açsanız, boş səhifə görünəcək.) Dərslər, yazı, sözlər və müəllim qız dərhal işləyir.
+Giriş, dostlar, zənglər və admin paneli üçün aşağıdakı addımları bir dəfə edin.
+
+## 1. Saytı yükləyin
+Bu qovluqdakı **bütün faylları** GitHub reponuza yükləyin (köhnələri silin). `.nojekyll` faylını da unutmayın.
+
+## 2. Admin olun (vacibdir)
+1. `firestore.rules` faylını açın, `SIZIN-EMAIL@gmail.com` yerinə öz e-poçtunuzu **kiçik hərflərlə** yazın.
+2. [Firebase Console](https://console.firebase.google.com) → layihəniz → **Firestore Database → Rules**: faylın bütün mətnini ora yapışdırın, **Publish** basın.
+3. `saytınızın-ünvanı/pms.html` səhifəsini açın və həmin e-poçtla (Google ilə) girin. Admin paneli özü açılacaq.
+
+**Səhifələr**
+| Səhifə | Kim üçün | Linki harada görünür |
+|---|---|---|
+| `index.html` | hamı | – |
+| `tms.html` (TMS) | tələbələr | kabinet ikonuna (👤) basanda |
+| `pms.html` (PMS) | siz və müəllimlər | kabinet ikonuna (👤) basanda |
+
+**Səlahiyyət:** admin yalnız sizsiniz. Dizaynı, personalı, rolları və bütün tələbələri yalnız siz görür və dəyişirsiniz. Müəllim yalnız dərsləri, hekayələri, öz siniflərini və öz tələbələrini görür. Bunu Firebase qaydaları qoruyur, yəni ünvanı bilən kənar adam da içəri girə bilmir.
+
+Müəllim əlavə etmək: müəllim `pms.html`-də hesab açır → siz **PMS → Tələbələr** bölməsində "Müəllim et" basırsınız.
+
+## 3. Giriş üsulları
+Firebase Console → **Authentication → Sign-in method**:
+
+| Üsul | Nə etməli |
+|---|---|
+| Google (Gmail) | Enable basın |
+| E-poçt və şifrə | Enable basın |
+| GitHub | github.com → Settings → Developer settings → OAuth Apps → yeni tətbiq. Firebase-in verdiyi callback ünvanını ora, Client ID və Secret-i Firebase-ə yazın |
+| Facebook | developers.facebook.com → yeni tətbiq → Facebook Login. App ID və Secret-i Firebase-ə, Firebase-in OAuth redirect ünvanını Facebook-a yazın |
+
+**Authentication → Settings → Authorized domains** siyahısına saytınızın ünvanını əlavə edin (məs. `koreanlang.github.io`).
+Hazır olmayan üsulu `config.js` → `logins` hissəsində `false` edin, düyməsi gizlənəcək.
+
+## 4. Dərs əlavə etmək
+**Asan yol:** PMS → Dərslər → **Yeni dərs**. Sözləri belə yazın: `날씨 | hava | weather`. "Dərc et" basan kimi hamıda görünür.
+
+**Müəllimlər** də dərs əlavə edə və istənilən dərsdə düzəliş edə bilir. Hər düzəlişdən əvvəlki variant tarixçədə qalır, bir düyməyə basıb geri qaytarmaq olur. İstəsəniz, PMS → Dərslər-dəki işarəni götürün: onda müəllimin dərsi əvvəl sizin təsdiqinizə gələcək.
+
+**Fayl ilə:** hər dərs `lessons/` qovluğunda ayrıca fayldır.
+1. `lessons/_SABLON.js` faylını kopyalayın, məs. `17-hava.js`
+2. İçini doldurun
+3. Adını `lessons/index.js` siyahısına yazın: `'17-hava',`
+
+Bir faylda səhv olsa, yalnız o dərs açılmır, sayt işləyir. Səhvin adı Profil səhifəsində görünür.
+Latın oxunuşu, xətt ardıcıllığı və söz məşqləri özü yaranır.
+
+## Tələbə və personal sistemi
+- **Tələbələr** (admin: hamısı, müəllim: öz sinfi): şəxsi məlumat, dərs nəticələri, qiymət, davamiyyət, müəllim qeydi. Siyahı Excel üçün yüklənir.
+- **Siniflər:** "Davamiyyət" və "Qiymət yaz" düymələri. Tələbə öz jurnalını Profil səhifəsində görür.
+- **Personal** (yalnız admin): vəzifə, telefon, iş qrafiki, işə başlama tarixi, rol.
+- Tələbələr yetkinlik yaşına çatmayıbsa, telefon və doğum tarixini yazmaq üçün valideynin razılığını alın.
+
+## 5. AI müəllim (istəyə bağlı)
+Hazırda müəllim qız dərslərdən cavab verir: pulsuz və offline. Sərbəst danışan AI üçün:
+1. Firebase Console → **AI Logic** → Get started → **Gemini Developer API**
+2. Firebase Console → **App Check** → saytı reCAPTCHA Enterprise ilə qeydiyyata alın
+3. `config.js` → `ai`: `enabled: true`, `appCheckKey: 'açarınız'`
+
+**Diqqət:** Google-un şərtlərinə görə Gemini API 18 yaşdan kiçiklərə yönəlmiş və ya onların istifadə edə biləcəyi saytlarda işlədilə bilməz. Şagirdləriniz arasında yetkinlik yaşına çatmayanlar varsa, bunu açmayın.
+
+## 6. Dil əlavə etmək
+- **Saytın dili** (məs. rus): `i18n/en.js` faylını `ru.js` adı ilə kopyalayıb tərcümə edin, `config.js` → `languages` siyahısına əlavə edin. Dərslərdə üçüncü tərcümə: `안녕 | salam | hi | привет`.
+- **Öyrədilən dil** (məs. yapon): `config.js` → `courses` siyahısına əlavə edin, dərslərdə `course: 'ja'` yazın.
+
+## 7. Tez-tez lazım olanlar
+- **Rəfdəki kartın emojisi:** dərsdə `icon: '🌸'`, paneldə "Kartın emojisi".
+- **Lüğətin mövzuları:** `content/topics.js`. **Hərflərin izahı:** `content/letters.js`.
+- **Rəng, loqo, ad:** PMS → Dizayn.
+- **Köhnə saytın dərsləri:** PMS → Köhnə sayt → "Axtar və köçür".
+- **Loqo və ya şrift faylını dəyişdiniz, amma köhnəsi görünür:** `sw.js` içində `VERSION` rəqəmini artırın.
+- **Bəzi mobil şəbəkələrdə zəng bağlanmır:** `config.js` → `iceServers` hissəsinə TURN server yazın.
+- **Koreya səsi yoxdur:** cihazın ayarlarından koreya dilinin səsini yükləyin, və ya panelin dərs redaktorunda sözləri öz səsinizlə yazın.
+
+## Qovluqlar
+`config.js` ayarlar · `lessons/` dərslər · `content/stories.js` hekayələr · `i18n/` sayt dilləri · `js/` proqram · `css/` görünüş · `firestore.rules` təhlükəsizlik
