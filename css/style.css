@@ -61,6 +61,11 @@ h1{font-size:1.7rem} h2{font-size:1.25rem} h3{font-size:1.05rem}
 main{flex:1;padding:6px 18px 26px;display:block}
 .foot{border-top:1.5px solid var(--soft-line);padding:14px 20px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;font-size:.85rem}
 .foot span:last-child{margin-left:auto}
+.gated{overflow:hidden}.gated #mia,.gated #miabox{display:none}
+#gate{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:14px;background:color-mix(in srgb,var(--bg) 45%,transparent);-webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px)}
+.gate-box{background:var(--bg);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);width:100%;max-width:520px;max-height:calc(100dvh - 28px);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:13px}.gate-t{font-size:1.2rem}
+.age{display:inline-flex;align-items:center;gap:7px;cursor:pointer}.age:has(:checked){background:var(--accent);color:var(--on-accent)}
+.gate-text{flex:1 1 auto;min-height:170px;max-height:52dvh;overflow:auto;border:1.5px solid var(--soft-line);border-radius:14px;padding:14px;background:var(--panel)}.gate-text .policy{margin:0;font-size:.94rem}.gate-box form label.row{flex-wrap:nowrap;align-items:flex-start}
 .policy{max-width:760px;margin:0 auto 18px;display:flex;flex-direction:column;gap:10px;line-height:1.6}.policy h2{margin-top:12px}.policy ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .offline{background:var(--tan);color:#fff;text-align:center;font-size:.85rem;padding:5px 12px;margin:0 18px 8px;border-radius:10px}
 [data-dark] .offline{color:#20150a}

@@ -155,7 +155,8 @@ const EM = { sound: '🔊', slow: '🐢', mic: '🎤', play: '▶️', repeat: '
   D.onLeave = f => { leave = f; };
   D.render = keepScroll => {
     if (leave) { const f = leave; leave = null; f(); }
-    let [name, ...args] = D.route(); const main = D.$('#main');
+    if (D.syncGate) D.syncGate();
+    let [name, ...args] = D.route(); const main = D.$('#main'); if (D.locked && D.locked()) { name = ''; args = []; }
     const home = { pms: 'panel', admin: 'panel', tms: 'tms' }[D.portal] || 'home', can = { pms: ['panel', 'lesson', 'gizlilik'], admin: ['panel', 'lesson', 'gizlilik'], tms: ['tms', 'lesson', 'stories', 'yaz', 'gizlilik'] }[D.portal];
     if (!D.portal && name === 'panel') { const pg = D.role === 'admin' ? 'admin' : 'pms'; if (window.DILCATE_IMG) D.portal = pg; else return location.replace(pg + '.html' + (args[0] ? '#/panel/' + args[0] : '')); }
     if (D.closeMia) D.closeMia();

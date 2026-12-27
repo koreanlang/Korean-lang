@@ -6,6 +6,7 @@ window.DILCATE_CONFIG = {
   title: 'dilcate',
   year: '2026',
   copyright: '© 2026 mehfam',
+  policy: '2026-12-28',   // Gizlilik müqaviləsinin tarixi. Dəyişsəniz, hamıdan yenidən razılıq istənəcək
   instagram: 'https://instagram.com/koreanlang',
 
   /* İnterfeys dilləri. SIRA VACİBDİR: dərs fayllarında tərcümələr də bu sıradadır.
