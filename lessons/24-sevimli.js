@@ -118,8 +118,8 @@ For "what kind of…?" say **무슨 + noun**.
 + 잡니까?
 - 자습니까?
 - 잡니다?
-_ 저는 한국 노래를 {듣습니다}. (듣다) | Mən Koreya mahnısı dinləyirəm. | I listen to a Korean song.
-_ 색이 아주 {예쁩니다}. (예쁘다) | Rəngi çox qəşəngdir. | The colour is very pretty.
+_ 저는 한국 노래를 {듣습니다}. | Mən Koreya mahnısı dinləyirəm. (듣다) | I listen to a Korean song. (듣다)
+_ 색이 아주 {예쁩니다}. | Rəngi çox qəşəngdir. (예쁘다) | The colour is very pretty. (예쁘다)
 
 # 을, yoxsa 를? | 을 or 를?
 _ 저는 비빔밥{을} 자주 먹습니다. | Mən tez-tez bibimbap yeyirəm. | I often eat bibimbap.

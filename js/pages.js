@@ -6,7 +6,8 @@
   const seg = (items, cur, act) => `<div class="seg" role="group">${items.map(([id, n]) => `<button data-act="${act}" data-id="${id}" aria-pressed="${id === cur}">${n}</button>`).join('')}</div>`;
   D.seg = seg; D.koSpan = ko;
   const done = id => D.p.lessons[id];
-  const nextLesson = () => { const a = D.lessons(); return a.find(l => !done(l.id)) || a[a.length - 1]; };
+  const LS = () => { const v = D.level(); return D.lessons().filter(l => l.level === v); };   // seçilmiş səviyyənin dərsləri
+  const nextLesson = () => { const a = LS(); return a.find(l => !done(l.id)) || a[a.length - 1]; };
 
   // ================= SOL SÜTUN =================
   // items: { head } və ya { id, label, right, on, ok }
@@ -17,17 +18,23 @@
 
   // ================= RƏF =================
   let sel = null;
+  // Dil və səviyyə seçimi
+  const pillRow = (label, act, items, cur) => `<div class="row" role="group" aria-label="${label}">${items.map(x => `<button class="fpill sm" data-act="${act}" data-id="${x.id}" aria-pressed="${x.id === cur}">${x.icon ? x.icon + ' ' : ''}${esc(D.tr(typeof x.name === 'string' ? x.name.split('|').map(s => s.trim()) : x.name))}</button>`).join('')}</div>`;
+  const courseBar = D.courseBar = () => `<div class="coursebar">${D.cfg.courses.length > 1 ? pillRow(t('Öyrəndiyim dil'), 'course', D.cfg.courses, D.settings.course) : ''}${D.levels().length > 1 ? pillRow(t('Səviyyə'), 'level', D.levels(), D.level()) : ''}</div>`;
+  D.acts.course = b => { D.setCourse(b.dataset.id); D.render(true); };
+  D.acts.level = b => { D.setLevel(b.dataset.id); D.render(true); };
+  D.onEvent('course', () => { wt = ''; wq = ''; ci = 0; sel = null; });
   D.views.home = main => {
-    const ls = D.lessons(); if (!ls.length) { main.innerHTML = `<div class="panel empty">${t('Bu kursda hələ dərs yoxdur.')}</div>`; return; }
+    const ls = LS(), bar = courseBar(); if (!ls.length) { main.innerHTML = `${bar}<div class="stack"><div class="panel empty"><h2>${t('Bu səviyyənin dərsləri hazırlanır')} ✨</h2><p>${t('Hələlik başqa səviyyəni seçin.')}</p></div><div id="classBox"></div></div>`; if (D.renderAssignments) D.renderAssignments(D.$('#classBox')); return; }
     if (!ls.some(l => l.id === sel)) sel = nextLesson().id;
     const items = []; let u = null; ls.forEach(l => { const x = D.tr(l.unit); if (x !== u) { items.push({ head: x }); u = x; } items.push({ id: l.id, label: D.tr(l.title), on: l.id === sel, ok: !!done(l.id) }); });
     const n = ls.filter(l => done(l.id)).length;
-    main.innerHTML = `<div class="home">${D.side(`${t('Dərslər')} · 수업`, 'pickLesson', items, `<p class="muted" style="margin-top:12px">${t('Öyrənmə yolu')}: ${n} / ${ls.length}</p><div class="bar"><i style="width:${n / ls.length * 100}%"></i></div>`, plan())}
+    main.innerHTML = `${bar}<div class="home">${D.side(`${t('Dərslər')} · ${D.lbl('lessons')}`, 'pickLesson', items, `<p class="muted" style="margin-top:12px">${t('Öyrənmə yolu')}: ${n} / ${ls.length}</p><div class="bar"><i style="width:${n / ls.length * 100}%"></i></div>`, plan())}
       <div class="stack"><div class="panel shelfbox"><p class="hint">${t('Sürüşdürün, oxlara basın və ya karta klikləyin')} ✨</p><div class="shelf" id="shelf">${ls.map(l => `<button class="vol" data-act="volume" data-id="${esc(l.id)}"><span class="em">${l.icon ? esc(l.icon) : '📚'}</span><b>${esc(D.tr(l.title))}</b><span class="ko">${esc(l.native)}</span>${done(l.id) ? '<span class="ok">✅</span>' : ''}</button>`).join('')}<button class="iconbtn prev" data-act="shelf" data-d="-1" aria-label="${t('Əvvəlki dərs')}">‹</button><button class="iconbtn next" data-act="shelf" data-d="1" aria-label="${t('Növbəti dərs')}">›</button></div><p class="cap" id="cap"></p></div><div id="classBox"></div><div id="book"></div></div></div>`;
     place(); swipe(D.$('#shelf')); openBook(D.lesson(sel), D.$('#book')); D.onLeave(stopAll); if (D.renderAssignments) D.renderAssignments(D.$('#classBox'));
   };
   const place = () => {
-    const ls = D.lessons(), k = Math.max(0, ls.findIndex(l => l.id === sel)), l = ls[k], box = D.$('#shelf'); if (!box) return; const w = Math.min(1, box.clientWidth / 860);
+    const ls = LS(), k = Math.max(0, ls.findIndex(l => l.id === sel)), l = ls[k], box = D.$('#shelf'); if (!box) return; const w = Math.min(1, box.clientWidth / 860);
     D.$$('.vol').forEach((v, i) => { const d = i - k, a = Math.abs(d), x = Math.sign(d) * [0, 165, 268, 345][Math.min(3, a)] * Math.max(.62, w); v.classList.toggle('on', !d); v.style.transform = `translateX(${x}px) scale(${[1, .83, .73, .63][Math.min(3, a)]})`; v.style.zIndex = 20 - a; v.style.opacity = a > 3 ? 0 : [1, .92, .7, .42][a]; v.style.pointerEvents = a > 3 ? 'none' : ''; v.tabIndex = a > 1 ? -1 : 0; });
     D.$$('.side-list button').forEach(b => b.dataset.id === sel ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); seeSide();
     D.$('#cap').textContent = `${D.tr(l.title)} · ${l.native} ${k + 1} / ${ls.length}`;
@@ -36,7 +43,7 @@
   const choose = id => { if (id === sel && book.L && book.L.id === id) { const b = D.$('#book'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } sel = id; if (D.current === 'lesson') { D.current = 'home'; history.replaceState(null, '', '#/'); } place(); openBook(D.lesson(id), D.$('#book')); };
   D.acts.pickLesson = b => choose(b.dataset.id);
   D.acts.volume = b => choose(b.dataset.id);
-  D.acts.shelf = b => { const ls = D.lessons(), k = ls.findIndex(l => l.id === sel) + +b.dataset.d; if (ls[k]) choose(ls[k].id); };
+  D.acts.shelf = b => { const ls = LS(), k = ls.findIndex(l => l.id === sel) + +b.dataset.d; if (ls[k]) choose(ls[k].id); };
   const swipe = el => { let x = null; el.addEventListener('touchstart', e => { x = e.touches[0].clientX; }, { passive: true }); el.addEventListener('touchend', e => { if (x == null) return; const d = e.changedTouches[0].clientX - x; x = null; if (Math.abs(d) > 40) D.acts.shelf({ dataset: { d: d < 0 ? 1 : -1 } }); }); };
   // Bulud yenilənməsi dərsin ortasında səhifəni dəyişməsin
   D.busy = () => !!quiz || (D.current === 'home' && book.k > 0) || D.current === 'lesson';
@@ -52,7 +59,7 @@
   D.acts.writeLetter = b => { let w; const set = (book.L && book.L.letters.includes(b.dataset.c)) ? book.L.letters : [b.dataset.c], m = D.modal(t('Yazılış'), '<div data-w></div>', { wide: 1, onClose: () => w && w.destroy() }); w = D.writer(D.$('[data-w]', m), set, b.dataset.c); };
   // Tapşırıqları səhifənin içində işlət
   const runTasks = (h, tasks) => { if (!h || !tasks.length) return; quiz = D.quiz.run(h, tasks.map(D.quiz.task), { stay: 1, onDone: s => { quiz = null; D.addXP(5); h.innerHTML = D.quiz.result(s, t('Tapşırıqlar bitdi'), `<button class="btn soft" data-again>${D.icon('repeat')} ${t('Yenidən')}</button>`, '<p class="muted">+5 XP</p>'); D.$('[data-again]', h).onclick = () => runTasks(h, tasks); } }); };
-  const lineHtml = (l, i) => `<div class="sline" data-l="${i}"><div class="story" lang="${D.settings.course}">${l.who ? `<b class="muted ko" style="font-size:1rem">${esc(l.who)}</b>` : ''}${l.w.split(/\s+/).map(x => `<button data-word="${esc(x)}">${esc(x)}</button>`).join('')}${D.sayBtn(l.w, { sm: 1 })}</div>${D.rd(l.w)}<div class="tr" hidden>${esc(D.tr(l.tr))}</div></div>`;
+  const lineHtml = (l, i) => `<div class="sline" data-l="${i}"><div class="story" lang="${D.settings.course}">${l.who ? `<b class="muted ko" style="font-size:1rem">${esc(l.who)}</b>` : ''}${D.toks(l.w).map(x => `<button data-word="${esc(x)}">${esc(x)}</button>`).join('')}${D.sayBtn(l.w, { sm: 1 })}</div>${D.rd(l.w)}<div class="tr" hidden>${esc(D.tr(l.tr))}</div></div>`;
   const textPage = (el, P) => {
     const box = D.$('[data-text-box]', el), open = D.$('[data-open]', el), trb = D.$('[data-trs]', el), all = D.$('[data-all]', el);
     if (open) open.onclick = () => { box.hidden = !box.hidden; open.setAttribute('aria-pressed', !box.hidden); open.textContent = box.hidden ? t('Mətni göstər') : t('Mətni gizlət'); trb.hidden = box.hidden; };
@@ -70,7 +77,7 @@
     const k = 'yazi_' + L.id, ta = D.$('textarea', el), n = D.$('[data-n]', el), kb = D.$('[data-kb]', el), saved = D.store.get(k, ''); ta.value = saved; let base = '';
     const upd = () => { n.textContent = t('{n} simvol', { n: ta.value.trim().length }); if (!book.preview || book.L !== book.preview) D.store.set(k, ta.value); }; upd();
     ta.oninput = () => { upd(); if (!kb.hidden) keys(); };
-    const keys = () => { base = ta.value; const h = document.createElement('div'); kb.replaceChildren(h); D.keyboard(h, x => { ta.value = base + x; upd(); }); };
+    const keys = () => { if (D.settings.course !== 'ko') { if (!kb.firstChild) { const h = document.createElement('div'); kb.append(h); D.keyboard(h, upd, ta); } return; } base = ta.value; const h = document.createElement('div'); kb.replaceChildren(h); D.keyboard(h, x => { ta.value = base + x; upd(); }); };
     D.$('[data-kbb]', el).onclick = e => { kb.hidden = !kb.hidden; e.currentTarget.setAttribute('aria-pressed', !kb.hidden); if (!kb.hidden) keys(); };
     D.$('[data-hear]', el).onclick = () => { const s = ta.value.trim(); s ? D.audio.say(s) : D.toast(t('Əvvəlcə nəsə yazın')); };
   };
@@ -92,7 +99,7 @@
     const old = done(L.id), first = !old, xp = first ? 40 : 10;
     D.p.lessons[L.id] = { score: Math.max(score, old ? old.score : 0), ts: Date.now(), n: (old ? old.n || 1 : 0) + 1 };
     L.words.forEach(w => D.srs.add(w.w)); D.addXP(xp);
-    const ls = D.lessons(), nx = ls[ls.findIndex(l => l.id === L.id) + 1]; if (nx) sel = nx.id;
+    const ls = LS(), nx = ls[ls.findIndex(l => l.id === L.id) + 1 || ls.length]; if (nx) sel = nx.id;
     h.innerHTML = D.quiz.result(score, t('Dərs bitdi'), `<button class="btn soft" data-act="page" data-id="practice">${D.icon('repeat')} ${t('Məşqi təkrarla')}</button>${nx ? `<button class="btn" data-act="go" data-to="lesson/${encodeURIComponent(nx.id)}">${t('Növbəti dərs')}: ${esc(D.tr(nx.title))}</button>` : `<button class="btn" data-act="go" data-to="">${t('Rəfə qayıt')}</button>`}`, `<p class="muted">+${xp} XP${L.words.length ? '. ' + t('{n} söz təkrar siyahınıza düşdü.', { n: L.words.length }) : ''}</p>`);
   };
   const openPage = (id, jump) => {
@@ -107,12 +114,13 @@
   const PI = { intro: '📖', letters: '✍️', words: '🎀', grammar: '🧩', drill: '📝', dialogue: '💬', listen: '🎧', read: '📄', speak: '🗣️', write: '🖊️', note: '💡', practice: '🎯' };
   const openBook = (L, host) => {
     book = { L, preview: book.preview, ids: Object.keys(PAGES).filter(p => PAGES[p].has(L)), seen: new Set(), k: 0 };
-    host.innerHTML = `<article class="infocard"><span class="bowtag">🎀</span><div class="tpill">${esc(D.tr(L.title))}${L.native ? ' · ' + esc(L.native) : ''}</div><div class="steps">${book.ids.map(p => `<button data-act="page" data-id="${p}">${PI[p]} ${PAGES[p].n()}</button>`).join('')}</div>${H.has(L.native) || D.settings.course === 'ko' ? `<div class="row end">${D.rdBtn()}</div>` : ''}<div class="page" id="page"></div><div class="row between" id="pager"></div></article>`;
+    host.innerHTML = `<article class="infocard"><span class="bowtag">🎀</span><div class="tpill">${esc(D.tr(L.title))}${L.native ? ' · ' + esc(L.native) : ''}</div><div class="steps">${book.ids.map(p => `<button data-act="page" data-id="${p}">${PI[p]} ${PAGES[p].n()}</button>`).join('')}</div>${D.settings.course === 'ko' || (D.readers || {})[D.settings.course] ? `<div class="row end">${D.rdBtn()}</div>` : ''}<div class="page" id="page"></div><div class="row between" id="pager"></div></article>`;
     openPage(book.ids[0]);
   };
   D.views.lesson = (main, id) => {
     const pre = id === 'preview' && book.preview, L = pre || D.lesson(id);
     if (!L) { main.innerHTML = `<div class="panel empty">${t('Bu dərs tapılmadı.')}<br><button class="btn" data-act="go" data-to="">${t('Rəfə qayıt')}</button></div>`; return; }
+    if (L.course !== D.settings.course) D.setCourse(L.course); if (!pre && L.level && L.level !== D.level()) D.setLevel(L.level);
     if (!pre && !D.portal && D.lessons().some(l => l.id === id)) { sel = id; D.views.home(main); setTimeout(() => { const b = D.$('.infocard'); if (b) b.scrollIntoView({ block: 'start' }); }, 30); return; }
     main.innerHTML = `<div class="lesson"><div class="row" style="margin-bottom:22px"><button class="btn plain sm" data-act="${pre ? 'backToEditor' : 'go'}" data-to="">‹ ${pre ? t('Redaktora qayıt') : t('Geri')}</button></div><div id="book"></div></div>`;
     openBook(L, D.$('#book')); D.onLeave(stopAll);
@@ -147,6 +155,7 @@
   let wset = 'v', wword = '안녕';
   D.acts.weak = () => { if (D.weak().length) wset = 'z'; D.go('write'); };
   D.views.write = main => {
+    if (D.settings.course !== 'ko') { D.setCourse('ko'); D.renderChrome(); }   // yazı dəftəri yalnız Hangul üçündür
     SETS.z[1] = D.weak(); if (wset === 'z' && !SETS.z[1].length) wset = 'v';
     main.innerHTML = `<div class="lesson stack"><div class="row between"><h1>✍️ ${t('Yazı dəftəri')}</h1><span class="muted">${t('{n} / 40 hərf yazılıb', { n: [...H.L, ...H.V].filter(c => D.p.letters[c] >= 2).length })}</span></div>${seg(Object.entries(SETS).filter(([k]) => k !== 'z' || SETS.z[1].length).map(([k, v]) => [k, t(v[0])]), wset, 'wset')}<div class="panel" data-w></div></div>`;
     const w = D.$('[data-w]', main); let p = null;
@@ -164,12 +173,12 @@
 
   // ================= LÜĞƏT =================
   let wmode = 'cards', wf = 'all', wt = '', wq = '', ci = 0;
-  const topicOf = (() => { let m; return w => { if (w.mine) return t('Öz sözlərim'); if (!m) { m = {}; for (const k in D.topics) D.topics[k].split(',').forEach(x => { m[x.trim()] = k; }); } if (m[w.w]) return D.tr(m[w.w].split('|').map(x => x.trim())); const l = w.lesson && D.lesson(w.lesson); return l && l.remote && !D.fileLessons[l.id] ? D.tr(l.title) : D.tr(['Gündəlik', 'Daily']); }; })();
+  const topicOf = (() => { let m; return w => { if (w.mine) return t('Öz sözlərim'); if (D.settings.course !== 'ko') { const l = D.lesson(w.lesson); return l ? D.tr(l.title) : D.tr(['Gündəlik', 'Daily']); } if (!m) { m = {}; for (const k in D.topics) D.topics[k].split(',').forEach(x => { m[x.trim()] = k; }); } if (m[w.w]) return D.tr(m[w.w].split('|').map(x => x.trim())); const l = w.lesson && D.lesson(w.lesson); return l && l.remote && !D.fileLessons[l.id] ? D.tr(l.title) : D.tr(['Gündəlik', 'Daily']); }; })();
   const filtered = () => { const q = wq.toLowerCase().trim(), due = new Set(D.srs.due()); return D.words().filter(w => (!wt || topicOf(w) === wt) && (wf === 'all' || (wf === 'due' && due.has(w.w)) || (wf === 'known' && D.srs.level(w.w) >= 4)) && (!q || w.w.includes(q) || w.tr.some(x => x && x.toLowerCase().includes(q)) || D.latin(w).includes(q))); };
   D.views.words = (main, tab) => {
     if (tab === 'review') { history.replaceState(null, '', '#/words'); wf = 'due'; wt = ''; }
     const all = D.words(), order = Object.keys(D.topics).map(k => D.tr(k.split('|').map(x => x.trim()))), tp = [...new Set(all.map(topicOf))].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99)); if (wt && !tp.includes(wt)) wt = '';
-    main.innerHTML = `<div class="home">${D.side(`${t('Mövzular')} · 주제`, 'wtopic', [{ id: '', label: t('Bütün sözlər'), on: !wt }, ...tp.map(x => ({ id: x, label: x, on: x === wt }))])}<div class="stack"><div class="panel stack"><div class="row between ruled"><h1>${t('Kartlar / Lüğət')} · 단어장</h1>${seg([['list', t('Söz siyahısı')], ['cards', t('Kartlar')]], wmode, 'wmode')}</div><div class="row">${[['all', t('Bütün sözlər')], ['due', `${t('Təkrarlanacaq')} (${D.srs.due().length})`], ['known', `${t('Öyrəndiyim')} (${D.words().filter(w => D.srs.level(w.w) >= 4).length})`]].map(([k, n]) => `<button class="fpill" data-act="wfilter" data-id="${k}" aria-pressed="${wf === k}">${n}</button>`).join('')}</div><div class="row"><input type="search" data-q style="width:220px" value="${esc(wq)}" placeholder="🔎 ${t('Axtar')}" aria-label="${t('Axtar')}"><button class="btn" data-act="addWord">+ ${t('Söz əlavə et')}</button><button class="btn soft" data-act="speakDrill">🎤 ${t('Tələffüz məşqi')}</button></div></div><div data-w></div></div></div>`;
+    main.innerHTML = `<div class="home">${D.side(`${t('Mövzular')} · ${D.lbl('topics')}`, 'wtopic', [{ id: '', label: t('Bütün sözlər'), on: !wt }, ...tp.map(x => ({ id: x, label: x, on: x === wt }))])}<div class="stack"><div class="panel stack"><div class="row between ruled"><h1>${t('Kartlar / Lüğət')} · ${D.lbl('dict')}</h1>${seg([['list', t('Söz siyahısı')], ['cards', t('Kartlar')]], wmode, 'wmode')}</div><div class="row">${[['all', t('Bütün sözlər')], ['due', `${t('Təkrarlanacaq')} (${D.srs.due().length})`], ['known', `${t('Öyrəndiyim')} (${D.words().filter(w => D.srs.level(w.w) >= 4).length})`]].map(([k, n]) => `<button class="fpill" data-act="wfilter" data-id="${k}" aria-pressed="${wf === k}">${n}</button>`).join('')}</div><div class="row"><input type="search" data-q style="width:220px" value="${esc(wq)}" placeholder="🔎 ${t('Axtar')}" aria-label="${t('Axtar')}"><button class="btn" data-act="addWord">+ ${t('Söz əlavə et')}</button><button class="btn soft" data-act="speakDrill">🎤 ${t('Tələffüz məşqi')}</button></div></div><div data-w></div></div></div>`;
     const h = D.$('[data-w]', main); D.$('[data-q]', main).oninput = e => { wq = e.target.value; ci = 0; draw(h); }; D.onLeave(stopAll); seeSide(); if (tab === 'review' && D.srs.due().length) review(h); else draw(h);
   };
   D.acts.wtopic = b => { wt = b.dataset.id; ci = 0; D.render(true); };
@@ -193,8 +202,8 @@
   };
   D.acts.startReview = () => review(D.$('[data-w]')); D.acts.extra = () => review(D.$('[data-w]'), 1);
   D.acts.addWord = () => {
-    const m = D.modal(t('Söz əlavə et'), `<form class="stack s"><label class="f">${t('Koreyaca')}<input name="w" lang="ko" required maxlength="40" placeholder="사랑"></label><label class="f">${t('Mənası')}<input name="m" required maxlength="80" placeholder="${t('sevgi')}"></label><div data-kb></div><button class="btn">${t('Əlavə et')}</button></form>`), f = D.$('form', m);
-    if (D.settings.course === 'ko') D.keyboard(D.$('[data-kb]', m), x => { f.w.value = x; });
+    const m = D.modal(t('Söz əlavə et'), `<form class="stack s"><label class="f">${t('Koreyaca')}<input name="w" lang="${D.settings.course}" required maxlength="40" placeholder="${D.settings.course === 'ko' ? '사랑' : ''}"></label><label class="f">${t('Mənası')}<input name="m" required maxlength="80" placeholder="${t('sevgi')}"></label><div data-kb></div><button class="btn">${t('Əlavə et')}</button></form>`), f = D.$('form', m);
+    if (D.settings.course === 'ko') D.keyboard(D.$('[data-kb]', m), x => { f.w.value = x; }); else D.keyboard(D.$('[data-kb]', m), () => {}, f.w);
     f.onsubmit = e => { e.preventDefault(); const w = f.w.value.trim(); if (D.words().some(x => x.w === w)) return D.toast(t('Bu söz artıq siyahıdadır')); const i = D.cfg.languages.findIndex(l => l.id === D.settings.lang), tr = []; tr[i] = f.m.value.trim(); D.p.myWords.unshift({ w, tr: Array.from(tr, x => x || ''), c: D.settings.course }); D.srs.add(w); D.p.srs[w].due = D.day(); D.saveProgress(); D.closeModal(); D.toast(t('"{w}" əlavə edildi', { w })); D.refresh('words'); };
   };
   D.acts.delWord = b => { const w = b.dataset.w; D.p.myWords = D.p.myWords.filter(x => x.w !== w); delete D.p.srs[w]; D.saveProgress(); D.emit('wordDeleted', w); D.render(true); };
@@ -209,7 +218,7 @@
     return D.shuffle([...pick(all, '', 8), ...D.shuffle(D.lessons().flatMap(l => l.quiz)).slice(0, 7).map(Q.own)]).slice(0, 15);
   };
   D.views.test = main => {
-    main.innerHTML = `<div class="infocard test"><div class="tpill">${t('Bilik testi')} · 시험</div><div class="row mid">${[['mix', '🎲 ' + t('Qarışıq')], ['done', '✅ ' + t('Bitən dərslər')], ['hear', '🎧 ' + t('Dinləmə')], ['mean', '📚 ' + t('Söz mənaları')], ['miss', `❗ ${t('Səhvlərim')} (${wrongs().length})`]].map(([k, n]) => `<button class="fpill" data-act="tmode" data-id="${k}" aria-pressed="${tm === k}">${n}</button>`).join('')}</div><div data-q style="margin-top:20px"></div></div>`;
+    main.innerHTML = `<div class="infocard test"><div class="tpill">${t('Bilik testi')} · ${D.lbl('test')}</div><div class="row mid">${[['mix', '🎲 ' + t('Qarışıq')], ['done', '✅ ' + t('Bitən dərslər')], ['hear', '🎧 ' + t('Dinləmə')], ['mean', '📚 ' + t('Söz mənaları')], ['miss', `❗ ${t('Səhvlərim')} (${wrongs().length})`]].map(([k, n]) => `<button class="fpill" data-act="tmode" data-id="${k}" aria-pressed="${tm === k}">${n}</button>`).join('')}</div><div data-q style="margin-top:20px"></div></div>`;
     const h = D.$('[data-q]', main), its = testItems(); D.onLeave(stopAll);
     if (!its.length) { h.innerHTML = `<div class="empty">${tm === 'miss' ? t('Səhviniz yoxdur. Əla!') + ' ✨' : `${t('Əvvəlcə ən azı bir dərs bitirin.')}<br><br><button class="btn" data-act="go" data-to="">${t('Dərslərə keç')}</button>`}</div>`; return; }
     quiz = D.quiz.run(h, its, { once: 1, onDone: s => { quiz = null; const xp = Math.round(its.length * s / 100); if (xp) D.addXP(xp); h.innerHTML = D.quiz.result(s, t('Test bitdi'), `<button class="btn" data-act="tmode" data-id="${tm}">🔁 ${t('Yeni test')}</button>`, `<p class="muted">+${xp} XP</p>`); } });
@@ -221,7 +230,13 @@
   // Söz + şəkilçi: 학교에 → 학교
   let vk = '', vm; const verbs = ks => { const v = ks.filter(k => k.endsWith('다') && !k.includes(' ')), k = v.join(); if (k !== vk) { vk = k; vm = new Map(); v.forEach(w => H.forms(w).forEach(f => vm.has(f) || vm.set(f, w))); } return vm; };
   let ex; const extra = () => ex = ex || Object.fromEntries((D.extraWords || '').split('\n').map(x => x.trim()).filter(Boolean).map(D.parseWord).map(w => [w.w, w]));
+  let fx = {}; const foreign = (word, gloss) => { // koreya dilindən başqa dillər: artiklsiz də tapılır
+    const c = D.settings.course, m = new Map(), put = w => { const k = w.w.toLowerCase().replace(/’/g, "'").replace(/[\s\u00a0]*[.,!?…]+$/, ''); [k, k.replace(/^(un|une|des|le|la|les|du|de la)\s+|^(l'|de l')/, '')].forEach(x => { if (x && !m.has(x)) m.set(x, w); }); };
+    Object.values(gloss || {}).forEach(put); D.words().forEach(put); (fx[c] = fx[c] || ((D.extra || {})[c] || '').split('\n').map(x => x.trim()).filter(Boolean).map(D.parseWord)).forEach(put);
+    const r = D.french.lookup(word, k => m.get(k)); return r ? { ...r } : null;
+  };
   D.lookup = (word, gloss) => {
+    if (D.settings.course !== 'ko') return foreign(word, gloss);
     const c = word.replace(/[.,!?"“”'()]/g, ''); if (!c) return null; const all = new Map(D.words().map(w => [w.w, w])), g = Object.assign(Object.create(extra()), gloss);
     const own = gloss || {}, hit = x => own[x] || all.get(x) || g[x]; if (hit(c)) return { ...hit(c), ex: true };
     const vb = verbs([...all.keys(), ...Object.keys(g), ...Object.keys(extra())]).get(c); if (vb) return { ...hit(vb), form: c };
@@ -238,8 +253,8 @@
   D.views.stories = (main, id) => {
     const all = D.stories(); if (!all.length) { main.innerHTML = `<div class="panel empty">${t('Hələ hekayə yoxdur.')}</div>`; return; }
     const s = all.find(x => x.id === id) || all[0], p = D.parseStory(s);
-    main.innerHTML = `<div class="home">${D.side(`${t('Hekayələr')} · 이야기`, 'story', all.map(x => ({ id: x.id, label: D.tr(D.parseStory(x).title), right: typeof x.level === 'string' ? x.level : '', on: x === s })))}<div class="panel"><article class="infocard inner"><div class="tpill">🎀 ${esc(D.tr(p.title))}</div><div class="row between"><span class="muted">${t('Sözə toxun: mənası və səsi')}</span><div class="row"><button class="btn soft sm" data-pl>▶️ ${t('Oxut')}</button><button class="btn soft sm" data-tr>🌐 ${t('Tərcümə')}</button>${D.rdBtn()}<button class="btn soft sm" data-act="copy" data-text="${esc(p.lines.map(l => l.w).join('\n'))}">📋 ${t('Kopyala')}</button></div></div>
-      ${p.lines.map((l, i) => `<div class="sline" data-i="${i}"><div class="story" lang="ko">${l.w.split(/\s+/).map(x => `<button data-word="${esc(x)}">${esc(x)}</button>`).join('')}${D.sayBtn(l.w)}</div>${D.rd(l.w)}<div class="tr" hidden>${esc(D.tr(l.tr))}</div></div>`).join('')}</article></div></div>`; seeSide();
+    main.innerHTML = `<div class="home">${D.side(`${t('Hekayələr')} · ${D.lbl('stories')}`, 'story', all.map(x => ({ id: x.id, label: D.tr(D.parseStory(x).title), right: typeof x.level === 'string' ? x.level : '', on: x === s })))}<div class="panel"><article class="infocard inner"><div class="tpill">🎀 ${esc(D.tr(p.title))}</div><div class="row between"><span class="muted">${t('Sözə toxun: mənası və səsi')}</span><div class="row"><button class="btn soft sm" data-pl>▶️ ${t('Oxut')}</button><button class="btn soft sm" data-tr>🌐 ${t('Tərcümə')}</button>${D.rdBtn()}<button class="btn soft sm" data-act="copy" data-text="${esc(p.lines.map(l => l.w).join('\n'))}">📋 ${t('Kopyala')}</button></div></div>
+      ${p.lines.map((l, i) => `<div class="sline" data-i="${i}"><div class="story" lang="${D.settings.course}">${D.toks(l.w).map(x => `<button data-word="${esc(x)}">${esc(x)}</button>`).join('')}${D.sayBtn(l.w)}</div>${D.rd(l.w)}<div class="tr" hidden>${esc(D.tr(l.tr))}</div></div>`).join('')}</article></div></div>`; seeSide();
     let run = null; D.onLeave(() => { run = null; hideTip(); D.audio.stop(); });
     D.$('.infocard', main).addEventListener('click', e => { const b = e.target.closest('[data-word]'); if (!b) return hideTip(); hideTip(); const r = D.lookup(b.dataset.word, p.gloss), c = b.dataset.word.replace(/[.,!?"]/g, ''); b.classList.add('on'); D.audio.say(c); tip = document.createElement('div'); tip.className = 'tip'; tip.innerHTML = `<b class="ko">${esc(r ? r.w + (r.tail ? ' + ' + r.tail : '') : c)}</b> [${esc(D.latin(c))}]<br>${r ? esc(D.tr(r.tr)) : t('Lüğətdə yoxdur')}`; document.body.appendChild(tip); const q = b.getBoundingClientRect(); tip.style.left = Math.min(innerWidth - 134, Math.max(134, q.left + q.width / 2)) + 'px'; tip.style.top = Math.max(70, q.top - 6) + 'px'; });
     window.addEventListener('scroll', hideTip, { passive: true, once: true });
@@ -263,7 +278,7 @@
   const hide = () => { if (tip) tip.remove(); tip = null; D.$$('[data-word].on').forEach(b => b.classList.remove('on')); };
   const open = b => {
     const was = b.classList.contains('on'); hide(); if (was) return;
-    const c = b.dataset.word.replace(/[.,!?"“”()]/g, ''); if (!c) return;
+    const c = b.dataset.word.replace(/[.,!?:;«»"“”()]/g, '').trim(); if (!c) return;
     const [v, id] = D.route(), s = v === 'stories' && (D.stories().find(x => x.id === id) || D.stories()[0]), r = D.lookup(c, s && D.parseStory(s).gloss);
     b.classList.add('on'); D.audio.say(c); y = scrollY; tip = document.createElement('div'); tip.className = 'tip';
     tip.innerHTML = `<b class="ko">${esc(r ? r.w + (r.tail ? ' + ' + r.tail : '') : c)}</b> ${esc(D.readOf(c))}<br>${r ? esc(D.tr(r.tr)) : L('Lüğətdə yoxdur', 'Not in the dictionary')}<br><button class="btn soft sm"></button>`;
@@ -282,7 +297,7 @@
   // Dialoq, qrammatika və söz kartlarına düymələri qoy
   const dress = () => {
     D.$$('#main .turn button.say').forEach(b => { const d = document.createElement('div'); d.className = 'say'; d.innerHTML = b.innerHTML; D.$('.ko', d).insertAdjacentHTML('afterend', D.sayBtn(b.dataset.text, { sm: 1 })); b.replaceWith(d); });
-    D.$$('#main .turn .say .ko:not(.taps), #main .ex .grow > .ko:not(.taps)').forEach(k => { k.classList.add('taps'); k.innerHTML = k.textContent.split(/\s+/).filter(Boolean).map(x => `<button class="tapw" data-word="${esc(x)}">${esc(x)}</button>`).join(' '); });
+    D.$$('#main .turn .say .ko:not(.taps), #main .ex .grow > .ko:not(.taps)').forEach(k => { k.classList.add('taps'); k.innerHTML = D.toks(k.textContent).filter(Boolean).map(x => `<button class="tapw" data-word="${esc(x)}">${esc(x)}</button>`).join(' '); });
     D.$$('#main .words .wordcell:not(.dressed)').forEach(c => { c.classList.add('dressed'); const w = D.$('.flip', c).dataset.say; c.insertAdjacentHTML('afterbegin', `<button class="iconbtn sm addw" data-w="${esc(w)}" aria-label="${L('Lüğətə əlavə et', 'Add to my dictionary')}: ${esc(w)}">${has(w) ? '✅' : '➕'}</button>`); });
     if (tip && !D.$('[data-word].on')) hide();
   };

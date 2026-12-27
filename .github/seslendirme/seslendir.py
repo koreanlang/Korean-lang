@@ -12,10 +12,46 @@ tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(num_threa
     st + 'vocoder.int8.onnx', st + 'tts.json', st + 'unicode_indexer.bin', st + 'voice.bin'))))
 rec = so.OfflineRecognizer.from_sense_voice(model=sv + 'model.int8.onnx', tokens=sv + 'tokens.txt', language='ko', use_itn=False, num_threads=2)
 
+# Fransızca: Parakeet v3 eşidir, eSpeak isə yazını səsə çevirir (parle = parles, eyni səslənir)
+fr = None
 
-def gen(text, sid, steps, speed):
+
+def french():
+    global fr
+    if fr:
+        return fr
+    import logging
+    import espeakng_loader
+    from phonemizer.backend import EspeakBackend
+    from phonemizer.backend.espeak.wrapper import EspeakWrapper
+    EspeakWrapper.set_library(espeakng_loader.get_library_path())
+    EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
+    pk = glob.glob(MODEL + '/sherpa-onnx-nemo-parakeet*/')[0]
+    asr = so.OfflineRecognizer.from_transducer(encoder=pk + 'encoder.int8.onnx', decoder=pk + 'decoder.int8.onnx', joiner=pk + 'joiner.int8.onnx',
+                                               tokens=pk + 'tokens.txt', num_threads=2, model_type='nemo_transducer')
+    es = EspeakBackend('fr-fr', language_switch='remove-flags', logger=logging.getLogger('espeak'))
+    tab = str.maketrans({'ɛ': 'e', 'ɔ': 'o', 'œ': 'ø', 'ə': 'ø', 'ɑ': 'a'})
+    fr = asr, lambda t: re.sub(r'[\s‿ː-]', '', (es.phonemize([t], strip=True) or [''])[0]).translate(tab)
+    return fr
+
+
+def score_fr(f, want):
+    asr, ph = french()
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ar', '16000', '-ac', '1', '-'], capture_output=True, check=True).stdout
+    a, best = np.frombuffer(raw, 'f'), 0
+    for n in ((1,) if len(want.split()) > 2 else (3, 1)):  # tək söz üç dəfə təkrarlananda daha dəqiq tanınır
+        z = asr.create_stream()
+        z.accept_waveform(16000, np.concatenate([np.zeros(5600, 'f')] + [np.concatenate([a, np.zeros(4000, 'f')])] * n))
+        asr.decode_stream(z)
+        best = max(best, difflib.SequenceMatcher(None, ph(z.result.text), ph(want) * n).ratio())
+        if best >= .97:
+            break
+    return best
+
+
+def gen(text, sid, steps, speed, lang='ko'):
     g = so.GenerationConfig()
-    g.sid, g.num_steps, g.speed, g.extra = sid, steps, speed, {'lang': 'ko'}
+    g.sid, g.num_steps, g.speed, g.extra = sid, steps, speed, {'lang': lang}
     o = tts.generate(text, g)
     return np.array(o.samples, 'f'), o.sample_rate
 
@@ -63,6 +99,7 @@ def score(heard, want):
 
 
 TRY = [(1, 8, .92, 0), (1, 12, .92, 1), (1, 14, .85, 0), (1, 10, 1, 1), (1, 16, .8, 1), (1, 20, .95, 0), (0, 12, .9, 1), (0, 16, .85, 0), (3, 12, .9, 1)]
+TRY_FR = [(0, 10, .9), (0, 16, .85), (1, 10, .9), (3, 12, .9), (0, 12, 1), (1, 16, .82), (2, 12, .9), (0, 20, .8), (4, 12, .9)]
 new = json.load(open(os.environ.get('YENI', 'yeni.json'), encoding='utf-8'))
 skip = json.load(open(SKIP, encoding='utf-8')) if os.path.exists(SKIP) else []
 tmp = tempfile.mkdtemp()
@@ -71,7 +108,22 @@ for x in new:
     k, f, best = x['k'], f"ses/{x['f']}.mp3", 0
     assert re.fullmatch(r'[0-9a-z]+', x['f'])
     good = .999 if len(k) == 1 else .97 if len(k) < 5 else .93
-    for i, (sid, steps, speed, dot) in enumerate(TRY):
+    if x.get('c') == 'fr':
+        for sid, steps, speed in TRY_FR:
+            a, sr = gen(x['s'] if re.search(r'[.?!]$', x['s']) else x['s'] + '.', sid, steps, speed, 'fr')
+            if (np.abs(a) > .03).sum() < 800:
+                continue
+            c = f'{tmp}/c.mp3'
+            save(a, sr, c)
+            q = score_fr(c, x['s'])
+            if q > best:
+                best = q
+                os.replace(c, f'{tmp}/best.mp3')
+            if q >= .97:
+                break
+        if best < .88:
+            best = 0
+    for i, (sid, steps, speed, dot) in enumerate(TRY if x.get('c', 'ko') == 'ko' else []):
         a, sr = gen(k + '.' if dot else re.sub(r'[‘’~]', '', x['s']), sid, steps, speed)
         if (np.abs(a) > .03).sum() < 800:
             continue
@@ -83,7 +135,7 @@ for x in new:
             os.replace(c, f'{tmp}/best.mp3')
         if q >= good:
             break
-    if best >= (.999 if len(k) == 1 else .85):
+    if best >= (.999 if len(k) == 1 else .85) and best:
         subprocess.run(['cp', f'{tmp}/best.mp3', f], check=True)
         done += 1
     else:
@@ -92,7 +144,7 @@ for x in new:
 
 names = ' '.join(sorted(n[:-4] for n in os.listdir('ses') if n.endswith('.mp3')))
 with open('ses/siyahi.js', 'w', encoding='utf-8') as o:
-    o.write('/* Hazır koreya səslərinin siyahısı. Səslər Supertonic 2 ilə yaradılıb (OpenRAIL-M). Bu faylı GitHub özü yeniləyir. */\n')
+    o.write('/* Hazır səslərin siyahısı. Səslər Supertonic 2 ilə yaradılıb (OpenRAIL-M). Bu faylı GitHub özü yeniləyir. */\n')
     o.write(f"D.audio.setPack('{names}');\n")
 if skip:
     json.dump(sorted(set(skip)), open(SKIP, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

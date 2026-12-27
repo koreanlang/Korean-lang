@@ -39,7 +39,8 @@
   // Oxunuş bir dəfə azərbaycan hərflərinə keçir; sonra seçim istifadəçinindir
   if (!D.settings.latin2) { D.settings.latin2 = 1; if (D.settings.lang === 'az') D.settings.latin = 'az'; }
   D.t = (s, v) => {
-    let r = (D.i18n[D.settings.lang] || {})[s] || s;
+    let r = (D.i18n[D.settings.lang] || {})[s] || s; const c = D.course().say;
+    if (c) r = D.settings.lang === 'az' ? r.replace(/koreya/g, c.az).replace(/Koreya/g, c.az[0].toUpperCase() + c.az.slice(1)) : r.replace(/Korean/g, c[D.settings.lang] || c.en);
     if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]);
     return r;
   };
@@ -51,6 +52,17 @@
     return o[D.settings.lang] || o[langIds[0]] || Object.values(o).find(Boolean) || '';
   };
   D.course = () => D.cfg.courses.find(c => c.id === D.settings.course) || D.cfg.courses[0];
+  if (!D.cfg.courses.some(c => c.id === D.settings.course)) D.settings.course = D.cfg.courses[0].id;
+  const face = () => { const r = document.documentElement; r.dataset.course = D.settings.course; }; face(); D.onEvent('settings', face);
+  D.lbl = k => (D.course().labels || {})[k] || '';
+  // Səviyyələr
+  D.levels = c => (D.cfg.courses.find(x => x.id === (c || D.settings.course)) || {}).levels || [];
+  D.level = () => { const l = D.levels(), v = (D.settings.levels || {})[D.settings.course]; return (l.find(x => x.id === v) || l[0] || {}).id; };
+  D.setLevel = id => { D.settings.levels = { ...(D.settings.levels || {}), [D.settings.course]: id }; D.saveSettings(); };
+  D.setCourse = id => { if (id === D.settings.course || !D.cfg.courses.some(c => c.id === id)) return; D.audio.stop(); D.settings.course = id; D.saveSettings(); D.emit('course', id); };
+  // Cümləni sözlərə böl: "Ça va ?" → Ça, va ?
+  D.toks = s => String(s).trim().split(/[\s\u00a0]+(?![?!:;»])/);
+  D.bare = s => s.replace(/[\s\u00a0]*[.,!?:;…]+$/, '');
 
   // ---------- kiçik köməkçilər ----------
   D.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

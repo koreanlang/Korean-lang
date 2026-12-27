@@ -12,5 +12,11 @@ window.DILCATE_LESSON_FILES = [
   '23-tarix',
   '24-sevimli',
   '25-mekteb',
-  '26-hava'
+  '26-hava',
+  'fr-01-oxunus',
+  'fr-02-salam',
+  'fr-03-haradan',
+  'fr-04-aile',
+  'fr-05-sevimli',
+  'fr-06-kafe'
 ];

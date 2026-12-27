@@ -74,7 +74,7 @@ Hazırda müəllim qız dərslərdən cavab verir: pulsuz və offline. Sərbəst
 
 ## 6. Dil əlavə etmək
 - **Saytın dili** (məs. rus): `i18n/en.js` faylını `ru.js` adı ilə kopyalayıb tərcümə edin, `config.js` → `languages` siyahısına əlavə edin. Dərslərdə üçüncü tərcümə: `안녕 | salam | hi | привет`.
-- **Öyrədilən dil** (məs. yapon): `config.js` → `courses` siyahısına əlavə edin, dərslərdə `course: 'ja'` yazın.
+- **Öyrədilən dil** və **səviyyələr**: `config.js` → `courses`. Dərs faylında `course: 'fr'` və `level: 'a2'` yazın; yazılmasa, dərs koreya dilinin birinci səviyyəsinə düşür. Fransızca oxunuş: `js/french.js`, əlavə sözlər: `content/fransiz.js`.
 
 ## 7. Tez-tez lazım olanlar
 - **Rəfdəki kartın emojisi:** dərsdə `icon: '🌸'`, paneldə "Kartın emojisi".

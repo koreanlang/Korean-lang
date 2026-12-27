@@ -151,20 +151,20 @@ _ 저녁 여덟 시{에} 만나요. | Axşam saat səkkizdə görüşürük. | W
 + 읽을까요?
 - 읽까요?
 - 일을까요?
-_ 우리 내일 같이 음악을 {들을까요}? (듣다) | Sabah birlikdə musiqi dinləyək? | Shall we listen to music together tomorrow?
+_ 우리 내일 같이 음악을 {들을까요}? | Sabah birlikdə musiqi dinləyək? (듣다) | Shall we listen to music together tomorrow? (듣다)
 
 # -(으)ㅂ시다 düzəldin | Make -(으)ㅂ시다
 ? 사다 →
 + 삽시다
 - 사읍시다
 - 살시다
-_ 같이 한국어를 {공부합시다}. (공부하다) | Gəlin birlikdə koreya dili oxuyaq. | Let's study Korean together.
+_ 같이 한국어를 {공부합시다}. | Gəlin birlikdə koreya dili oxuyaq. (공부하다) | Let's study Korean together. (공부하다)
 ? Müdirinizlə nahar etmək istəyirsiniz. Nə deyərsiniz? | You want to have lunch with your boss. What do you say?
 + 같이 점심을 먹을까요?
 - 같이 점심을 먹읍시다.
 
 # -고 ilə birləşdirin | Join with -고
-_ 우리 집은 {크고} 학교에서 가까워요. (크다) | Evimiz böyükdür və məktəbə yaxındır. | Our house is big and near the school.
+_ 우리 집은 {크고} 학교에서 가까워요. | Evimiz böyükdür və məktəbə yaxındır. (크다) | Our house is big and near the school. (크다)
 ~ 저는 커피를 마시고 친구는 빵을 먹어요. | Mən qəhvə içirəm, dostum isə çörək yeyir. | I am drinking coffee and my friend is eating bread.
 ~ 주말에 같이 영화를 볼까요? | Həftəsonu birlikdə filmə baxaq? | Shall we watch a film together at the weekend?
 

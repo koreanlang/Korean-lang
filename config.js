@@ -17,10 +17,16 @@ window.DILCATE_CONFIG = {
   ],
 
   /* Öyrədilən dillər. Yeni kurs (məs. yapon): bura əlavə edin, dərs faylında  course: 'ja'  yazın.
-     tts — səsləndirmə dilinin kodu. */
+     tts — səsləndirmə dilinin kodu. levels — səviyyələr: dərs faylında  level: 'middle'  yazılmasa, dərs birinci səviyyəyə düşür. */
   courses: [
-    { id: 'ko', name: { az: 'Koreya dili', en: 'Korean' }, native: '한국어', tts: 'ko-KR' }
-    // { id: 'ja', name: { az: 'Yapon dili', en: 'Japanese' }, native: '日本語', tts: 'ja-JP' }
+    { id: 'ko', icon: '🍜', name: { az: 'Koreya dili', en: 'Korean' }, native: '한국어', tts: 'ko-KR', hello: '안녕하세요', welcome: '천만에요',
+      labels: { lessons: '수업', topics: '주제', dict: '단어장', test: '시험', stories: '이야기' },
+      levels: [{ id: 'basic', name: 'Başlanğıc | Beginner', native: '초급' }, { id: 'middle', name: 'Orta | Intermediate', native: '중급' }, { id: 'high', name: 'Yüksək | Advanced', native: '고급' }] },
+    { id: 'fr', icon: '🥐', name: { az: 'Fransız dili', en: 'French' }, native: 'Français', tts: 'fr-FR', hello: 'Bonjour !', welcome: 'De rien !',
+      say: { az: 'fransız', en: 'French' },   // yazılarda "koreya" sözünün yerinə
+      labels: { lessons: 'Leçons', topics: 'Thèmes', dict: 'Vocabulaire', test: 'Examen', stories: 'Histoires' },
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner' }, { id: 'a2', name: 'A2 · Əsas | A2 · Elementary' }, { id: 'b1', name: 'B1 · Orta | B1 · Intermediate' }, { id: 'b2', name: 'B2 · Yüksək | B2 · Upper intermediate' }] }
+    // { id: 'ja', icon: '🍣', name: { az: 'Yapon dili', en: 'Japanese' }, native: '日本語', tts: 'ja-JP', say: { az: 'yapon', en: 'Japanese' }, levels: [{ id: 'n5', name: 'N5 | N5' }] }
   ],
 
   /* Hansı giriş düymələri görünsün. Facebook və GitHub əvvəlcə Firebase-də açılmalıdır (OXU-MENI.md, 3-cü addım). */

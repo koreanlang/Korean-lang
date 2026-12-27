@@ -148,7 +148,7 @@ _ 요즘 자주 쉬지 {못해요}. | Son vaxtlar tez-tez dincələ bilmirəm. |
 + 저는 야구해요.
 - 저는 야구 못해요.
 - 저는 야구를 배워요.
-_ 저는 주말에 농구를 {연습해요}. (연습하다) | Mən həftəsonu basketbol məşq edirəm. | I practise basketball at the weekend.
+_ 저는 주말에 농구를 {연습해요}. | Mən həftəsonu basketbol məşq edirəm. (연습하다) | I practise basketball at the weekend. (연습하다)
 ? 저는 김치를 먹지 못해요. =
 + 저는 김치를 못 먹어요.
 - 저는 김치를 잘 먹어요.

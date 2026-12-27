@@ -118,8 +118,8 @@ en: To ask, say **어때요?** (formal: **어떻습니까?**). Rain and snow tak
 + 나빠요
 - 나쁘어요
 - 나뻐요
-_ 오늘 날씨가 {따뜻해요}. (따뜻하다) | Bu gün hava ilıqdır. | The weather is warm today.
-_ 하늘이 {맑아요}. (맑다) | Səma aydındır. | The sky is clear.
+_ 오늘 날씨가 {따뜻해요}. | Bu gün hava ilıqdır. (따뜻하다) | The weather is warm today. (따뜻하다)
+_ 하늘이 {맑아요}. | Səma aydındır. (맑다) | The sky is clear. (맑다)
 
 # İnkar edin | Say "not"
 ? 비가 와요? 아니요, …

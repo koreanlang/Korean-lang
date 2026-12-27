@@ -127,7 +127,7 @@ If you are both leaving, you both say 안녕히 가세요.
 ? 저는 주말에 도서관… 가요.
 + 에
 - 한테
-_ 어머니{에게} 선물을 줘요. | Anama hədiyyə verirəm. (yazı dili) | I give my mother a present. (written style)
+_ 어머니{에게} 선물을 줘요. | Anama hədiyyə verirəm. | I give my mother a present. (written style) (yazı dili)
 
 # "Yalnız" deyin | Say "only"
 _ 저는 우유{만} 마셔요. | Mən yalnız süd içirəm. | I only drink milk.
@@ -206,7 +206,7 @@ O 선생님이 이 사람을 도와줘요. | Müəllim bu adama kömək edir. | 
 - 사진
 
 # Boşluğu doldurun | Fill in the blank
-_ 소피 씨{한테} 선물을 보내요. | Sofiyə hədiyyə göndərir. (danışıq dili) | The writer sends Sophie a present. (spoken style)
+_ 소피 씨{한테} 선물을 보내요. | Sofiyə hədiyyə göndərir. | The writer sends Sophie a present. (spoken style) (danışıq dili)
 `,
 
   speak: `

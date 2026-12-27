@@ -12,7 +12,7 @@
   const key = s => s.replace(/[.,!~"“”'‘’()]/g, ' ').replace(/\s+/g, ' ').replace(/ \?/g, '?').trim();
   const name = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return h.toString(36); };
   let pack = null; A.setPack = l => { pack = new Set(l.split(' ')); };
-  A.packed = text => { if (!pack) return ''; const k = key(text), f = [name(k), name(k.replace(/\?/g, ''))].find(x => pack.has(x)); return f ? `ses/${f}.mp3` : ''; };
+  A.packed = (text, c = 'ko') => { if (!pack) return ''; const k = (c === 'ko' ? '' : c + ':') + key(text), f = [name(k), name(k.replace(/\?/g, ''))].find(x => pack.has(x)); return f ? `ses/${f}.mp3` : ''; };
   { const s = document.createElement('script'); s.src = 'ses/siyahi.js'; document.head.appendChild(s); }
   let turn = 0, keep = null;
   A.stop = () => { turn++; if (synth && (synth.speaking || synth.pending)) synth.cancel(); if (playing) { playing.pause(); playing = null; } };
@@ -36,7 +36,7 @@
   A.say = async (text, o = {}) => {
     const busy = synth && (synth.speaking || synth.pending); A.stop(); if (!text) return; const me = turn, rate = o.rate || D.settings.rate, lang = o.lang || D.course().tts, clip = o.clip || A.clips[text];
     if (clip && await file(clip, o.rate && o.rate < .7 ? .7 : 1, me)) return;
-    const f = lang.startsWith('ko') && A.packed(text); if (f && await file(f, rate / .85, me)) return;
+    const f = A.packed(text, lang.slice(0, 2)); if (f && await file(f, rate / .85, me)) return;
     if (me === turn) await device(text, lang, rate, me, busy);
   };
   D.acts.say = (b, e) => { e.stopPropagation(); A.say(b.dataset.text, { rate: b.dataset.slow ? .5 : 0, lang: b.dataset.lang }); };

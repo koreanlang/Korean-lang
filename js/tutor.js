@@ -5,6 +5,7 @@
   let log = D.store.get('chat', []), busy = false, game = null, moodT;
   const aiReady = () => D.cfg.ai.enabled && D.user && navigator.onLine;
   D.aiState = () => ({ on: D.cfg.ai.enabled, ready: aiReady(), adult: D.store.get('ai18', false) });
+  const isKo = () => D.settings.course === 'ko';
   const useAI = () => aiReady() && D.store.get('ai18', false);
 
   // ================= OFFLINE BEYİN =================
@@ -12,34 +13,37 @@
   const wl = w => `${w.w}${D.latin(w) ? ` [${D.latin(w)}]` : ''} — ${D.tr(w.tr)}`;
   const findTr = q => { const all = D.words(), f = x => low(D.tr(x.tr)).split(/[;,()]/).map(s => s.trim()); return all.find(w => f(w).includes(q)) || (q.length > 2 && all.find(w => f(w).some(s => s.startsWith(q)))); };
   const sentences = () => D.lessons().flatMap(l => [...l.grammar.flatMap(g => g.ex), ...l.dialogue]);
+  // Yazılan mətn öyrənilən dildədirmi? Koreyada hərflərdən, başqa dillərdə dərslərdəki sözlərdən bilinir
+  const flat = s => D.bare(s).toLowerCase().replace(/[‘’]/g, "'").replace(/[\s\u00a0.,!?-]+/g, ' ').trim();
+  const own = text => { if (isKo()) return (text.match(/[ㄱ-ㅣ가-힣]+(?:\s+[가-힣]+)*/) || [])[0]; const c = text.trim(); if (!c || /[əğışöü]/i.test(c) || findTr(low(c))) return undefined; if (game && game.type === 'role') return c; const f = flat(c); if (sentences().some(x => flat(x.w) === f)) return c; const p = D.toks(c); return p.length && p.every(x => D.lookup(x)) ? c : undefined; };
   const brain = text => {
-    const q = low(text).replace(/[?!."“”]/g, '').trim(), kor = (text.match(/[ㄱ-ㅣ가-힣]+(?:\s+[가-힣]+)*/) || [])[0];
+    const q = low(text).replace(/[?!."“”]/g, '').trim(), kor = own(text);
     if (game) {
       if (/^(dayan|bəsdir|stop|dur|enough)$/.test(q)) { const g = game; game = null; if (g.type === 'fb') return { text: t('Yaxşı, heç nə göndərmədim.') }; return { text: g.n ? t('Yaxşı oynadıq! {a} / {n} düzgün.', { a: g.ok, n: g.n }) : t('Yaxşı, sonra davam edərik.') }; }
-      if (game.type === 'quiz') { const w = game.w, ok = game.dir ? H.has(text) && text.replace(/[\s.!?]/g, '') === w.w.replace(/\s/g, '') : low(D.tr(w.tr)).split(/[;,()]/).map(s => s.trim()).some(s => s && (s === q || (q.length > 2 && s.startsWith(q)))); game.n++; if (ok) game.ok++; D.srs.grade(w.w, ok); if (ok) D.addXP(2); else D.saveProgress(); D.audio.beep(ok); const head = ok ? t('Düzdür!') : t('Düzgün cavab: {a}', { a: wl(w) }); if (game.n >= 6) { const g = game; game = null; return { text: head + '\n\n' + t('Oyun bitdi: {a} / {n}. Bir də oynayaq?', { a: g.ok, n: g.n }), mood: 'happy' }; } return { text: head + '\n\n' + ask(), mood: ok ? 'happy' : 'oops', say: game.dir ? '' : game.w.w }; }
+      if (game.type === 'quiz') { const w = game.w, ok = game.dir ? (isKo() ? H.has(text) && text.replace(/[\s.!?]/g, '') === w.w.replace(/\s/g, '') : !!D.french.check(text, w.w)) : low(D.tr(w.tr)).split(/[;,()]/).map(s => s.trim()).some(s => s && (s === q || (q.length > 2 && s.startsWith(q)))); game.n++; if (ok) game.ok++; D.srs.grade(w.w, ok); if (ok) D.addXP(2); else D.saveProgress(); D.audio.beep(ok); const head = ok ? t('Düzdür!') : t('Düzgün cavab: {a}', { a: wl(w) }); if (game.n >= 6) { const g = game; game = null; return { text: head + '\n\n' + t('Oyun bitdi: {a} / {n}. Bir də oynayaq?', { a: g.ok, n: g.n }), mood: 'happy' }; } return { text: head + '\n\n' + ask(), mood: ok ? 'happy' : 'oops', say: game.dir ? '' : game.w.w }; }
       if (game.type === 'role') { const L = game.L, line = L.dialogue[game.i], sc = kor ? D.audio.similar(text, line.w) : 0, ok = sc >= .75; if (!ok && !game.miss) { game.miss = 1; return { text: t('Yaxınlaşdınız. Bunu deməlisiniz: {a}', { a: D.tr(line.tr) }) + '\n' + t('İpucu: {a}', { a: line.w.split(' ')[0] + ' …' }), mood: 'think' }; } game.miss = 0; game.i++; return role(ok ? t('Əla!') : t('Düzgünü: {a}', { a: line.w })); }
     }
-    if (/(bizə yaz|sizə yaz|rəy(im)?\b|fikrim var|şikayət|təklif|feedback|komanda|admin|əlaqə|problem|işləmir)/.test(q) && !kor && !/(koreya|necə deyilir|nə demək)/.test(q)) return D.user ? (game = { type: 'fb' }, { text: t('Buyurun, fikrinizi və ya probleminizi yazın. Komandamıza çatdıracağam, cavab da burada görünəcək. Fikrinizi dəyişsəniz, "dayan" yazın.'), mood: 'happy' }) : { text: t('Fikrinizi komandamıza çatdıra bilərəm. Cavab yaza bilməyimiz üçün əvvəlcə hesabınıza daxil olun.'), act: ['login', t('Daxil ol / Qeydiyyat')] };
-    if (/^(salam|hi|hello|hey|안녕|안녕하세요)/.test(q)) return { text: '안녕하세요! ' + t('Bu gün nə edək? Söz soruşun, oyun oynayaq və ya dialoq quraq.'), say: '안녕하세요!', mood: 'happy' };
-    if (/(təşəkkür|sağ ol|çox sağ|thank|감사|고마)/.test(q)) return { text: '천만에요! ' + t('(Dəyməz!) Sizinlə öyrənmək xoşdur.'), say: '천만에요', mood: 'happy' };
+    if (/(bizə yaz|sizə yaz|rəy(im)?\b|fikrim var|şikayət|təklif|feedback|komanda|admin|əlaqə|problem|işləmir)/.test(q) && !kor && !/(koreya|fransız|necə deyilir|nə demək)/.test(q)) return D.user ? (game = { type: 'fb' }, { text: t('Buyurun, fikrinizi və ya probleminizi yazın. Komandamıza çatdıracağam, cavab da burada görünəcək. Fikrinizi dəyişsəniz, "dayan" yazın.'), mood: 'happy' }) : { text: t('Fikrinizi komandamıza çatdıra bilərəm. Cavab yaza bilməyimiz üçün əvvəlcə hesabınıza daxil olun.'), act: ['login', t('Daxil ol / Qeydiyyat')] };
+    if (/^(salam|hi|hello|hey|bonjour|salut|안녕|안녕하세요)/.test(q)) return { text: D.course().hello + (isKo() ? '! ' : ' ') + t('Bu gün nə edək? Söz soruşun, oyun oynayaq və ya dialoq quraq.'), say: D.course().hello, mood: 'happy' };
+    if (/(təşəkkür|sağ ol|çox sağ|thank|merci|감사|고마)/.test(q)) return { text: D.course().welcome + (isKo() ? '! ' : ' ') + t('(Dəyməz!) Sizinlə öyrənmək xoşdur.'), say: D.course().welcome, mood: 'happy' };
     if (/(oyun|yoxla|test|quiz|sorğu)/.test(q)) { game = { type: 'quiz', n: 0, ok: 0 }; const a = ask(); return { text: t('Oynayaq! 6 sual. Dayandırmaq üçün "dayan" yazın.') + '\n\n' + a, say: game.dir ? '' : game.w.w, mood: 'happy' }; }
     if (/(dialoq|rol|role|söhbət quraq)/.test(q)) { const ls = D.lessons().filter(l => l.dialogue.length), d = ls.filter(l => D.p.lessons[l.id]); const L = (d.length ? D.shuffle(d) : ls)[0]; if (!L) return { text: t('Bu kursda hələ dialoq yoxdur.') }; game = { type: 'role', L, i: 0, me: L.dialogue[1].who }; return role(t('"{a}" dərsinin dialoqu. Siz {b} rolundasınız.', { a: D.tr(L.title), b: game.me })); }
     const num = q.match(/\d[\d\s,]*/); if (num && D.settings.course === 'ko') { const n = +num[0].replace(/[\s,]/g, ''); if (n < 1e8) { const s = H.sino(n), nt = H.native(n); return { text: `${n}\n${t('Pul, tarix, dəqiqə')}: ${s} [${H.latin(s)}]${nt ? `\n${t('Əşya, yaş, saat')}: ${nt} [${H.latin(nt)}]` : ''}`, say: s }; } }
     // qrammatika
-    const gr = D.lessons().flatMap(l => l.grammar.map(g => ({ g, l }))), gt = kor && gr.find(x => D.tr(x.g.title).split(/[^ㄱ-ㅣ가-힣]+/).filter(Boolean).includes(kor.replace(/\s/g, ''))), gq = !kor && q.length > 3 && gr.find(x => low(D.tr(x.g.title)).includes(q) || low(D.tr(x.l.title)).includes(q));
+    const gr = D.lessons().flatMap(l => l.grammar.map(g => ({ g, l }))), gt = kor && gr.find(x => D.tr(x.g.title).split(isKo() ? /[^ㄱ-ㅣ가-힣]+/ : /[^a-zà-ÿœ']+/i).filter(Boolean).includes(kor.replace(/\s/g, ''))), gq = !kor && q.length > 3 && gr.find(x => low(D.tr(x.g.title)).includes(q) || low(D.tr(x.l.title)).includes(q));
     if (gt || gq) { const { g, l } = gt || gq; return { text: `${D.tr(g.title)}\n\n${D.tr(g.text).replace(/\*\*/g, '')}\n\n${g.ex.slice(0, 2).map(x => `${x.w}\n${D.tr(x.tr)}`).join('\n\n')}`, to: l, say: (g.ex[0] || {}).w }; }
     if (kor) {
-      const s = sentences().find(x => x.w.replace(/[\s.!?,]/g, '') === kor.replace(/\s/g, '')); if (s) return { text: wl(s), say: s.w };
-      const parts = [...new Set(kor.split(/\s+/))].map(x => ({ x, r: D.lookup(x) })), hit = parts.filter(p => p.r);
+      const s = sentences().find(x => isKo() ? x.w.replace(/[\s.!?,]/g, '') === kor.replace(/\s/g, '') : flat(x.w) === flat(kor)); if (s) return { text: wl(s), say: s.w };
+      const parts = [...new Set(!isKo() && D.lookup(kor) ? [kor] : D.toks(kor))].map(x => ({ x, r: D.lookup(x) })), hit = parts.filter(p => p.r);
       if (hit.length) { const r = hit[0].r, l = D.lesson(r.lesson); return { text: hit.map(p => (p.r.tail ? `${p.x} = ${p.r.w} + ${p.r.tail}\n` : '') + wl(p.r)).join('\n\n'), say: kor, to: hit.length === 1 && l }; }
       return { text: t('"{a}" [{b}] sözü dərslərdə yoxdur, amma oxunuşunu dinlədə bilərəm. Hərfləri: {c}', { a: kor, b: H.latin(kor), c: [...kor].map(c => H.is(c) ? H.split(c).filter(Boolean).join('+') : c).join('  ') }), say: kor, mood: 'think' };
     }
-    const core = q.replace(/\b(koreyaca|koreya dilində|necə deyilir|nə deməkdir|nədir|necədir|necə yazılır|sözü|how do you say|how to say|what is|what does|mean|in korean)\b/g, '').replace(/(koreyaca|koreya dilində|necə deyilir|nə deməkdir|necə yazılır)/g, '').trim();
+    const core = q.replace(/\b(koreyaca|koreya dilində|fransızca|fransız dilində|necə deyilir|nə deməkdir|nədir|necədir|necə yazılır|sözü|how do you say|how to say|what is|what does|mean|in korean|in french)\b/g, '').replace(/(koreyaca|koreya dilində|fransızca|fransız dilində|necə deyilir|nə deməkdir|necə yazılır)/g, '').trim();
     const w = core && findTr(core); if (w) return { text: wl(w), say: w.w, to: D.lesson(w.lesson), mood: 'happy' };
     const s = core.length > 3 && sentences().find(x => low(D.tr(x.tr)).includes(core)); if (s) return { text: wl(s), say: s.w };
-    return { text: t('Bunu dərslərdə tapmadım. Mən bunları bacarıram: sözün tərcüməsi ("alma koreyaca"), koreyaca sözün mənası ("학교"), qrammatika ("은/는"), rəqəm ("250"), "oyun" və "dialoq".'), mood: 'think' };
+    return { text: t('Bunu dərslərdə tapmadım. Mən bunları bacarıram: sözün tərcüməsi ("alma koreyaca"), koreyaca sözün mənası, qrammatika mövzusu, "oyun" və "dialoq".'), mood: 'think' };
   };
-  const ask = () => { const seen = D.words().filter(w => D.srs.level(w.w) >= 0), pool = seen.length >= 6 ? seen : D.words().slice(0, 30), w = D.shuffle(pool.filter(x => !game.w || x.w !== game.w.w))[0]; game.w = w; game.dir = Math.random() < .4 && H.has(w.w); return game.dir ? t('Koreyaca necə deyilir: {a}?', { a: D.tr(w.tr) }) : t('Bu nə deməkdir: {a}?', { a: w.w }); };
+  const ask = () => { const seen = D.words().filter(w => D.srs.level(w.w) >= 0), pool = seen.length >= 6 ? seen : D.words().slice(0, 30), w = D.shuffle(pool.filter(x => !game.w || x.w !== game.w.w))[0]; game.w = w; game.dir = Math.random() < .4 && (!isKo() || H.has(w.w)); return game.dir ? t('Koreyaca necə deyilir: {a}?', { a: D.tr(w.tr) }) : t('Bu nə deməkdir: {a}?', { a: w.w }); };
   const role = pre => { const out = [pre]; let say = ''; const d = game.L.dialogue; while (game.i < d.length && d[game.i].who !== game.me) { out.push(`${d[game.i].who}: ${d[game.i].w}\n(${D.tr(d[game.i].tr)})`); say += d[game.i].w + ' '; game.i++; } if (game.i >= d.length) { game = null; D.addXP(8); out.push(t('Dialoq bitdi. Çox yaxşı! +8 XP')); return { text: out.join('\n\n'), say, mood: 'happy' }; } out.push(t('Sizin növbəniz. Koreyaca deyin: {a}', { a: D.tr(d[game.i].tr) })); return { text: out.join('\n\n'), say }; };
 
   // ================= AI =================
@@ -51,7 +55,7 @@ You are a teacher, not a companion: do not take part in romantic, sexual or viol
   // ================= GÖRÜNÜŞ =================
   const setMood = (m, ms) => { const g = D.$('.stage .girl'); if (!g) return; clearTimeout(moodT); g.innerHTML = D.avatar.html(m); if (ms) moodT = setTimeout(() => setMood('calm'), ms); };
   const speak = async s => { const g = D.$('.stage .girl'); if (g) g.classList.add('talk'); await D.audio.say(s); const h = D.$('.stage .girl'); if (h) h.classList.remove('talk'); };
-  const koreanOf = s => (s.match(/[가-힣][가-힣\s.,!?~0-9]*/g) || []).join(' ').trim();
+  const koreanOf = s => !isKo() ? '' : (s.match(/[가-힣][가-힣\s.,!?~0-9]*/g) || []).join(' ').trim();
   const bubble = m => { const k = m.me ? '' : (m.say || koreanOf(m.text)); return `<div class="msg ${m.me ? 'me' : ''}">${esc(m.text)}${k ? `<button class="iconbtn sm" data-act="tutorSay" data-text="${esc(k)}" aria-label="${t('Dinlə')}">${D.icon('sound')}</button>` : ''}${m.to ? `<div style="margin-top:7px"><button class="btn soft sm" data-act="go" data-to="lesson/${encodeURIComponent(m.to.id)}">${D.icon('book')} ${esc(D.tr(m.to.title))}</button></div>` : ''}${m.act ? `<div style="margin-top:7px"><button class="btn soft sm" data-act="${esc(m.act[0])}">${esc(m.act[1])}</button></div>` : ''}</div>`; };
   D.acts.tutorSay = b => speak(b.dataset.text);
   const draw = () => { const l = D.$('.tutor .log'); if (!l) return; l.innerHTML = log.map(bubble).join(''); l.scrollTop = l.scrollHeight; };
@@ -71,18 +75,19 @@ You are a teacher, not a companion: do not take part in romantic, sexual or viol
     busy = false;
   };
   D.tutorSay = say;
+  D.onEvent('course', () => { game = null; if (log.length < 2) log = []; });
   D.onEvent('reset', () => { log = []; game = null; D.store.del('chat'); D.store.del('ai18'); });
   let host = null; const paint = main => {
     host = main; const isBox = main.id === 'miabox';
     const o = D.avatar.current(), ai = D.aiState();
-    if (!log.length) log = [{ text: '안녕하세요! ' + t('Mən {n}. Sizə koreya dilini öyrənməkdə kömək edirəm. Söz soruşun və ya aşağıdakı düymələrdən birini seçin.', { n: o.name }), say: '안녕하세요!' }];
-    const chips = [t('Bizə yaz'), t('Oyun oynayaq'), t('Dialoq quraq'), t('"dost" koreyaca necə deyilir'), '은/는', '학교', '2026'];
+    if (!log.length) log = [{ text: D.course().hello + (isKo() ? '! ' : ' ') + t('Mən {n}. Sizə koreya dilini öyrənməkdə kömək edirəm. Söz soruşun və ya aşağıdakı düymələrdən birini seçin.', { n: o.name }), say: D.course().hello }];
+    const chips = [t('Bizə yaz'), t('Oyun oynayaq'), t('Dialoq quraq'), t('"dost" koreyaca necə deyilir'), ...(isKo() ? ['은/는', '학교', '2026'] : D.words().slice(0, 1).map(w => w.w))];
     main.innerHTML = `<div class="tutor"><div class="stage"><div class="girl">${D.avatar.html('calm')}</div><div class="plate"><div><h2>${esc(o.name)}</h2><span class="muted">${useAI() ? t('AI rejimi') : t('Dərs rejimi, offline işləyir')}</span></div><div class="row"><button class="btn soft sm" data-act="tutorSex">${o.sex === 'm' ? '👧 ' + t('Qız olsun') : '👦 ' + t('Oğlan olsun')}</button><button class="btn soft sm" data-act="avatarMaker">${D.icon('shirt')} ${t('Görünüşü')}</button>${ai.on ? `<button class="btn soft sm" data-act="aiToggle">${useAI() ? t('AI-ı söndür') : t('AI-ı aç')}</button>` : ''}</div></div></div>
       <div class="panel chat"><div class="log" role="log" aria-live="polite"></div><div class="chips">${chips.map(c => `<button class="btn soft sm" data-act="chip" data-text="${esc(c)}">${esc(c)}</button>`).join('')}</div><form class="say-bar"><button type="button" class="iconbtn" data-act="tutorMic" aria-label="${t('Koreyaca danış')}">${D.icon('mic')}</button><input name="q" autocomplete="off" maxlength="500" placeholder="${t('Yazın…')}" aria-label="${t('Yazın…')}"><button class="btn" aria-label="${t('Göndər')}">${D.icon('send')}</button><button type="button" class="iconbtn" data-act="chatClear" aria-label="${t('Söhbəti sil')}">${D.icon('trash')}</button></form></div></div>`;
     draw(); D.$('.say-bar', main).onsubmit = e => { e.preventDefault(); const v = e.target.q.value; e.target.q.value = ''; say(v); }; if (isBox) main.insertAdjacentHTML('beforeend', `<button class="iconbtn sm miax" data-act="mia" aria-label="${t('Bağla')}">✕</button>`);
   };
   const again = () => { if (host && host.isConnected) paint(host); D.renderMia(); };
-  D.acts.tutorSex = () => { D.setTutor(D.avatar.current().sex === 'm' ? 'f' : 'm'); add({ text: '안녕하세요! ' + t('Mən {n}.', { n: D.avatar.current().name }), say: '안녕하세요!' }); again(); };
+  D.acts.tutorSex = () => { D.setTutor(D.avatar.current().sex === 'm' ? 'f' : 'm'); add({ text: D.course().hello + (isKo() ? '! ' : ' ') + t('Mən {n}.', { n: D.avatar.current().name }), say: D.course().hello }); again(); };
   D.onEvent('teamReply', x => add({ text: t('Komandamız sizə yazdı:') + ' ' + x, act: ['writeUs', t('Yazışmanı aç')] }));
   D.views.tutor = main => { paint(main); D.onLeave(() => D.audio.stop()); };
   // Küncdəki dairə: toxunanda söhbət pəncərəsi açılır, səhifə itmir

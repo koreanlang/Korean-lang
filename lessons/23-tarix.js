@@ -149,9 +149,9 @@ _ 오늘이 {며칠}이에요? | Bu gün ayın neçəsidir? | What is the date t
 + 봤어요
 - 봐었어요
 - 보었어요
-_ 어제 방을 {청소했어요}. (청소하다) | Dünən otağı təmizlədim. | I cleaned the room yesterday.
-_ 지난주에 시험이 {있었어요}. (있다) | Keçən həftə imtahan var idi. | There was an exam last week.
-_ 일요일에 늦게 {일어났어요}. (일어나다) | Bazar günü gec qalxdım. | I got up late on Sunday.
+_ 어제 방을 {청소했어요}. | Dünən otağı təmizlədim. (청소하다) | I cleaned the room yesterday. (청소하다)
+_ 지난주에 시험이 {있었어요}. | Keçən həftə imtahan var idi. (있다) | There was an exam last week. (있다)
+_ 일요일에 늦게 {일어났어요}. | Bazar günü gec qalxdım. (일어나다) | I got up late on Sunday. (일어나다)
 
 # 에 lazımdır, yoxsa yox? | 에 or nothing?
 ? "Dünən dostumla görüşdüm." | "I met a friend yesterday."

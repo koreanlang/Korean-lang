@@ -34,7 +34,8 @@
   D.lessonTasks = L => [...L.drill, ...L.listen.tasks, ...L.read.tasks];
 
   D.parseLesson = raw => {
-    const L = { raw, id: String(raw.id), order: +raw.order || 999, course: raw.course || 'ko', unit: tr(raw.unit), title: tr(raw.title), native: raw.native || '', icon: raw.icon || '', goal: tr(raw.goal), text: texts(raw.text), note: texts(raw.note), audio: raw.audio || {}, image: raw.image || '' };
+    const L = { raw, id: String(raw.id), order: +raw.order || 999, course: raw.course || 'ko', level: raw.level || '', unit: tr(raw.unit), title: tr(raw.title), native: raw.native || '', icon: raw.icon || '', goal: tr(raw.goal), text: texts(raw.text), note: texts(raw.note), audio: raw.audio || {}, image: raw.image || '' };
+    const lv = D.levels(L.course); if (!lv.some(x => x.id === L.level)) L.level = (lv[0] || {}).id || '';
     L.letters = String(raw.letters || '').split(/[\s,]+/).filter(Boolean);
     L.words = lines(raw.words).map(D.parseWord).filter(w => w.w);
     L.grammar = []; let g = null, buf = [];
@@ -61,8 +62,8 @@
   D.setRemoteLessons = arr => { D.remoteLessons = {}; arr.forEach(r => { try { const l = D.parseLesson(r); l.remote = r; D.remoteLessons[l.id] = l; if (r.status === 'published') Object.assign(D.audio.clips, l.audio); } catch (e) { console.warn('dərs', r.id, e); } }); };
   D.lessons = () => {
     const m = { ...files }; for (const id in D.remoteLessons) if (D.remoteLessons[id].remote.status === 'published') m[id] = D.remoteLessons[id];
-    const hid = new Set(D.site.hidden || []);
-    return Object.values(m).filter(l => l.course === D.settings.course && !hid.has(l.id)).sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+    const hid = new Set(D.site.hidden || []), lvs = D.levels().map(x => x.id), lvi = l => lvs.indexOf(l.level);
+    return Object.values(m).filter(l => l.course === D.settings.course && !hid.has(l.id)).sort((a, b) => lvi(a) - lvi(b) || a.order - b.order || a.id.localeCompare(b.id));
   };
   D.lesson = id => { const p = D.lessons().find(l => l.id === id); return p || D.remoteLessons[id] || files[id]; };
   D.stories = () => { const r = new Set(D.remoteStories.map(s => s.id)); return [...D.fileStories.filter(s => !r.has(s.id)), ...D.remoteStories].filter(s => (s.course || 'ko') === D.settings.course && s.status !== 'pending' && !(D.site.hiddenStories || []).includes(s.id)); };
@@ -74,11 +75,11 @@
     D.p.myWords.filter(w => (w.c || 'ko') === D.settings.course).forEach(w => { if (!m.has(w.w)) m.set(w.w, { ...w, mine: true }); });
     return [...m.values()];
   };
-  D.latin = x => { const w = typeof x === 'string' ? { w: x } : x; if (D.settings.course !== 'ko' || !H.has(w.w)) return w.lat || ''; return w.lat && D.settings.latin === 'rr' ? w.lat : H.latin(w.w); };
+  D.latin = x => { const w = typeof x === 'string' ? { w: x } : x; if (D.settings.course !== 'ko') return w.lat || (D.readers && D.readers[D.settings.course] ? D.readers[D.settings.course](w.w) : ''); if (!H.has(w.w)) return w.lat || ''; return w.lat && D.settings.latin === 'rr' ? w.lat : H.latin(w.w); };
   // Oxunuş: azərbaycan (və ya beynəlxalq) hərfləri ilə; yazılışdan fərqlidirsə, koreya hərfləri ilə də: kaçi [가치]
   D.readOf = x => { const w = typeof x === 'string' ? x : x.w, l = D.latin(x); if (!l || D.settings.course !== 'ko') return l; const p = H.pron(w); return p !== w && !H.isJamo(w) ? `${l} [${p}]` : l; };
   D.lat = x => { const l = D.readOf(x); return l ? `<span class="lat rd">${D.esc(l)}</span>` : ''; };
-  D.rd = w => { const l = D.settings.course === 'ko' && H.has(w) && H.latin(w); return l ? `<span class="lat rd rdl">${D.esc(l)}</span>` : ''; };
+  D.rd = w => { const l = D.settings.course === 'ko' ? H.has(w) && H.latin(w) : D.latin(w); return l ? `<span class="lat rd rdl">${D.esc(l)}</span>` : ''; };
   D.rdBtn = () => `<button class="btn soft sm" data-act="rd" aria-pressed="${!!D.settings.showLatin}">🔤 ${D.t('Oxunuş')}</button>`;
   const rdSet = () => document.documentElement.classList.toggle('no-rd', !D.settings.showLatin);
   D.acts && (D.acts.rd = () => { D.settings.showLatin = !D.settings.showLatin; D.saveSettings(); rdSet(); D.$$('[data-act=rd]').forEach(b => b.setAttribute('aria-pressed', D.settings.showLatin)); });
@@ -88,6 +89,6 @@
   D.lessonFile = raw => {
     const q = s => '`' + String(s || '').replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${') + '`', one = s => JSON.stringify(String(s || ''));
     const blk = k => raw[k] && String(raw[k]).trim() ? `\n  ${k}: ${q('\n' + String(raw[k]).trim() + '\n')},\n` : '';
-    return `addLesson({\n  id: ${one(raw.id)},\n  order: ${+raw.order || 999},\n${raw.course && raw.course !== 'ko' ? `  course: ${one(raw.course)},\n` : ''}  unit: ${one(raw.unit)},\n  title: ${one(raw.title)},\n  icon: ${one(raw.icon)},\n  native: ${one(raw.native)},\n  goal: ${one(raw.goal)},\n${raw.letters ? `  letters: ${one(raw.letters)},\n` : ''}${['text', 'words', 'grammar', 'drill', 'dialogue', 'listen', 'read', 'speak', 'write', 'note', 'quiz'].map(blk).join('')}${raw.audio && Object.keys(raw.audio).length ? `\n  audio: ${JSON.stringify(raw.audio)}\n` : ''}});\n`;
+    return `addLesson({\n  id: ${one(raw.id)},\n  order: ${+raw.order || 999},\n${raw.course && raw.course !== 'ko' ? `  course: ${one(raw.course)},\n` : ''}${raw.level ? `  level: ${one(raw.level)},\n` : ''}  unit: ${one(raw.unit)},\n  title: ${one(raw.title)},\n  icon: ${one(raw.icon)},\n  native: ${one(raw.native)},\n  goal: ${one(raw.goal)},\n${raw.letters ? `  letters: ${one(raw.letters)},\n` : ''}${['text', 'words', 'grammar', 'drill', 'dialogue', 'listen', 'read', 'speak', 'write', 'note', 'quiz'].map(blk).join('')}${raw.audio && Object.keys(raw.audio).length ? `\n  audio: ${JSON.stringify(raw.audio)}\n` : ''}});\n`;
   };
 })();

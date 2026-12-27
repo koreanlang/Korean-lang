@@ -20,7 +20,7 @@
     return kind ? { t: 'mc', key: '', letter: c, title: D.t('Bu hərf necə səslənir?'), big: c, opts: o.map(x => ({ h: esc(by(x)) })), ok: o.indexOf(c), show, after: H.letter(c).say }
       : { t: 'mc', key: '', letter: c, title: D.t('Dinləyin və hərfi seçin'), ear: H.letter(c).say, say: H.letter(c).say, txt: `[ ${by(c)} ]`, opts: o.map(x => ({ h: ko(x) })), ok: o.indexOf(c), show };
   };
-  Q.build = (s, extra) => { const strip = x => x.replace(/[.,!?]+$/, ''), tk = s.w.split(/\s+/).map(strip); const ex = D.shuffle(extra.filter(x => !tk.includes(x))).slice(0, 2); return { t: 'build', key: '', title: D.t('Cümləni yığın'), txt: D.tr(s.tr), tiles: D.shuffle([...tk, ...ex]), ans: tk.join(' '), show: s }; };
+  Q.build = (s, extra) => { const tk = D.toks(s.w).map(D.bare); const ex = D.shuffle(extra.filter(x => !tk.includes(x))).slice(0, 2); return { t: 'build', key: '', title: D.t('Cümləni yığın'), txt: D.tr(s.tr), tiles: D.shuffle([...tk, ...ex]), ans: tk.join(' '), show: s }; };
   Q.own = q => { const o = D.shuffle([q.a, ...q.wrong]); return { t: 'mc', key: '', title: '', txt: D.tr(q.q), opts: o.map(x => { const s = D.tr(x); return { h: H.has(s) ? ko(s) : esc(s) }; }), ok: o.indexOf(q.a), show: null, ansText: D.tr(q.a) }; };
   // Dərsin tapşırıqları (D.parseTasks)
   Q.task = x => {
@@ -37,9 +37,9 @@
     const jam = L.letters.filter(H.isJamo);
     D.shuffle(jam).slice(0, 7).forEach(c => items.push(Q.letter(c, jam.length > 3 ? jam : [...jam, ...'ㅏㅓㄱㄴ'])));
     const kinds = ['mean', 'hear', 'pick', 'mean', 'type', 'pick', 'hear'];
-    D.shuffle(L.words).slice(0, jam.length ? 5 : 8).forEach((w, i) => items.push(Q.word(w, near, w.w.length > 6 && kinds[i % 7] === 'type' ? 'pick' : kinds[i % 7])));
+    D.shuffle(L.words).slice(0, jam.length ? 5 : 8).forEach((w, i) => items.push(Q.word(w, near, w.w.length > (D.settings.course === 'ko' ? 6 : 16) && kinds[i % 7] === 'type' ? 'pick' : kinds[i % 7])));
     if (L.words.length >= 4) items.splice(items.length >> 1, 0, Q.match(D.shuffle(L.words).slice(0, 5)));
-    const sent = [...L.grammar.flatMap(g => g.ex), ...L.dialogue].filter(s => { const n = s.w.split(/\s+/).length; return n >= 2 && n <= 7; }), toks = sent.flatMap(s => s.w.split(/\s+/)).map(x => x.replace(/[.,!?]+$/, ''));
+    const sent = [...L.grammar.flatMap(g => g.ex), ...L.dialogue].filter(s => { const n = D.toks(s.w).length; return n >= 2 && n <= 7; }), toks = sent.flatMap(s => D.toks(s.w)).map(D.bare);
     D.shuffle(sent).slice(0, 3).forEach(s => items.push(Q.build(s, toks)));
     D.shuffle(L.quiz).slice(0, 4).forEach(q => items.push(Q.own(q)));
     D.shuffle(L.drill).slice(0, 3).forEach(x => items.push(Q.task(x)));
@@ -47,13 +47,14 @@
   };
   Q.forReview = ws => {
     const pool = D.words().filter(w => D.tr(w.tr));
-    return ws.map(w => { const l = D.srs.level(w.w), k = l <= 1 ? ['mean', 'hear'] : l <= 3 ? ['pick', 'hear', 'mean'] : ['type', 'pick']; return Q.word(w, pool, w.w.length > 7 ? 'mean' : k[Math.random() * k.length | 0]); });
+    return ws.map(w => { const l = D.srs.level(w.w), k = l <= 1 ? ['mean', 'hear'] : l <= 3 ? ['pick', 'hear', 'mean'] : ['type', 'pick']; return Q.word(w, pool, w.w.length > (D.settings.course === 'ko' ? 7 : 16) ? 'mean' : k[Math.random() * k.length | 0]); });
   };
 
   // ---------- koreya klaviaturası ----------
   const ROWS = ['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ', 'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ', '⇧ㅋㅌㅊㅍㅠㅜㅡ⌫'], SH = { ㅂ: 'ㅃ', ㅈ: 'ㅉ', ㄷ: 'ㄸ', ㄱ: 'ㄲ', ㅅ: 'ㅆ', ㅐ: 'ㅒ', ㅔ: 'ㅖ' };
   const QW = Object.fromEntries([...'qwertyuiopasdfghjklzxcvbnm'].map((k, i) => [k, [...'ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔㅁㄴㅇㄹㅎㅗㅓㅏㅣㅋㅌㅊㅍㅠㅜㅡ'][i]]));
-  D.keyboard = (host, onText) => {
+  D.keyboard = (host, onText, input) => {
+    if (D.settings.course !== 'ko') return D.french.keyboard(host, onText, input);
     let j = [], up = false;
     const draw = () => { host.innerHTML = `<div class="kb">${ROWS.map(r => `<div>${[...r].map(k => `<button type="button" data-k="${k}" class="${'⇧⌫'.includes(k) ? 'w' : ''}" ${k === '⌫' ? `aria-label="${D.t('Sil')}"` : k === '⇧' ? 'aria-label="Shift"' : ''}>${up && SH[k] ? SH[k] : k}</button>`).join('')}</div>`).join('')}<div><button type="button" data-k=" " class="w" style="max-width:240px">${D.t('boşluq')}</button></div></div>`; };
     const hit = k => { if (k === '⇧') { up = !up; return draw(); } if (k === '⌫') j.pop(); else j.push(up && SH[k] ? SH[k] : k); if (up) { up = false; draw(); } onText(H.compose(j)); };
@@ -100,9 +101,10 @@
         ok.onclick = () => { if (locked) return; ok.disabled = true; verdict(got.map(i => q.tiles[i]).join(' ') === q.ans); };
       },
       type(q) {
-        let val = ''; body.innerHTML = head(q) + `<div class="typed ko" data-t aria-live="polite"></div><div data-kb></div><div class="row mid"><button class="btn soft" data-skip>${D.t('Bilmirəm')}</button><button class="btn" data-ok>${D.t('Yoxla')}</button></div>`;
+        let val = ''; body.innerHTML = head(q) + `<div class="typed ko" data-t aria-live="polite" ${D.settings.course === 'ko' ? '' : 'hidden'}></div><div data-kb></div><div class="row mid"><button class="btn soft" data-skip>${D.t('Bilmirəm')}</button><button class="btn" data-ok>${D.t('Yoxla')}</button></div>`;
         const box = D.$('[data-t]', body), kb = D.keyboard(D.$('[data-kb]', body), t => { if (!locked) { val = t; box.textContent = t; } });
-        const n = s => s.replace(/[\s.,!?]/g, ''), check = () => { if (!locked && val) verdict(n(val) === n(q.ans), n(val) === n(q.ans) ? '' : val); };
+        const n = s => s.replace(/[\s.,!?]/g, ''), check = () => { if (locked || !val.trim()) return; if (kb.input) kb.input.blur(); if (D.settings.course !== 'ko') { const r = D.french.check(val, q.ans); return verdict(!!r, r === 'ok' ? '' : r ? D.t('Hərf işarəsinə diqqət edin: {a}', { a: q.ans }) : val); } verdict(n(val) === n(q.ans), n(val) === n(q.ans) ? '' : val); };
+        if (kb.input) kb.input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); check(); } });
         D.$('[data-ok]', body).onclick = check; D.$('[data-skip]', body).onclick = () => locked || verdict(false);
         handlers.key = e => { if (e.key === 'Enter') { if (e.target.closest && e.target.closest('button')) return false; check(); return true; } return kb.key(e); };
       },
