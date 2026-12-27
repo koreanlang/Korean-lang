@@ -7,5 +7,7 @@ window.DILCATE_LESSON_FILES = [
   '18-ailem',
   '19-idman',
   '20-gorus',
-  '21-mektub'
+  '21-mektub',
+  '22-harada',
+  '23-tarix'
 ];
