@@ -4,9 +4,9 @@
    ============================================================ */
 window.DILCATE_CONFIG = {
   title: 'dilcate',
-  creator: 'koreanlang',
+  creator: 'Mehfam',
   year: '2026',
-  copyright: '© 2026 traccoon',
+  copyright: '© 2026 dilcate',
   instagram: 'https://instagram.com/koreanlang',
 
   /* İnterfeys dilləri. SIRA VACİBDİR: dərs fayllarında tərcümələr də bu sıradadır.
