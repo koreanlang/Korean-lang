@@ -77,7 +77,6 @@ D.i18n['en'] = {
   "Bu ləqəblə istifadəçi yoxdur.": "No user has this nickname.",
   "Bu nə deməkdir: {a}?": "What does {a} mean?",
   "Bu nə deməkdir?": "What does this mean?",
-  "{a} tərəfindən hazırlanıb": "Made by {a}",
   "Bu sayt ünvanı Firebase-də icazəli deyil (Authentication → Settings → Authorized domains)": "This site address is not allowed in Firebase (Authentication → Settings → Authorized domains)",
   "Bu söhbət cihazınızdan silinəcək.": "This chat will be deleted from your device.",
   "Bu söz artıq siyahıdadır": "This word is already on the list",
