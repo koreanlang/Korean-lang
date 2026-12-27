@@ -17,6 +17,13 @@ Think: where are you from? And your friend?
 `,
 
   words: `
+안녕하세요 | salam (nəzakətli) | hello (polite)
+저 | mən | I
+제 | mənim | my
+이 | bu | this
+뭐 | nə | what
+씨 | bəy, xanım (addan sonra) | Mr, Ms (after a name)
+반가워요 | şadam (tanışlığa) | nice to meet you
 나라 | ölkə | country
 한국 | Koreya | Korea
 아제르바이잔 | Azərbaycan | Azerbaijan

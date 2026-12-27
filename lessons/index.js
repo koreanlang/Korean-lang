@@ -3,5 +3,6 @@
               2) içini doldurun   3) adını bu siyahıya əlavə edin
    Dərslərin sırasını faylın içindəki  order  müəyyən edir. */
 window.DILCATE_LESSON_FILES = [
-  '17-haradansiniz'
+  '17-haradansiniz',
+  '18-ailem'
 ];
