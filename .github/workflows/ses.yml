@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      YENI: ${{ runner.temp }}/yeni.json
-      MODEL: ${{ github.workspace }}/../ses-model
+      YENI: /tmp/yeni.json
+      MODEL: /home/runner/ses-model
     steps:
       - uses: actions/checkout@v4
       - name: Səsi olmayan sözləri tap
@@ -29,7 +29,7 @@ jobs:
         id: model
         uses: actions/cache@v4
         with:
-          path: ${{ github.workspace }}/../ses-model
+          path: /home/runner/ses-model
           key: ses-model-1
       - name: Səs modelini endir
         if: steps.tap.outputs.say != '0' && steps.model.outputs.cache-hit != 'true'
