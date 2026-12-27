@@ -842,5 +842,17 @@ D.i18n['en'] = {
   "Buruq": "Curly",
   "Dağınıq": "Messy",
   "Kanci": "Kanji",
-  "{n} / {a} işarə yazılıb": "{n} / {a} characters written"
+  "{n} / {a} işarə yazılıb": "{n} / {a} characters written",
+  "Adım": "My name",
+  "Adım koreyaca": "My name in Korean",
+  "Adınızı yazın, onu Hangul ilə göstərək. Sonra hecaları özünüz yazıb öyrənin.": "Type your name to see it in Hangul. Then practise writing the syllables yourself.",
+  "Adınız": "Your name",
+  "Koreyaca yaz": "Write in Korean",
+  "Profilimdə göstər": "Show on my profile",
+  "Başqa cür yazılır? Özünüz düzəldin": "Spelled differently? Edit it",
+  "Bir adın koreyaca bir neçə yazılışı ola bilər. Pasport və ya sənəddəki yazılış varsa, onu işlədin.": "A name can have more than one Korean spelling. If you have an official one on a document, use that.",
+  "Koreyaca yazılışı": "Korean spelling",
+  "Hangul hərfləri ilə yazın": "Use Hangul letters",
+  "Ləqəbiniz belə olacaq: {a}. Dostlarınız sizi bu adla görəcək və axtaracaq.": "Your nickname will be: {a}. Friends will see and search for you by this name.",
+  "Adınızı latın hərfləri ilə yazın": "Type your name in Latin letters"
 };

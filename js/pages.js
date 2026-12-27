@@ -19,7 +19,7 @@
   let sel = null;
   // Dil və səviyyə seçimi
   const pillRow = (label, act, items, cur) => `<div class="row" role="group" aria-label="${label}">${items.map(x => `<button class="fpill sm" data-act="${act}" data-id="${x.id}" aria-pressed="${x.id === cur}">${x.icon ? x.icon + ' ' : ''}${esc(D.tr(typeof x.name === 'string' ? x.name.split('|').map(s => s.trim()) : x.name))}</button>`).join('')}</div>`;
-  const courseBar = D.courseBar = () => `<div class="coursebar">${D.cfg.courses.length > 1 ? pillRow(t('Öyrəndiyim dil'), 'course', D.cfg.courses, D.settings.course) : ''}${D.levels().length > 1 ? pillRow(t('Səviyyə'), 'level', D.levels(), D.level()) : ''}${['ko', 'ja'].includes(D.settings.course) ? `<button class="btn sm nobow padbtn" data-act="go" data-to="write">✍️ ${t('Yazı dəftəri')}</button>` : ''}</div>`;
+  const courseBar = D.courseBar = () => `<div class="coursebar">${D.cfg.courses.length > 1 ? pillRow(t('Öyrəndiyim dil'), 'course', D.cfg.courses, D.settings.course) : ''}${D.levels().length > 1 ? pillRow(t('Səviyyə'), 'level', D.levels(), D.level()) : ''}${D.settings.course === 'ko' ? `<button class="btn soft sm nobow" data-act="go" data-to="write/ad">🪪 ${t('Adım koreyaca')}</button>` : ''}${['ko', 'ja'].includes(D.settings.course) ? `<button class="btn sm nobow padbtn" data-act="go" data-to="write">✍️ ${t('Yazı dəftəri')}</button>` : ''}</div>`;
   D.acts.course = b => { D.setCourse(b.dataset.id); D.render(true); };
   D.acts.level = b => { D.setLevel(b.dataset.id); D.render(true); };
   D.onEvent('course', () => { wt = ''; wq = ''; ci = 0; sel = null; });
@@ -153,7 +153,7 @@
     host.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { open(b.dataset.c); say(); } else if ('play' in b.dataset) A.play(); else if ('snd' in b.dataset) say(); else if ('clr' in b.dataset) { B.reset(); $('[data-nx]').hidden = true; } else if ('nx' in b.dataset) { open(chars[chars.indexOf(cur) + 1]); say(); } };
     open(cur); return { destroy() { if (A) A.destroy(); } };
   };
-  const SETS = { v: ['Saitlər', [...'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ']], c: ['Samitlər', [...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ']], d: ['Qoşa samitlər', [...'ㄲㄸㅃㅆㅉ']], m: ['Birləşmiş saitlər', [...'ㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢ']], z: ['Zəif hərflər', []], w: ['Öz sözünüz', []], b: ['Heca yığan', []] };
+  const SETS = { n: ['Adım', []], v: ['Saitlər', [...'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ']], c: ['Samitlər', [...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ']], d: ['Qoşa samitlər', [...'ㄲㄸㅃㅆㅉ']], m: ['Birləşmiş saitlər', [...'ㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢ']], z: ['Zəif hərflər', []], w: ['Öz sözünüz', []], b: ['Heca yığan', []] };
   let wset = 'v', wword = '안녕';
   D.acts.weak = () => { if (D.weak().length) wset = 'z'; D.go('write'); };
   // Yapon yazı dəftəri: hiraqana, katakana və dərslərdəki kancilər
@@ -166,7 +166,8 @@
     const p = D.writer(D.$('[data-w]', main), S[jset][1]); D.onLeave(() => { p.destroy(); D.audio.stop(); });
   };
   D.acts.jset = b => { jset = b.dataset.id; D.render(true); };
-  D.views.write = main => {
+  D.views.write = (main, sub) => {
+    if (sub === 'ad') { if (D.settings.course !== 'ko') { D.setCourse('ko'); D.renderChrome(); } wset = 'n'; history.replaceState(null, '', '#/write'); }
     if (D.settings.course === 'ja') return jaWrite(main);
     if (D.settings.course !== 'ko') { D.setCourse('ko'); D.renderChrome(); }   // yazı dəftəri yalnız Hangul üçündür
     SETS.z[1] = D.weak(); if (wset === 'z' && !SETS.z[1].length) wset = 'v';
@@ -174,6 +175,7 @@
     const w = D.$('[data-w]', main); let p = null;
     if (wset === 'w') { w.innerHTML = `<form class="row"><input class="grow" name="x" lang="ko" maxlength="12" value="${esc(wword)}" aria-label="${t('Koreyaca söz')}" placeholder="${t('Koreyaca söz')}"><button class="btn">${t('Yaz')}</button></form><div data-in></div>`;
       const go = () => { const cs = [...new Set([...wword].filter(c => H.is(c) || H.isJamo(c)))]; if (p) p.destroy(); const h = D.$('[data-in]', w); if (!cs.length) { h.innerHTML = `<p class="empty">${t('Hangul hərfləri ilə söz yazın, məsələn: 안녕')}</p>`; return; } p = D.writer(h, cs); }; w.firstChild.onsubmit = e => { e.preventDefault(); wword = e.target.x.value; go(); }; go(); }
+    else if (wset === 'n') p = D.nameBox(w);
     else if (wset === 'b') composer(w); else p = D.writer(w, SETS[wset][1]);
     D.onLeave(() => { if (p) p.destroy(); D.audio.stop(); });
   };
