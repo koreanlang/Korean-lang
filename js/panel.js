@@ -2,7 +2,15 @@
 (function () {
   'use strict';
   const D = window.D, esc = D.esc, t = D.t; let F, tab = 'lessons', edit = null;
-  const KEYS = ['id', 'order', 'course', 'unit', 'title', 'native', 'icon', 'goal', 'letters', 'text', 'words', 'grammar', 'dialogue', 'note', 'quiz', 'audio', 'image'];
+  const KEYS = ['id', 'order', 'course', 'unit', 'title', 'native', 'icon', 'goal', 'letters', 'text', 'words', 'grammar', 'drill', 'dialogue', 'listen', 'read', 'speak', 'write', 'note', 'quiz', 'audio', 'image'];
+  // "Nümunə qoy": boş xanalara hər növdən bir nümunə
+  const SAMPLE = {
+    drill: '# Boşluğu doldurun | Fill in the blank\n_ 저는 학생{이에요}. | Mən tələbəyəm. | I am a student.\n\n# Cümləni yığın | Build the sentence\n~ 저는 한국 사람이에요. | Mən koreyalıyam. | I am Korean.\n\n# Dinləyin: sual, yoxsa nəqli cümlə? | Listen: question or statement?\n@ 학생이에요?\n? Nə eşitdiniz? | What did you hear?\n+ Sual | Question\n- Nəqli cümlə | Statement',
+    listen: '민지: 이름이 뭐예요? | Adınız nədir? | What is your name?\n준호: 저는 준호예요. | Mən Cunhoyam. | I am Junho.\n---\nO 이 사람은 준호 씨예요. | Bu adam Cunhodur. | This is Junho.\nX 준호 씨는 민지예요. | Cunho Mincidir. | Junho is Minji.',
+    read: '저는 민지예요. | Mən Minciyəm. | I am Minji.\n저는 학생이에요. | Mən tələbəyəm. | I am a student.\n---\n? 민지 씨는 누구예요? | 민지 씨는 누구예요?\n+ 학생\n- 선생님',
+    speak: '? 이름이 뭐예요? | Adınız nədir? | What is your name?\n> 저는 레일라예요. | Mən Leylayam. | I am Leyla.',
+    write: 'az: Özünüzü 3 cümlə ilə təqdim edin.\nen: Introduce yourself in 3 sentences.\n> 안녕하세요? 저는 레일라예요. | Salam! Mən Leylayam. | Hello! I am Leyla.'
+  };
   D.views.panel = main => {
     F = D.F;
     if (!D.user) { main.innerHTML = `<div class="panel stack" style="max-width:440px;margin:20px auto"><h1>${D.icon('shield')} ${t('PMS girişi')}</h1><p class="muted">${t('Personal məlumat sistemi. Yalnız admin və müəllimlər daxil ola bilər.')}</p><div data-l></div></div>`; D.cloudReady.then(() => { const h = D.$('[data-l]', main); if (h) D.loginForm(h, 'in', () => {}); }); return; }
@@ -40,6 +48,8 @@
       <div class="panel stack">${fld('words', t('Sözlər'), t('Hər sətirdə bir söz: 날씨 | hava | weather. Oxunuş və yazılış avtomatik yaranır.'), 9)}<div data-rec></div></div>
       <div class="panel stack">${fld('text', t('Giriş mətni'), t('Dil işarəsi ilə başlayın: az: … en: … Qalın yazı: **söz**'), 6)}<h3>${t('Şəkil')}</h3>${D.fileBtn('data-im')}${r.image ? `<div class="row"><img src="${D.safeImg(r.image)}" alt="" style="height:80px;border-radius:8px"><button class="btn soft sm" data-x="noimg">${t('Şəkli sil')}</button></div>` : ''}</div>
       <div class="panel stack">${fld('grammar', t('Qrammatika'), t('# Başlıq, az: izah, en: explanation, > 예문 | tərcümə | translation'), 10)}${fld('dialogue', t('Dialoq'), t('민지: 안녕하세요? | Salam! | Hello!'), 6)}</div>
+      <div class="panel stack"><div class="row between"><h2>${t('Kitab bölmələri')}</h2><button class="btn soft sm" data-x="sample">📋 ${t('Nümunə qoy')}</button></div><p class="muted">${t('Boş saxladığınız bölmə dərsdə görünmür. Dinləmə və oxuda əvvəl mətn, sonra --- sətri, sonra suallar yazılır.')}</p>
+        ${fld('drill', '📝 ' + t('Tapşırıqlar'), t('# başlıq. Növlər: _ cümlə{boşluq} · ~ yığılacaq cümlə · O düz cümlə · X səhv cümlə · ? sual, + düz cavab, - səhv cavab · @ səsləndiriləcək mətn'), 8)}${fld('listen', '🎧 ' + t('Dinləmə'), t('Ad: cümlə | tərcümə. Səsi avtomatik yaranır.'), 6)}${fld('read', '📄 ' + t('Oxu'), t('Hər sətirdə bir cümlə: koreyaca | azərbaycanca | ingiliscə'), 6)}${fld('speak', '🗣️ ' + t('Danışıq'), t('? sual | tərcümə, altında > nümunə cavab | tərcümə'), 4)}${fld('write', '🖊️ ' + t('Yazı'), t('az: tapşırıq, en: task, > nümunə | tərcümə'), 4)}</div>
       <div class="panel stack">${fld('quiz', t('Öz suallarınız'), t('? sual, + düzgün cavab, - səhv cavab. Söz məşqləri onsuz da avtomatik yaranır.'), 6)}${fld('note', t('Mədəniyyət qeydi'), '', 4)}</div></div>`;
     const er = D.$('[data-er]', h), recs = () => { const ws = D.parseLesson({ id: 'x', words: r.words }).words, el = D.$('[data-rec]', h); el.innerHTML = ws.length ? `<h3>${t('Öz səsinizlə yazın')}</h3><p class="muted">${t('Yazmasanız, sözləri cihazın koreya səsi oxuyacaq.')}</p><div class="row">${ws.map(w => `<span class="tag" style="display:inline-flex;gap:6px;align-items:center;padding:5px 8px"><span class="ko">${esc(w.w)}</span>${r.audio[w.w] ? `<button class="iconbtn sm" data-pl="${esc(w.w)}" aria-label="${t('Dinlə')}">${D.icon('play')}</button><button class="iconbtn sm" data-rm="${esc(w.w)}" aria-label="${t('Səsi sil')}">${D.icon('trash')}</button>` : ''}<button class="iconbtn sm" data-rc="${esc(w.w)}" aria-label="${t('Səs yaz')}: ${esc(w.w)}">${D.icon('mic')}</button></span>`).join('')}</div>` : ''; }; recs();
     h.oninput = e => { const k = e.target.dataset.k; if (!k) return; r[k] = k === 'order' ? +e.target.value : e.target.value; if (k === 'words') D.debounce(recs, 500)(); };
@@ -47,7 +57,7 @@
     h.onclick = async e => { const b = e.target.closest('button'); if (!b) return; const x = b.dataset;
       if (x.pl) return D.audio.say(x.pl, { clip: r.audio[x.pl] }); if (x.rm) { delete r.audio[x.rm]; return recs(); }
       if (x.rc) { if (D.audio.recording()) return D.audio.stopRecord(); b.classList.add('on'); D.toast(t('Yazılır… Bitirmək üçün yenə basın')); try { r.audio[x.rc] = await D.audio.record(); } catch (z) { D.toast(t('Mikrofona icazə verilməyib. Brauzerin ünvan sətrindən icazə verin.')); } return recs(); }
-      if (x.x === 'back') { edit = null; return D.render(); } if (x.x === 'noimg') { r.image = ''; return D.render(true); } if (!x.x) return;
+      if (x.x === 'back') { edit = null; return D.render(); } if (x.x === 'sample') { let n = 0; for (const k in SAMPLE) if (!String(r[k] || '').trim()) { r[k] = SAMPLE[k]; n++; } if (n) D.render(true); return D.toast(n ? t('Nümunələr qoyuldu, öz mətninizlə əvəz edin') : t('Bütün bölmələr doludur')); } if (x.x === 'noimg') { r.image = ''; return D.render(true); } if (!x.x) return;
       if (!r.id) r.id = D.slug(D.parseLesson({ ...r, id: 'x' }).title[0] || '') || 'ders-' + Date.now().toString(36);
       const errs = D.checkLesson(r); if (edit.isNew && (D.fileLessons[r.id] || D.staffLessons().some(l => l.id === r.id))) r.id += '-' + Date.now().toString(36).slice(-4);
       if (errs.length) { er.innerHTML = errs.map(esc).join('<br>'); er.scrollIntoView({ block: 'center' }); return; } er.textContent = '';

@@ -22,6 +22,14 @@
   };
   Q.build = (s, extra) => { const strip = x => x.replace(/[.,!?]+$/, ''), tk = s.w.split(/\s+/).map(strip); const ex = D.shuffle(extra.filter(x => !tk.includes(x))).slice(0, 2); return { t: 'build', key: '', title: D.t('Cümləni yığın'), txt: D.tr(s.tr), tiles: D.shuffle([...tk, ...ex]), ans: tk.join(' '), show: s }; };
   Q.own = q => { const o = D.shuffle([q.a, ...q.wrong]); return { t: 'mc', key: '', title: '', txt: D.tr(q.q), opts: o.map(x => { const s = D.tr(x); return { h: H.has(s) ? ko(s) : esc(s) }; }), ok: o.indexOf(q.a), show: null, ansText: D.tr(q.a) }; };
+  // Dərsin tapşırıqları (D.parseTasks)
+  Q.task = x => {
+    const b = { key: '', title: D.tr(x.head || []), ear: x.ear, say: x.ear }, s = x.w ? { w: x.w, tr: x.tr } : null;
+    if (x.t === 'mc') return { ...Q.own({ q: x.q, a: x.a, wrong: x.wrong }), ...b };
+    if (x.t === 'tf') return { ...b, t: 'mc', title: b.title || D.t('Doğru, yoxsa yanlış?'), txt: x.w, opts: [{ h: '⭕ ' + D.t('Doğru') }, { h: '❌ ' + D.t('Yanlış') }], ok: x.yes ? 0 : 1, show: s };
+    if (x.t === 'fill') return { ...b, t: 'type', title: b.title || D.t('Boşluğu doldurun'), txt: x.gap, note: D.tr(x.tr), ans: x.ans, show: s };
+    return { ...Q.build(x, []), ...(b.title ? { title: b.title } : {}), ear: b.ear };
+  };
   Q.match = ws => ({ t: 'match', key: '', title: D.t('Cütləri tapın'), ws });
 
   Q.forLesson = L => {
@@ -34,6 +42,7 @@
     const sent = [...L.grammar.flatMap(g => g.ex), ...L.dialogue].filter(s => { const n = s.w.split(/\s+/).length; return n >= 2 && n <= 7; }), toks = sent.flatMap(s => s.w.split(/\s+/)).map(x => x.replace(/[.,!?]+$/, ''));
     D.shuffle(sent).slice(0, 3).forEach(s => items.push(Q.build(s, toks)));
     D.shuffle(L.quiz).slice(0, 4).forEach(q => items.push(Q.own(q)));
+    D.shuffle(L.drill).slice(0, 3).forEach(x => items.push(Q.task(x)));
     return items;
   };
   Q.forReview = ws => {
@@ -74,7 +83,7 @@
       const n = D.$('[data-next]', v); n.onclick = next; n.focus({ preventScroll: true }); if (innerWidth < 900) n.scrollIntoView({ block: 'nearest' });
       const a = q.after || (s && q.t !== 'match' && !q.ear && s.w); if (a && !(q.say && !ok)) D.audio.say(H.isJamo(a) ? H.letter(a).say : a);
     };
-    const head = q => `<div class="q-ask">${q.title ? `<p class="muted">${esc(q.title)}</p>` : ''}${q.ear ? `<div class="row mid"><button class="btn big" data-act="say" data-text="${esc(q.ear)}">${D.icon('sound')} ${D.t('Dinlə')}</button>${D.sayBtn(q.ear, { slow: 1 })}</div>` : ''}${q.big ? ko(q.big) : ''}${q.sub || ''}${q.txt ? `<div class="txt" ${H.has(q.txt) ? 'style="font-family:Quicksand,var(--ko)"' : ''}>${esc(q.txt)}</div>` : ''}</div>`;
+    const head = q => `<div class="q-ask">${q.title ? `<p class="muted">${esc(q.title)}</p>` : ''}${q.ear ? `<div class="row mid"><button class="btn big" data-act="say" data-text="${esc(q.ear)}">${D.icon('sound')} ${D.t('Dinlə')}</button>${D.sayBtn(q.ear, { slow: 1 })}</div>` : ''}${q.big ? ko(q.big) : ''}${q.sub || ''}${q.txt ? `<div class="txt" ${H.has(q.txt) ? 'style="font-family:Quicksand,var(--ko)"' : ''}>${esc(q.txt)}</div>` : ''}${q.note ? `<p class="muted">${esc(q.note)}</p>` : ''}</div>`;
     let handlers = {};
     const show = {
       mc(q) {
@@ -112,7 +121,7 @@
           if (a.dataset.w === b.dataset.w) { [a, b].forEach(x => { x.disabled = true; x.classList.add('gone'); }); if (!--left) verdict(bad < 3); } else { bad++; [a, b].forEach(x => { x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong'), 400); }); } };
       }
     };
-    const next = () => { if (dead) return; v.innerHTML = ''; if (!queue.length) return finish(); cur = queue.shift(); locked = false; handlers = {}; body.onclick = null; if (cur.q.t === 'match' && !cur.first) { done++; stat(); return next(); } show[cur.q.t](cur.q); if (innerWidth < 900) window.scrollTo(0, 0); };
+    const next = () => { if (dead) return; v.innerHTML = ''; if (!queue.length) return finish(); cur = queue.shift(); locked = false; handlers = {}; body.onclick = null; if (cur.q.t === 'match' && !cur.first) { done++; stat(); return next(); } show[cur.q.t](cur.q); if (innerWidth < 900 && !opt.stay) window.scrollTo(0, 0); };
     const keys = e => { if (D.$('#modal') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (locked) return; if (handlers.key && handlers.key(e)) e.preventDefault(); };
     document.addEventListener('keydown', keys); stat(); next();
     return { destroy: cleanup };

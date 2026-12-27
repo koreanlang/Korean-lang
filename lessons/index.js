@@ -18,5 +18,6 @@ window.DILCATE_LESSON_FILES = [
   '13-yerler',
   '14-restoran',
   '15-kecmis-zaman',
-  '16-istek-ve-plan'
+  '16-istek-ve-plan',
+  '17-haradansiniz'
 ];

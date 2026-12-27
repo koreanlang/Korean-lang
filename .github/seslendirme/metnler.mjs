@@ -34,7 +34,9 @@ const add = (s, split) => {
   if (!D.audio.clips[s] && key(s)) all.set(key(s), all.get(key(s)) || s);
   if (split) for (const w of s.split(/\s+/)) { const c = w.replace(/[.,!?"“”()‘’'~]/g, ''); if (ko(c)) all.set(key(c), all.get(key(c)) || c); }
 };
-for (const l of D.lessons()) { l.words.forEach(w => add(w.w)); l.dialogue.forEach(w => add(w.w, true)); l.grammar.forEach(g => g.ex.forEach(w => add(w.w, true))); }
+for (const l of D.lessons()) { l.words.forEach(w => add(w.w)); l.dialogue.forEach(w => add(w.w, true)); l.grammar.forEach(g => g.ex.forEach(w => add(w.w, true)));
+  [...l.listen.lines, ...l.read.lines, ...l.write.ex, ...l.speak.flatMap(q => [q, ...q.ex])].forEach(w => add(w.w, true));
+  D.lessonTasks(l).forEach(x => { add(x.ear); add(x.w); }); }
 for (const s of D.stories().map(D.parseStory)) { s.lines.forEach(w => add(w.w, true)); Object.keys(s.gloss).forEach(w => add(w)); }
 
 const skipFile = '.github/seslendirme/alinmayanlar.json', skip = new Set(fs.existsSync(skipFile) ? JSON.parse(read(skipFile)) : []);

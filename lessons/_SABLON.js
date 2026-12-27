@@ -34,10 +34,52 @@ en: Explanation.
 > 저는 사과를 먹어요 | Mən alma yeyirəm | I eat an apple
 `,
 
+  /* TAPŞIRIQLAR. Sətrin ilk işarəsi növünü bildirir:
+     #  başlıq (altındakı tapşırıqlara aiddir)
+     _  boşluq doldurma: düzgün cavab { } içində
+     ~  sözlərdən cümlə yığma
+     O / X  düz və ya səhv cümlə
+     ?  sual,  +  düzgün cavab,  -  səhv cavab
+     @  sualdan əvvəl səsləndiriləcək mətn */
+  drill: `
+# Boşluğu doldurun | Fill in the blank
+_ 저는 학생{이에요}. | Mən tələbəyəm. | I am a student.
+# Cümləni yığın | Build the sentence
+~ 저는 한국 사람이에요. | Mən koreyalıyam. | I am Korean.
+`,
+
   /* Ad: cümlə | tərcümə */
   dialogue: `
 민지: 안녕하세요? | Salam! | Hello!
 준호: 네, 안녕하세요! | Bəli, salam! | Yes, hello!
+`,
+
+  /* DİNLƏMƏ: mətn gizli olur. "---" sətrindən sonra suallar (tapşırıqların işarələri ilə) */
+  listen: `
+민지: 이름이 뭐예요? | Adınız nədir? | What is your name?
+준호: 저는 준호예요. | Mən Cunhoyam. | I am Junho.
+---
+O 이 사람은 준호 씨예요. | Bu adam Cunhodur. | This is Junho.
+`,
+
+  /* OXU: hər sətirdə bir cümlə, "---", suallar */
+  read: `
+저는 민지예요. | Mən Minciyəm. | I am Minji.
+---
+X 저는 준호예요. | Mən Cunhoyam. | I am Junho.
+`,
+
+  /* DANIŞIQ: "?" sual, ">" nümunə cavab */
+  speak: `
+? 이름이 뭐예요? | Adınız nədir? | What is your name?
+> 저는 레일라예요. | Mən Leylayam. | I am Leyla.
+`,
+
+  /* YAZI: tapşırıq və ">" nümunə */
+  write: `
+az: Özünüzü təqdim edin.
+en: Introduce yourself.
+> 저는 레일라예요. | Mən Leylayam. | I am Leyla.
 `,
 
   note: `
