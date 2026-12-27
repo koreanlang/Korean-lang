@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const read = f => fs.readFileSync(f, 'utf8'), out = process.env.YENI || 'yeni.json';
 
-const D = { store: { get: (k, d) => d }, hangul: { has: () => false }, settings: { course: 'ko' }, audio: { clips: {} }, levels: () => [], french: { setForms() {} }, p: { myWords: [] }, t: s => s };
+const D = { store: { get: (k, d) => d }, hangul: { has: () => false }, settings: { course: 'ko' }, audio: { clips: {} }, levels: () => [], french: { setForms() {}, setTwo() {} }, p: { myWords: [] }, t: s => s };
 const win = { D }; win.window = win; win.console = console; const ctx = vm.createContext(win);
 const run = f => vm.runInContext(read(f), ctx, { filename: f });
 run('config.js'); D.cfg = win.DILCATE_CONFIG; run('js/japanese.js'); run('js/content.js'); run('lessons/index.js');
