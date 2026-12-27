@@ -41,6 +41,12 @@ D.ja.load(`
 三つ みっつ
 四つ よっつ
 五つ いつつ
+一歳 いっさい
+八歳 はっさい
+十歳 じゅっさい
+二十歳 はたち
+三人 さんにん
+四人 よにん
 来ましたか きましたか
 来ました きました
 三百円です さんびゃくえんです
@@ -49,32 +55,61 @@ D.ja.load(`
 三千 さんぜん
 四万 よんまん
 何が なにが
-肉を にくを
 九時半です くじはんです
 六時半に ろくじはんに
 何を なにを
+五人です ごにんです
+三十五歳です さんじゅうごさいです
+何に なにに
+何色が なにいろが
+何色ですか なにいろですか
+何月何日 なんがつなんにち
+五月三日です ごがつみっかです
+十月五日です じゅうがついつかです
+十月は じゅうがつは
+三月二十一日です さんがつにじゅういちにちです
+来ます きます
+五月十五日です ごがつじゅうごにちです
 て形 てけい
 来て きて
 普通形 ふつうけい
 来ない こない
 来らない こらない
 来ないと こないと
+熱も ねつも
 来たほうが きたほうが
 何回 なんかい
 一回 いっかい
 二回 にかい
 二時間ぐらいです にじかんぐらいです
-地下鉄は ちかてつは
 何語が なにごが
 英語と えいごと
 着いたら ついたら
 時計を とけいを
 何か なにか
-消して けして
 送りましたか おくりましたか
 送って おくって
 十二月に じゅうにがつに
 来た きた
+後で あとで
+時計 とけい
+三回ぐらいです さんかいぐらいです
+二回ぐらい にかいぐらい
+三回 さんかい
+3対1で 3たい1で
+乗り物 のりもの
+四十分 よんじゅっぷん
+降りて おりて
+十五分ぐらいです じゅうごふんぐらいです
+三つ目の みっつめの
+二番出口を にばんでぐちを
+十分ぐらい じゅっぷんぐらい
+二十分ぐらい にじゅっぷんぐらい
+降ります おります
+降りてから おりてから
+五分 ごふん
+一時間 いちじかん
+三十分 さんじゅっぷん
 受身形 うけみがた
 八世紀に はっせいきに
 十七世紀に じゅうななせいきに
@@ -86,6 +121,7 @@ D.ja.load(`
 1994年に 1994ねんに
 使役形 しえきけい
 六割の ろくわりの
+通わせて かよわせて
 来させる こさせる
 来らせる こらせる
 来せる こせる
@@ -95,36 +131,44 @@ D.ja.load(`
 六割 ろくわり
 四割 よんわり
 八割 はちわり
-雪が ゆきが
+消えて きえて
 話です はなしです
-晴れるそうです はれるそうです
 運動不足だと うんどうふそくだと
-三十分 さんじゅっぷん
 三百ぐらい さんびゃくぐらい
-乗れるように のれるように
 簡単でした かんたんでした
 一日で いちにちで
+冷やして ひやして
 来ますよ きますよ
 十五分ぐらい じゅうごふんぐらい
-靴を くつを
-履いて はいて
-置いて おいて
 敬語 けいご
-社長は しゃちょうは
 九時半まで くじはんまで
 一階の いっかいの
 五月三日に ごがつみっかに
 一部屋 ひとへや
 空いて あいて
-何に なにに
+就職活動 しゅうしょくかつどう
+親切だし しんせつだし
+五年間 ごねんかん
+三年間 さんねんかん
+二十五万円で にじゅうごまんえんで
+六月末までに ろくがつまつまでに
+お送りください おおくりください
+得意です とくいです
+最後まで さいごまで
+頑張って がんばって
+遅刻する ちこくする
+送ります おくります
+中止です ちゅうしです
+三〇五号室の さんまるごごうしつの
+着いたのに ついたのに
+外へ そとへ
+お礼を おれいを
 報道 ほうどう
-話し合いました はなしあいました
 人口に関する じんこうにかんする
 行われた おこなわれた
 計画に対して けいかくにたいして
 上がって あがって
 階段は かいだんは
-危険だ きけんだ
 政府に対して せいふにたいして
 2008年を 2008ねんを
 六十五歳以上の ろくじゅうごさいいじょうの
@@ -139,8 +183,6 @@ D.ja.load(`
 約一割 やくいちわり
 約六割 やくろくわり
 十年も じゅうねんも
-届く とどく
-守る まもる
 いえいえ いえ・いえ
 幸せに しあわせに
 絶対に ぜったいに
@@ -148,10 +190,9 @@ D.ja.load(`
 年を としを
 変わって かわって
 物の ものの
-三日は みっかは
-二日は ふつかは
+楽でしょう らくでしょう
+楽な らくな
 変わりつつ かわりつつ
-仕方が しかたが
 変わった かわった
 無駄に むだに
 効く きく
@@ -160,17 +201,14 @@ D.ja.load(`
 頼りすぎると たよりすぎると
 意見文 いけんぶん
 免許を めんきょを
-集まった あつまった
 変わらない かわらない
 価値が かちが
-授業に じゅぎょうに
 緊急の きんきゅうの
-無料に むりょうに
 税金が ぜいきんが
 上がっても あがっても
+熱が ねつが
 一週間は いっしゅうかんは
 生きられる いきられる
-後悔しない こうかいしない
 十年 じゅうねん
 立場は たちばは
 一時間も いちじかんも
@@ -185,7 +223,6 @@ D.ja.load(`
 契約書 けいやくしょ
 六月十日 ろくがつとおか
 証拠が しょうこが
-得ない えない
 質問には しつもんには
 言い方では いいかたでは
 招きかねない まねきかねない
@@ -194,11 +231,42 @@ D.ja.load(`
 出さずには ださずには
 客が きゃくが
 説明する せつめいする
-驚いた おどろいた
-驚かずには おどろかずには
-得なかった えなかった
 話を はなしを
 全員 ぜんいん
+協力する きょうりょくする
+能力に応じて のうりょくにおうじて
+問わず とわず
+参加できる さんかできる
+関心に応じて かんしんにおうじて
+六歳から ろくさいから
+十五歳までの じゅうごさいまでの
+九年間が きゅうねんかんが
+評価するべきでは ひょうかするべきでは
+教え方を おしえかたを
+活動を かつどうを
+応じて おうじて
+友人が ゆうじんが
+額が がくが
+九年間だ きゅうねんかんだ
+体ばかりか からだばかりか
+心にも こころにも
+軽いうちに かるいうちに
+二週間ほど にしゅうかんほど
+一時間前から いちじかんまえから
+足りないと たりないと
+物も ものも
+暮らして くらして
+お酒を おさけを
+皆さんの みなさんの
+協力の きょうりょくの
+温度が おんどが
+呼ばれて よばれて
+2020年から 2020ねんから
+上がった あがった
+行われます おこなわれます
+計画を けいかくを
+筆者は ひっしゃは
+変えなくても かえなくても
 十年後の じゅうねんごの
 入れて いれて
 十年ぶりに じゅうねんぶりに
@@ -216,6 +284,8 @@ D.ja.load(`
 行きません いきません
 行きませんました いきませんました
 行きなました いきなました
+四千円です よんせんえんです
+二十四です にじゅうよんです
 行って いって
 行いて いいて
 行んで いんで
@@ -226,27 +296,41 @@ D.ja.load(`
 行ったほうが いったほうが
 話せます はなせます
 話せますか はなせますか
+行きたいんですが いきたいんですが
 行った いった
 行かせるより いかせるより
 行かせる いかせる
+空が そらが
 話して はなして
+行きたがって いきたがって
 入って はいって
 上で うえで
+通して とおして
 足を あしを
+外して はずして
 生まれて うまれて
 生まれかねない うまれかねない
+着ます きます
+着て きて
+降りました ふりました
+降って ふって
 着たことが きたことが
 出なければ でなければ
 出なくても でなくても
+降ったら ふったら
 出ます でます
 出かける でかける
-消えて きえて
-空が そらが
-着ます きます
+消して けして
+消しました けしました
+出てから でてから
+出て でて
+降られて ふられて
+降られました ふられました
+降りそうです ふりそうです
 出た でた
 お出に おでに
-出て でて
-着て きて
+出ないんです でないんです
+降らない ふらない
 `);
 
 D.extra = D.extra || {};
@@ -591,6 +675,103 @@ D.extra.ja = `
 見える [みえる] | görünmək | to be visible
 見せる [みせる] | göstərmək | to show
 ございましたら | olarsa (rəsmi) | if there is (formal)
+サミル | Samir (ad) | Samir (name)
+アリエフ | Əliyev (soyad) | Aliyev (surname)
+ハチ | Haçi (itin adı) | Hachi (dog's name)
+ノウルーズ | Novruz | Novruz
+上野公園 [うえのこうえん] | Ueno parkı | Ueno Park
+上野駅 [うえのえき] | Ueno stansiyası | Ueno station
+北海道 [ほっかいどう] | Hokkaydo | Hokkaido
+何名様 [なんめいさま] | neçə nəfər (nəzakətli) | how many people (polite)
+こちら | bu tərəf, bu (nəzakətli) | this way, this (polite)
+かわいい | şirin, qəşəng | cute
+りんごジュース | alma şirəsi | apple juice
+赤 [あか] | qırmızı | red
+青 [あお] | mavi | blue
+お菓子 [おかし] | şirniyyat | sweets
+後 [あと] | sonra | after, later
+川 [かわ] | çay (axar su) | river
+袋 [ふくろ] | torba | bag
+家族みんな [かぞくみんな] | bütün ailə | the whole family
+気持ちいい [きもちいい] | xoş | pleasant
+行き方 [いきかた] | getmək yolu | way to get there
+まず | əvvəlcə | first
+当社 [とうしゃ] | şirkətimiz | our company
+興味 [きょうみ] | maraq | interest
+しっかり | möhkəm, yaxşıca | firmly, properly
+結果 [けっか] | nəticə | result
+社員募集 [しゃいんぼしゅう] | işçi axtarışı | staff wanted
+会話 [かいわ] | söhbət | conversation
+月 [つき] | ay | month, moon
+係 [かかり] | məsul işçi | person in charge
+者 [もの] | şəxs (təvazökar) | person (humble)
+直る [なおる] | düzəlmək | to be fixed
+替える [かえる] | dəyişmək | to change, replace
+変える [かえる] | dəyişdirmək | to change
+空く [あく] | boşalmaq | to become vacant
+別 [べつ] | başqa | different, separate
+載る [のる] | yüklənmək | to be loaded
+仕方 [しかた] | yol, üsul (仕方が ない: əlac yoxdur) | way (仕方が ない: it can't be helped)
+浴衣 [ゆかた] | yukata (yay kimonosu) | yukata (summer kimono)
+無事 [ぶじ] | sağ-salamat | safely
+旅 [たび] | səyahət | journey
+仲 [なか] | münasibət | relationship
+ひどい | pis, amansız | awful
+ごめんなさい | bağışla | I'm sorry
+あんなに | o qədər | that much
+助ける [たすける] | kömək etmək, xilas etmək | to help
+うれしい | sevincli | happy
+ほしい | istəmək | to want
+暗記中心 [あんきちゅうしん] | əzbərçiliyə əsaslanan | centred on memorising
+具体的 [ぐたいてき] | konkret | concrete
+べき | -malı, lazımdır | should
+生徒 [せいと] | şagird | pupil
+関心 [かんしん] | maraq | interest, concern
+話し合い [はなしあい] | müzakirə | discussion
+実験 [じっけん] | təcrübə (laborator) | experiment
+義務教育 [ぎむきょういく] | icbari təhsil | compulsory education
+公立 [こうりつ] | dövlət (məktəbi) | public (school)
+収入 [しゅうにゅう] | gəlir | income
+かかわらず | asılı olmayaraq | regardless of
+授業料 [じゅぎょうりょう] | təhsil haqqı | tuition
+無料 [むりょう] | pulsuz | free of charge
+有料 [ゆうりょう] | pullu | with a charge
+経済力 [けいざいりょく] | maddi imkan | financial means
+学習支援 [がくしゅうしえん] | dərs köməyi | learning support
+団体 [だんたい] | təşkilat | organisation
+大学生 [だいがくせい] | universitet tələbəsi | university student
+学生自身 [がくせいじしん] | tələbələrin özü | the students themselves
+通す [とおす] | keçirmək; (を 通して) vasitəsilə | to pass; (を 通して) through
+成長する [せいちょうする] | böyümək, inkişaf etmək | to grow
+得る [える] | əldə etmək | to gain
+目指す [めざす] | hədəfləmək | to aim for
+たまる | yığılmaq | to build up
+念のため [ねんのため] | ehtiyat üçün | just in case
+睡眠時間 [すいみんじかん] | yuxu müddəti | hours of sleep
+集中力 [しゅうちゅうりょく] | diqqəti cəmləmə | concentration
+病気 [びょうき] | xəstəlik | illness
+恐れ [おそれ] | təhlükə, risk | risk, fear
+崩す [くずす] | pozmaq | to upset, ruin
+はじめて | yalnız onda; ilk dəfə | only then; for the first time
+大切さ [たいせつさ] | vaciblik | importance
+気づく [きづく] | fərqinə varmaq | to notice
+勧める [すすめる] | məsləhət görmək | to recommend
+昼休み [ひるやすみ] | nahar fasiləsi | lunch break
+昼寝 [ひるね] | gündüz yuxusu | nap
+うち | ev; ikən (うちに) | home; while (うちに)
+見直す [みなおす] | yenidən baxmaq | to review
+へえ | belə de! | oh, really?
+せい | ucbatından | because of (bad result)
+近年 [きんねん] | son illər | in recent years
+世界各地 [せかいかくち] | dünyanın hər yeri | all over the world
+大雨 [おおあめ] | leysan | heavy rain
+地球温暖化 [ちきゅうおんだんか] | qlobal istiləşmə | global warming
+石炭 [せきたん] | daş kömür | coal
+大量 [たいりょう] | külli miqdar | large amount
+上昇 [じょうしょう] | qalxma, artım | rise
+再生可能エネルギー [さいせいかのうエネルギー] | bərpa olunan enerji | renewable energy
+根本的 [こんぽんてき] | köklü | fundamental
+二酸化炭素 [にさんかたんそ] | karbon qazı | carbon dioxide
 `;
 D.extra.ja.trim().split('\n').forEach(D.parseWord);   // oxunuşlarını yadda saxla
 
@@ -808,6 +989,83 @@ D.ja.loadInfo(`
 ツ | ツ | xətlər yuxarıdan aşağı; シ ilə qarışdırmayın | strokes go downward; compare シ
 ン | ン | aşağıdan yuxarı çəkilir; ソ ilə qarışdırmayın | drawn upward; compare ソ
 ソ | ソ | yuxarıdan aşağı çəkilir; ン ilə qarışdırmayın | drawn downward; compare ン
+家 | いえ・か | ev | house, home
+族 | ぞく | qəbilə, ailə qrupu | tribe, family group
+男 | おとこ・だん | kişi | man
+女 | おんな・じょ | qadın | woman
+子 | こ・し | uşaq | child
+歳 | さい | yaş | years old
+肉 | にく | ət | meat
+魚 | さかな・ぎょ | balıq | fish
+茶 | ちゃ・さ | çay | tea
+飯 | めし・はん | yemək, düyü | meal, rice
+味 | あじ・み | dad | taste
+酒 | さけ・しゅ | spirtli içki | alcohol, sake
+赤 | あか・せき | qırmızı | red
+青 | あお・せい | mavi | blue
+白 | しろ・はく | ağ | white
+黒 | くろ・こく | qara | black
+色 | いろ・しょく | rəng | colour
+服 | ふく | paltar | clothes
+年 | とし・ねん | il | year
+週 | しゅう | həftə | week
+晴 | は・せい | açıq hava | clear weather
+風 | かぜ・ふう | külək; üslub | wind; style
+夕 | ゆう | axşamüstü | evening
+台 | だい・たい | dayaq, altlıq | stand, platform
+洗 | あら・せん | yumaq | to wash
+開 | あ・ひら・かい | açmaq | to open
+閉 | し・と・へい | bağlamaq | to close
+直 | なお・ちょく | düzəltmək; birbaşa | to fix; direct
+消 | け・き・しょう | söndürmək, silmək | to extinguish, erase
+楽 | たの・らく・がく | şən; rahat; musiqi | fun; comfort; music
+曲 | ま・きょく | əyilmək; musiqi parçası | to bend; tune
+絵 | え・かい | rəsm | picture
+心 | こころ・しん | ürək, ruh | heart, mind
+勝 | か・しょう | qalib gəlmək | to win
+負 | ま・ふ | uduzmaq | to lose
+乗 | の・じょう | minmək | to ride
+降 | お・ふ・こう | düşmək; yağmaq | to get off; to fall
+着 | つ・き・ちゃく | çatmaq; geyinmək | to arrive; to wear
+角 | かど・かく | künc, bucaq | corner, angle
+橋 | はし・きょう | körpü | bridge
+地 | ち・じ | yer, torpaq | ground
+職 | しょく | peşə | job
+給 | きゅう | vermək, təmin etmək | to supply, pay
+料 | りょう | haqq; material | fee; materials
+募 | つの・ぼ | toplamaq (işçi, ianə) | to recruit, raise
+集 | あつ・しゅう | yığmaq | to gather
+面 | めん・おもて | üz, səth | face, surface
+泊 | と・はく | gecələmək | to stay overnight
+宿 | やど・しゅく | mehmanxana | inn, lodging
+荷 | に・か | yük | load
+換 | か・かん | dəyişmək | to exchange
+券 | けん | bilet | ticket
+港 | みなと・こう | liman | harbour
+悲 | かな・ひ | kədər | sad
+喜 | よろこ・き | sevinmək | to rejoice
+怒 | おこ・ど | hirslənmək | to be angry
+恋 | こい・れん | sevgi | love
+謝 | あやま・しゃ | üzr; təşəkkür | to apologise; thanks
+笑 | わら・しょう | gülmək | to laugh
+教 | おし・きょう | öyrətmək | to teach
+授 | さず・じゅ | vermək (bilik) | to grant, instruct
+能 | のう | bacarıq | ability
+義 | ぎ | ədalət, məna | justice, meaning
+務 | つと・む | vəzifə | duty
+努 | つと・ど | səy göstərmək | to make an effort
+医 | い | həkimlik | medicine
+療 | りょう | müalicə | to treat
+症 | しょう | xəstəlik əlaməti | symptom
+状 | じょう | vəziyyət | condition
+眠 | ねむ・みん | yatmaq | to sleep
+防 | ふせ・ぼう | qarşısını almaq | to prevent
+然 | ぜん・ねん | "belə olan" | so, natural
+境 | さかい・きょう | sərhəd | border
+球 | たま・きゅう | kürə, top | ball, sphere
+温 | あたた・おん | ilıq | warm
+森 | もり・しん | meşə | forest
+汚 | きたな・お | çirkli | dirty
 `);
 
 addStories([

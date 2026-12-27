@@ -68,7 +68,12 @@ def japanese():
 
     def kana(t):
         t = re.sub(r'10+', lambda m: {2: '十', 3: '百', 4: '千'}.get(len(m[0]), m[0]), re.sub(r'[^\w]', '', t)).translate(num)
-        return ''.join(chr(ord(c) + 0x60) if 'ぁ' <= c <= 'ゖ' else c for w in tag(t) for c in (w.feature.pron or w.surface))
+        t = ''.join(chr(ord(c) + 0x60) if 'ぁ' <= c <= 'ゖ' else c for w in tag(t) for c in (w.feature.pron or w.surface))
+        t = t.replace('ワタクシ', 'ワタシ')
+        # uzun sait eyni yazılsın: オカアサン = オカーサン
+        for row, v in (('アカガサザタダナハバパマヤラワャ', 'ア'), ('イキギシジチニヒビピミリ', 'イ'), ('ウクグスズツヌフブプムユルュ', 'ウ'), ('エケゲセゼテデネヘベペメレ', 'エイ'), ('オコゴソゾトドノホボポモヨロョ', 'オウ')):
+            t = re.sub(f'(?<=[{row}])[{v}]', 'ー', t)
+        return t
     ja = voice, asr, kana
     return ja
 
@@ -80,8 +85,11 @@ def score_ja(f, x):
     s = asr.create_stream()
     s.accept_waveform(16000, np.concatenate([z, np.frombuffer(raw, 'f'), z]))
     asr.decode_stream(s)
-    h = kana(s.result.text)
-    return max(difflib.SequenceMatcher(None, h, kana(w)).ratio() for w in (x['s'], x['r']))
+    h = s.result.text
+    for a, b in ('お母さん', 'おかあさん'), ('お父さん', 'おとうさん'), ('お兄さん', 'おにいさん'), ('お姉さん', 'おねえさん'):
+        h = h.replace(a, b)
+    # 家 iki cür oxunur: いえ, うち
+    return max(difflib.SequenceMatcher(None, kana(v), kana(w)).ratio() for w in (x['s'], x['r']) for v in {h, h.replace('家', 'うち'), h.replace('家', 'いえ')})
 
 
 def gen(text, sid, steps, speed, lang='ko'):
