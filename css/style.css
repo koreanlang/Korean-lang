@@ -305,3 +305,4 @@ input[type=search]{border-radius:14px!important}
 @media(max-width:700px){.coursebar{gap:8px}.coursebar .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:2px}.coursebar .fpill{white-space:nowrap;flex:none}}
 .ltin{width:100%;max-width:420px;margin:0 auto 12px;display:block;text-align:center;font-size:1.3rem}
 html:not([data-course=ko]){--ko:Quicksand,system-ui,sans-serif}
+.padbtn{margin-left:auto}@media(max-width:700px){.padbtn{margin:0;width:100%;justify-content:center;order:-1}}
