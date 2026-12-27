@@ -8,7 +8,7 @@ addLesson({
   id: 'ders-adi',                    // yalnız kiçik latın hərfi, rəqəm, tire. Sonradan dəyişməyin!
   order: 17,                         // dərsin sırası
   // course: 'fr',                  // öyrədilən dil (config.js → courses). Yazılmasa: koreya dili
-  // level: 'middle',               // səviyyə. Koreya: basic, middle, high. Fransız: a1, a2, b1, b2. Yazılmasa: birinci səviyyə
+  // level: 'middle',               // səviyyə. Koreya: basic, middle, high. Fransız və yapon: a1, a2, b1, b2. Yazılmasa: birinci səviyyə
   icon: '🌦️',                       // rəfdəki kartın şəkli (emoji)
   unit: 'Gündəlik həyat | Daily life',
   title: 'Dərsin adı | Lesson title',

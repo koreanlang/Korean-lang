@@ -75,11 +75,12 @@ Hazırda müəllim qız dərslərdən cavab verir: pulsuz və offline. Sərbəst
 ## 6. Dil əlavə etmək
 - **Saytın dili** (məs. rus): `i18n/en.js` faylını `ru.js` adı ilə kopyalayıb tərcümə edin, `config.js` → `languages` siyahısına əlavə edin. Dərslərdə üçüncü tərcümə: `안녕 | salam | hi | привет`.
 - **Öyrədilən dil** və **səviyyələr**: `config.js` → `courses`. Dərs faylında `course: 'fr'` və `level: 'a2'` yazın; yazılmasa, dərs koreya dilinin birinci səviyyəsinə düşür. Fransızca oxunuş: `js/french.js`, əlavə sözlər: `content/fransiz.js`.
+- **Yapon dili:** səviyyələr `a1`–`b2`. Cümlədə sözlərin arasına boşluq qoyun: `私は 学生です。` Kancili yeni sözün oxunuşunu kvadrat mötərizədə yazın: `学生 [がくせい] | tələbə | student`. Mətnə toxunanda çıxan əlavə sözlər və kancilərin oxunuşu: `content/yapon.js`. Xətt ardıcıllığı (`content/yapon-xett.js`) KanjiVG layihəsindəndir (© Ulrich Apel, CC BY-SA 3.0).
 
 ## 7. Tez-tez lazım olanlar
 - **Rəfdəki kartın emojisi:** dərsdə `icon: '🌸'`, paneldə "Kartın emojisi".
 - **Söz toplamaq:** hekayədə, dialoqda və qrammatika nümunəsində sözə toxunub "Lüğətə əlavə et" basılır. Sözlər Lüğət → "Öz sözlərim" mövzusuna düşür.
-- **Səslər:** `ses/` qovluğu, dərs və hekayələrin hazır səs yazılarıdır. PMS-də dərc etdiyiniz yeni dərs və hekayələri GitHub hər 3 saatdan bir özü səsləndirir (Actions → "Yeni sözləri səsləndir"). O vaxta qədər cihazın öz koreya səsi oxuyur. Səslər Supertonic 2 modeli ilə yaradılıb (OpenRAIL-M).
+- **Səslər:** `ses/` qovluğu, dərs və hekayələrin hazır səs yazılarıdır. PMS-də dərc etdiyiniz yeni dərs və hekayələri GitHub hər 3 saatdan bir özü səsləndirir (Actions → "Yeni sözləri səsləndir"). O vaxta qədər cihazın öz koreya səsi oxuyur. Səslər Supertonic 2 və 3 modelləri ilə yaradılıb (OpenRAIL-M).
 - **Lüğətin mövzuları:** `content/topics.js`. **Hərflərin izahı:** `content/letters.js`.
 - **Rəng, loqo, ad:** PMS → Dizayn.
 - **Köhnə saytın dərsləri:** PMS → Köhnə sayt → "Axtar və köçür".

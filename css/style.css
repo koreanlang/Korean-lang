@@ -306,3 +306,9 @@ input[type=search]{border-radius:14px!important}
 .ltin{width:100%;max-width:420px;margin:0 auto 12px;display:block;text-align:center;font-size:1.3rem}
 html:not([data-course=ko]){--ko:Quicksand,system-ui,sans-serif}
 .padbtn{margin-left:auto}@media(max-width:700px){.padbtn{margin:0;width:100%;justify-content:center;order:-1}}
+/* Yapon dili */
+html[data-course=ja]{--ko:Quicksand,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif}
+html[data-course=ja] .ko,[lang=ja]{word-break:normal;line-break:strict;overflow-wrap:anywhere}
+html[data-course=ja] .story{gap:4px 6px}html[data-course=ja] .story button[data-word]{padding:2px 3px}
+.furi{display:block;font-family:var(--ko);font-weight:500}
+.jkb button{height:42px}.jkb .w{font-size:.95rem}

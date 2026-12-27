@@ -17,7 +17,13 @@
     read: 'Je m\'appelle Nina. | Adım Ninadır. | My name is Nina.\n---\n? Comment elle s\'appelle ? | Comment elle s\'appelle ?\n+ Nina\n- Leyla',
     speak: '? Comment tu t\'appelles ? | Adın nədir? | What is your name?\n> Je m\'appelle Leyla. | Adım Leyladır. | My name is Leyla.',
     write: 'az: Özünüzü 3 cümlə ilə təqdim edin.\nen: Introduce yourself in 3 sentences.\n> Bonjour ! Je m\'appelle Leyla. | Salam! Adım Leyladır. | Hello! My name is Leyla.'
-  }, sample = () => D.settings.course === 'fr' ? SAMPLE_X : SAMPLE;
+  }, SAMPLE_J = {
+    drill: '# Boşluğu doldurun | Fill in the blank\n_ 私は 学生{です}。 | Mən tələbəyəm. | I am a student.\n\n# Cümləni yığın | Build the sentence\n~ 私は 日本語を 勉強します。 | Mən yapon dili öyrənirəm. | I study Japanese.\n\n# Dinləyin | Listen\n@ 学生ですか。\n? Nə eşitdiniz? | What did you hear?\n+ Sual | Question\n- Nəqli cümlə | Statement',
+    listen: 'ユキ: お名前は 何ですか。 | Adınız nədir? | What is your name?\nアリ: アリです。 | Mən Əliyəm. | I am Ali.\n---\nX この 人は ユキさんです。 | Bu adam Yukidir. | This is Yuki.',
+    read: '私は レイラです。 | Mən Leylayam. | I am Leyla.\n---\n? お名前は 何ですか。 | お名前は 何ですか。\n+ レイラ\n- ユキ',
+    speak: '? お名前は 何ですか。 | Adınız nədir? | What is your name?\n> 私は レイラです。 | Mən Leylayam. | I am Leyla.',
+    write: 'az: Özünüzü 3 cümlə ilə təqdim edin.\nen: Introduce yourself in 3 sentences.\n> はじめまして。レイラです。 | Tanış olmağıma şadam. Mən Leylayam. | Nice to meet you. I am Leyla.'
+  }, sample = () => ({ fr: SAMPLE_X, ja: SAMPLE_J }[D.settings.course] || SAMPLE);
   const picker = () => D.cfg.courses.length > 1 ? `<div class="row">${D.seg(D.cfg.courses.map(c => [c.id, `${c.icon || ''} ${esc(D.tr(c.name))}`]), D.settings.course, 'pcourse')}</div>` : '';
   D.acts.pcourse = b => { D.setCourse(b.dataset.id); D.render(true); };
   D.views.panel = (main, sub) => {

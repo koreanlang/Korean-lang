@@ -30,7 +30,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /home/runner/ses-model
-          key: ses-model-2
+          key: ses-model-3
       - name: Səs modelini endir
         if: steps.tap.outputs.say != '0' && steps.model.outputs.cache-hit != 'true'
         run: |
@@ -42,12 +42,14 @@ jobs:
           echo "7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e  sv.tar.bz2" | sha256sum -c
           curl -sSfL --retry 3 -o pk.tar.bz2 $U/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2
           echo "45894326b0394a80b928be7f80dad937e94275acd0ebbd8de356c95f4d539f9d  pk.tar.bz2" | sha256sum -c
-          for f in st sv pk; do tar xjf $f.tar.bz2 -C "$MODEL"; done
+          curl -sSfL --retry 3 -o s3.tar.bz2 $U/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2
+          echo "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427  s3.tar.bz2" | sha256sum -c
+          for f in st sv pk s3; do tar xjf $f.tar.bz2 -C "$MODEL"; done
       - name: Səsləndir
         if: steps.tap.outputs.say != '0'
         run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
-          python3 -m venv "$RUNNER_TEMP/v"; "$RUNNER_TEMP/v/bin/pip" install -q sherpa-onnx==2.0.4 numpy espeakng-loader==0.2.4 phonemizer-fork==3.3.2
+          python3 -m venv "$RUNNER_TEMP/v"; "$RUNNER_TEMP/v/bin/pip" install -q sherpa-onnx==2.0.4 numpy espeakng-loader==0.2.4 phonemizer-fork==3.3.2 fugashi unidic-lite
           "$RUNNER_TEMP/v/bin/python" .github/seslendirme/seslendir.py "$MODEL"
       - name: Sayta yaz
         if: steps.tap.outputs.say != '0'

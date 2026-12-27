@@ -841,5 +841,7 @@ D.i18n['en'] = {
   "{n} istifadəçi cavab gözləyir": "{n} users are waiting for a reply",
   "Ortadan ayrılan": "Centre parting",
   "Buruq": "Curly",
-  "Dağınıq": "Messy"
+  "Dağınıq": "Messy",
+  "Kanci": "Kanji",
+  "{n} / {a} işarə yazılıb": "{n} / {a} characters written"
 };

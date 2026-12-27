@@ -1,10 +1,10 @@
-"""yeni.json-dakı mətnləri səsləndirir (Supertonic 2), nitq tanıma ilə yoxlayır və ses/ qovluğuna yazır."""
+"""yeni.json-dakı mətnləri səsləndirir (Supertonic 2, yaponca Supertonic 3), nitq tanıma ilə yoxlayır və ses/ qovluğuna yazır."""
 import difflib, glob, json, os, re, subprocess, sys, tempfile, unicodedata
 import numpy as np
 import sherpa_onnx as so
 
 MODEL = sys.argv[1]
-st = glob.glob(MODEL + '/sherpa-onnx-supertonic*/')[0]
+st = glob.glob(MODEL + '/sherpa-onnx-supertonic-tts*/')[0]
 sv = glob.glob(MODEL + '/sherpa-onnx-sense-voice*/')[0]
 SKIP = '.github/seslendirme/alinmayanlar.json'
 tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(num_threads=2, supertonic=so.OfflineTtsSupertonicModelConfig(
@@ -49,10 +49,45 @@ def score_fr(f, want):
     return best
 
 
+# Yaponca: Supertonic 3 oxuyur, SenseVoice eşidir, hər iki yazı kanaya çevrilib tutuşdurulur
+ja = None
+
+
+def japanese():
+    global ja
+    if ja:
+        return ja
+    import fugashi
+    s3 = glob.glob(MODEL + '/sherpa-onnx-supertonic-3*/')[0]
+    voice = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(num_threads=2, supertonic=so.OfflineTtsSupertonicModelConfig(
+        s3 + 'duration_predictor.int8.onnx', s3 + 'text_encoder.int8.onnx', s3 + 'vector_estimator.int8.onnx',
+        s3 + 'vocoder.int8.onnx', s3 + 'tts.json', s3 + 'unicode_indexer.bin', s3 + 'voice.bin'))))
+    asr = so.OfflineRecognizer.from_sense_voice(model=sv + 'model.int8.onnx', tokens=sv + 'tokens.txt', language='ja', use_itn=False, num_threads=2)
+    tag = fugashi.Tagger()
+    num = str.maketrans('0123456789', '〇一二三四五六七八九')
+
+    def kana(t):
+        t = re.sub(r'10+', lambda m: {2: '十', 3: '百', 4: '千'}.get(len(m[0]), m[0]), re.sub(r'[^\w]', '', t)).translate(num)
+        return ''.join(chr(ord(c) + 0x60) if 'ぁ' <= c <= 'ゖ' else c for w in tag(t) for c in (w.feature.pron or w.surface))
+    ja = voice, asr, kana
+    return ja
+
+
+def score_ja(f, x):
+    _, asr, kana = japanese()
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ar', '16000', '-ac', '1', '-'], capture_output=True, check=True).stdout
+    z = np.zeros(5000, 'f')
+    s = asr.create_stream()
+    s.accept_waveform(16000, np.concatenate([z, np.frombuffer(raw, 'f'), z]))
+    asr.decode_stream(s)
+    h = kana(s.result.text)
+    return max(difflib.SequenceMatcher(None, h, kana(w)).ratio() for w in (x['s'], x['r']))
+
+
 def gen(text, sid, steps, speed, lang='ko'):
     g = so.GenerationConfig()
     g.sid, g.num_steps, g.speed, g.extra = sid, steps, speed, {'lang': lang}
-    o = tts.generate(text, g)
+    o = (japanese()[0] if lang == 'ja' else tts).generate(text, g)
     return np.array(o.samples, 'f'), o.sample_rate
 
 
@@ -100,6 +135,7 @@ def score(heard, want):
 
 TRY = [(1, 8, .92, 0), (1, 12, .92, 1), (1, 14, .85, 0), (1, 10, 1, 1), (1, 16, .8, 1), (1, 20, .95, 0), (0, 12, .9, 1), (0, 16, .85, 0), (3, 12, .9, 1)]
 TRY_FR = [(0, 10, .9), (0, 16, .85), (1, 10, .9), (3, 12, .9), (0, 12, 1), (1, 16, .82), (2, 12, .9), (0, 20, .8), (4, 12, .9)]
+TRY_JA = [(0, 10, .9), (0, 16, .85), (1, 10, .9), (3, 12, .9), (1, 16, .82)]
 new = json.load(open(os.environ.get('YENI', 'yeni.json'), encoding='utf-8'))
 skip = json.load(open(SKIP, encoding='utf-8')) if os.path.exists(SKIP) else []
 tmp = tempfile.mkdtemp()
@@ -123,6 +159,22 @@ for x in new:
                 break
         if best < .88:
             best = 0
+    if x.get('c') == 'ja':
+        t = re.sub(r'\s', '', x['r'] if len(x['s']) < 5 else x['s'])  # tək söz kana ilə: oxunuşu dəqiq olsun
+        for sid, steps, speed in TRY_JA:
+            a, sr = gen(t if t[-1] in '。？！' else t + '。', sid, steps, speed, 'ja')
+            if (np.abs(a) > .03).sum() < 800:
+                continue
+            c = f'{tmp}/c.mp3'
+            save(a, sr, c)
+            q = score_ja(c, x)
+            if q > best:
+                best = q
+                os.replace(c, f'{tmp}/best.mp3')
+            if q >= .95:
+                break
+        if best < .88:
+            best = 0
     for i, (sid, steps, speed, dot) in enumerate(TRY if x.get('c', 'ko') == 'ko' else []):
         a, sr = gen(k + '.' if dot else re.sub(r'[‘’~]', '', x['s']), sid, steps, speed)
         if (np.abs(a) > .03).sum() < 800:
@@ -135,7 +187,7 @@ for x in new:
             os.replace(c, f'{tmp}/best.mp3')
         if q >= good:
             break
-    if best >= (.999 if len(k) == 1 else .85) and best:
+    if best >= (.999 if len(k) == 1 or (x.get('c') == 'ja' and len(k) == 4) else .85) and best:
         subprocess.run(['cp', f'{tmp}/best.mp3', f], check=True)
         done += 1
     else:
@@ -144,7 +196,7 @@ for x in new:
 
 names = ' '.join(sorted(n[:-4] for n in os.listdir('ses') if n.endswith('.mp3')))
 with open('ses/siyahi.js', 'w', encoding='utf-8') as o:
-    o.write('/* Hazır səslərin siyahısı. Səslər Supertonic 2 ilə yaradılıb (OpenRAIL-M). Bu faylı GitHub özü yeniləyir. */\n')
+    o.write('/* Hazır səslərin siyahısı. Səslər Supertonic 2 və 3 ilə yaradılıb (OpenRAIL-M). Bu faylı GitHub özü yeniləyir. */\n')
     o.write(f"D.audio.setPack('{names}');\n")
 if skip:
     json.dump(sorted(set(skip)), open(SKIP, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

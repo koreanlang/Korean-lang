@@ -7,7 +7,7 @@
   const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(x => x && !x.startsWith('//'));
 
   // "안녕 [annyeong] | Salam | Hello"
-  D.parseWord = s => { const [a, ...t] = tr(s), m = a.match(/^(.*?)\s*\[(.+)\]$/); return { w: m ? m[1] : a, lat: m ? m[2] : '', tr: t }; };
+  D.parseWord = s => { const [a, ...t] = tr(s), m = a.match(/^(.*?)\s*\[(.+)\]$/); if (m && D.ja && D.ja.has(m[2])) D.ja.learn(m[1], m[2]); return { w: m ? m[1] : a, lat: m ? m[2] : '', tr: t }; };
   // "az: ...  en: ..."
   const texts = s => {
     const r = {}; let cur = langs[0];
@@ -75,11 +75,11 @@
     D.p.myWords.filter(w => (w.c || 'ko') === D.settings.course).forEach(w => { if (!m.has(w.w)) m.set(w.w, { ...w, mine: true }); });
     return [...m.values()];
   };
-  D.latin = x => { const w = typeof x === 'string' ? { w: x } : x; if (D.settings.course !== 'ko') return w.lat || (D.readers && D.readers[D.settings.course] ? D.readers[D.settings.course](w.w) : ''); if (!H.has(w.w)) return w.lat || ''; return w.lat && D.settings.latin === 'rr' ? w.lat : H.latin(w.w); };
+  D.latin = x => { const w = typeof x === 'string' ? { w: x } : x; if (D.settings.course === 'ja') return D.ja.latin(w.w); if (D.settings.course !== 'ko') return w.lat || (D.readers && D.readers[D.settings.course] ? D.readers[D.settings.course](w.w) : ''); if (!H.has(w.w)) return w.lat || ''; return w.lat && D.settings.latin === 'rr' ? w.lat : H.latin(w.w); };
   // Oxunuş: azərbaycan (və ya beynəlxalq) hərfləri ilə; yazılışdan fərqlidirsə, koreya hərfləri ilə də: kaçi [가치]
-  D.readOf = x => { const w = typeof x === 'string' ? x : x.w, l = D.latin(x); if (!l || D.settings.course !== 'ko') return l; const p = H.pron(w); return p !== w && !H.isJamo(w) ? `${l} [${p}]` : l; };
+  D.readOf = x => { const w = typeof x === 'string' ? x : x.w, l = D.latin(x); if (l && D.settings.course === 'ja') { const k = D.ja.furi(w); return k ? `${l} [${k}]` : l; } if (!l || D.settings.course !== 'ko') return l; const p = H.pron(w); return p !== w && !H.isJamo(w) ? `${l} [${p}]` : l; };
   D.lat = x => { const l = D.readOf(x); return l ? `<span class="lat rd">${D.esc(l)}</span>` : ''; };
-  D.rd = w => { const l = D.settings.course === 'ko' ? H.has(w) && H.latin(w) : D.latin(w); return l ? `<span class="lat rd rdl">${D.esc(l)}</span>` : ''; };
+  D.rd = w => { const l = D.settings.course === 'ko' ? H.has(w) && H.latin(w) : D.latin(w); const k = l && D.settings.course === 'ja' && D.ja.furi(w); return l ? `<span class="lat rd rdl">${k ? `<span class="furi" lang="ja">${D.esc(k)}</span>` : ''}${D.esc(l)}</span>` : ''; };
   D.rdBtn = () => `<button class="btn soft sm" data-act="rd" aria-pressed="${!!D.settings.showLatin}">🔤 ${D.t('Oxunuş')}</button>`;
   const rdSet = () => document.documentElement.classList.toggle('no-rd', !D.settings.showLatin);
   D.acts && (D.acts.rd = () => { D.settings.showLatin = !D.settings.showLatin; D.saveSettings(); rdSet(); D.$$('[data-act=rd]').forEach(b => b.setAttribute('aria-pressed', D.settings.showLatin)); });

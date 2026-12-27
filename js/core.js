@@ -61,8 +61,8 @@
   D.setLevel = id => { D.settings.levels = { ...(D.settings.levels || {}), [D.settings.course]: id }; D.saveSettings(); };
   D.setCourse = id => { if (id === D.settings.course || !D.cfg.courses.some(c => c.id === id)) return; D.audio.stop(); D.settings.course = id; D.saveSettings(); D.emit('course', id); };
   // Cümləni sözlərə böl: "Ça va ?" → Ça, va ?
-  D.toks = s => String(s).trim().split(/[\s\u00a0]+(?![?!:;»])/);
-  D.bare = s => s.replace(/[\s\u00a0]*[.,!?:;…]+$/, '');
+  D.toks = s => String(s).replace(/([。、！？]+[」』）]*)(?=[^\s。、！？」』）])/g, '$1 ').trim().split(/[\s\u00a0]+(?![?!:;»])/);
+  D.bare = s => s.replace(/[\s\u00a0]*[.,!?:;…。、！？]+$/, '');
 
   // ---------- kiçik köməkçilər ----------
   D.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

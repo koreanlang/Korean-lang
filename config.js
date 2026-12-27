@@ -16,7 +16,7 @@ window.DILCATE_CONFIG = {
     { id: 'en', name: 'English' }
   ],
 
-  /* Öyrədilən dillər. Yeni kurs (məs. yapon): bura əlavə edin, dərs faylında  course: 'ja'  yazın.
+  /* Öyrədilən dillər. Yeni kurs: bura əlavə edin, dərs faylında  course: 'fr'  yazın.
      tts — səsləndirmə dilinin kodu. levels — səviyyələr: dərs faylında  level: 'middle'  yazılmasa, dərs birinci səviyyəyə düşür. */
   courses: [
     { id: 'ko', icon: '🍜', name: { az: 'Koreya dili', en: 'Korean' }, native: '한국어', tts: 'ko-KR', hello: '안녕하세요', welcome: '천만에요',
@@ -25,8 +25,11 @@ window.DILCATE_CONFIG = {
     { id: 'fr', icon: '🥐', name: { az: 'Fransız dili', en: 'French' }, native: 'Français', tts: 'fr-FR', hello: 'Bonjour !', welcome: 'De rien !',
       say: { az: 'fransız', en: 'French' },   // yazılarda "koreya" sözünün yerinə
       labels: { lessons: 'Leçons', topics: 'Thèmes', dict: 'Vocabulaire', test: 'Examen', stories: 'Histoires' },
-      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner' }, { id: 'a2', name: 'A2 · Əsas | A2 · Elementary' }, { id: 'b1', name: 'B1 · Orta | B1 · Intermediate' }, { id: 'b2', name: 'B2 · Yüksək | B2 · Upper intermediate' }] }
-    // { id: 'ja', icon: '🍣', name: { az: 'Yapon dili', en: 'Japanese' }, native: '日本語', tts: 'ja-JP', say: { az: 'yapon', en: 'Japanese' }, levels: [{ id: 'n5', name: 'N5 | N5' }] }
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner' }, { id: 'a2', name: 'A2 · Əsas | A2 · Elementary' }, { id: 'b1', name: 'B1 · Orta | B1 · Intermediate' }, { id: 'b2', name: 'B2 · Yüksək | B2 · Upper intermediate' }] },
+    { id: 'ja', icon: '🍣', name: { az: 'Yapon dili', en: 'Japanese' }, native: '日本語', tts: 'ja-JP', hello: 'こんにちは', welcome: 'どういたしまして',
+      say: { az: 'yapon', en: 'Japanese' },
+      labels: { lessons: '授業', topics: 'テーマ', dict: '単語帳', test: 'テスト', stories: '物語' },
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc (N5) | A1 · Beginner (N5)' }, { id: 'a2', name: 'A2 · Əsas (N4) | A2 · Elementary (N4)' }, { id: 'b1', name: 'B1 · Orta (N3) | B1 · Intermediate (N3)' }, { id: 'b2', name: 'B2 · Yüksək (N2) | B2 · Upper intermediate (N2)' }] }
   ],
 
   /* Hansı giriş düymələri görünsün. Facebook və GitHub əvvəlcə Firebase-də açılmalıdır (OXU-MENI.md, 3-cü addım). */

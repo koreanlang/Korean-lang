@@ -9,7 +9,7 @@
   const voiceFor = lang => { const p = lang.slice(0, 2), v = voices.filter(x => x.lang.replace('_', '-').toLowerCase().startsWith(p)); return v.find(x => /natural|premium|enhanced|google|yuna|sun-?hi|heami/i.test(x.name)) || v[0]; };
   A.hasVoice = lang => !!voiceFor(lang || D.course().tts);
   // Hazır koreya səsləri: ses/ qovluğu. ses/siyahi.js yazılı mətnlərin siyahısını verir.
-  const key = s => s.replace(/[.,!~"“”'‘’()]/g, ' ').replace(/\s+/g, ' ').replace(/ \?/g, '?').trim();
+  const key = s => s.replace(/[.,!~"“”'‘’()。、！「」『』]/g, ' ').replace(/？/g, '?').replace(/\s+/g, ' ').replace(/ \?/g, '?').trim();
   const name = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return h.toString(36); };
   let pack = null; A.setPack = l => { pack = new Set(l.split(' ')); };
   A.packed = (text, c = 'ko') => { if (!pack) return ''; const k = (c === 'ko' ? '' : c + ':') + key(text), f = [name(k), name(k.replace(/\?/g, ''))].find(x => pack.has(x)); return f ? `ses/${f}.mp3` : ''; };
@@ -24,7 +24,7 @@
     let done = false, began = false; const end = () => { if (!done) { done = true; res(); } };
     const go = () => {
       if (me !== turn) return end(); if (!voices.length) load();
-      const u = keep = new SpeechSynthesisUtterance(text.replace(/[~()]/g, ' ')), v = voiceFor(lang); u.lang = lang; u.rate = rate; if (v) u.voice = v;
+      const u = keep = new SpeechSynthesisUtterance(lang.startsWith('ja') ? text.replace(/[\s~()〜]+/g, '') : text.replace(/[~()]/g, ' ')), v = voiceFor(lang); u.lang = lang; u.rate = rate; if (v) u.voice = v;
       if (!v && voices.length && !warned) { warned = true; D.toast(D.t('Cihazınızda koreya səsi yoxdur. Ayarlar → Dil → Mətni səsləndirmə bölməsindən koreya dilini yükləyin.')); }
       u.onstart = () => { began = true; }; u.onend = u.onerror = end; synth.resume(); synth.speak(u);
       setTimeout(() => { if (!began && !done && me === turn) { synth.cancel(); synth.resume(); synth.speak(u); } }, 1500);
@@ -63,6 +63,7 @@
   });
   const norm = s => s.replace(/[\s.,?!~]/g, '');
   A.similar = (heard, want) => { // 0..1, jamo səviyyəsində
+    if (D.settings.course === 'ja') { heard = D.ja.flat(heard); want = D.ja.flat(want); }
     const j = s => [...norm(s)].flatMap(c => D.hangul.is(c) ? D.hangul.split(c).filter(Boolean) : [c.toLowerCase()]);
     const a = j(heard), b = j(want); if (!b.length) return 0;
     let p = Array.from({ length: b.length + 1 }, (_, i) => i);
