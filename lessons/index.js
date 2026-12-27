@@ -9,5 +9,8 @@ window.DILCATE_LESSON_FILES = [
   '20-gorus',
   '21-mektub',
   '22-harada',
-  '23-tarix'
+  '23-tarix',
+  '24-sevimli',
+  '25-mekteb',
+  '26-hava'
 ];
