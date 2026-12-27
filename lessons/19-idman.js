@@ -26,6 +26,7 @@ Think: which sport are you good at? Which one can you not do at all?
 농구 | basketbol | basketball
 야구 | beysbol | baseball
 수영 | üzgüçülük | swimming
+연습 | məşq | practice
 선수 | idmançı, oyunçu | player
 운동장 | idman meydançası | sports ground
 다리 | ayaq | leg
@@ -38,10 +39,14 @@ Think: which sport are you good at? Which one can you not do at all?
 못하다 | bacarmamaq | to be bad at, to be unable
 좋아하다 | xoşlamaq | to like
 하다 | etmək | to do
+운동하다 | idman etmək | to exercise
+연습하다 | məşq etmək | to practise
 배우다 | öyrənmək | to learn
 가르치다 | öyrətmək | to teach
 시작하다 | başlamaq | to start
 쉬다 | dincəlmək | to rest
+기다리다 | gözləmək | to wait
+만들다 | düzəltmək, hazırlamaq | to make
 아프다 | ağrımaq | to hurt
 좋다 | yaxşı olmaq | to be good
 잘 | yaxşı (bacarmaq) | well
@@ -66,6 +71,14 @@ Think: which sport are you good at? Which one can you not do at all?
 `,
 
   grammar: `
+# 운동을 하다 = 운동하다 | 운동을 하다 = 운동하다
+az: İdman adlarını iki cür demək olar: **을/를 하다** ilə ayrı və ya **하다** ilə bitişik. Mənaları eynidir.
+**Məşq etmək** üçün də iki yol var: 농구 **연습을 해요** = 농구를 **연습해요**.
+en: There are two ways to say that you do a sport: separately with **을/를 하다**, or joined with **하다**. The meaning is the same.
+**To practise** also has two forms: 농구 **연습을 해요** = 농구를 **연습해요**.
+> 누나는 매일 수영해요. | Bacım hər gün üzür. | My sister swims every day.
+> 동생은 공원에서 축구를 연습해요. | Kiçik qardaşım parkda futbol məşq edir. | My younger brother practises football in the park.
+
 # 못 + fel | 못 + verb
 az: "Bacarmıram, edə bilmirəm" deməkdir və feldən **əvvəl** gəlir: **못** 가요 (gedə bilmirəm).
 **İsim + 하다** fellərində 못 ortaya düşür: 수영해요 → 수영을 **못** 해요. "Bu işdə zəifəm" mənasında bitişik yazılır: 수영을 **못해요**.
@@ -89,7 +102,9 @@ Formal: **-지 못합니다**. Past: **-지 못했어요**.
 
 # Vaxt + 부터 | Time + 부터
 az: "…-dan bəri, …-dan başlayaraq" deməkdir. Vaxt bildirən sözə birbaşa bitişir, son hərfin fərqi yoxdur.
+Adamdan sonra "…-dan başlayaraq, əvvəlcə …" deməkdir: 민지 씨**부터** 읽어요 (əvvəl Minci oxuyur).
 en: It means "since" or "from". It attaches directly to a time word; the last letter does not matter.
+After a person it means "starting with": 민지 씨**부터** 읽어요.
 > 지난달부터 농구를 배워요. | Keçən aydan basketbol öyrənirəm. | I have been learning basketball since last month.
 > 언제부터 아팠어요? | Nə vaxtdan ağrıyır? | Since when has it hurt?
 > 다음 주부터 다시 시작해요. | Gələn həftədən yenidən başlayıram. | I start again from next week.
@@ -127,6 +142,17 @@ en: **그래서** means "so", **하지만** means "but". Both start a new senten
 # Uzun forma ilə yazın | Use the long form
 _ 다리가 아파요. 축구를 하{지} 못해요. | Ayağım ağrıyır. Futbol oynaya bilmirəm. | My leg hurts. I cannot play football.
 _ 요즘 자주 쉬지 {못해요}. | Son vaxtlar tez-tez dincələ bilmirəm. | I cannot rest often these days.
+
+# İki forma, bir məna | Two forms, one meaning
+? 저는 야구를 해요. =
++ 저는 야구해요.
+- 저는 야구 못해요.
+- 저는 야구를 배워요.
+_ 저는 주말에 농구를 {연습해요}. (연습하다) | Mən həftəsonu basketbol məşq edirəm. | I practise basketball at the weekend.
+? 저는 김치를 먹지 못해요. =
++ 저는 김치를 못 먹어요.
+- 저는 김치를 잘 먹어요.
+- 저는 김치를 자주 먹어요.
 
 # 부터, yoxsa 에서? | 부터 or 에서?
 ? 지난주… 다리가 아파요.
