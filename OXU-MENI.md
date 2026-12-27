@@ -89,3 +89,10 @@ Hazırda müəllim qız dərslərdən cavab verir: pulsuz və offline. Sərbəst
 
 ## Qovluqlar
 `config.js` ayarlar · `lessons/` dərslər · `content/stories.js` hekayələr · `i18n/` sayt dilləri · `js/` proqram · `css/` görünüş · `firestore.rules` təhlükəsizlik
+
+## Mesajlar və tələbə nömrəsi
+
+- **Bizə yazın:** istifadəçi Hanaya "Bizə yaz" deyir və ya saytın altındakı düyməyə basır. Mesaj PMS → **Mesajlar** bölməsinə düşür, cavabı oradan yazırsınız. Bunu yalnız admin görür.
+  İşləməsi üçün `firestore.rules` faylındakı `match /support/{uid}` bloku Firebase → Firestore → Rules bölməsində olmalıdır.
+- **Tələbə nömrəsi ilə hesab:** e-poçtla girişdən istifadə edir (Firebase → Authentication → Email/Password açıq olmalıdır). Belə hesabın şifrəsi e-poçtla bərpa olunmur.
+- **Oxunuş:** avtomatik yaranır, dərsə ayrıca yazmaq lazım deyil. Cümlədə mənası çıxmayan sözü `content/topics.js` faylındakı `D.extraWords` siyahısına əlavə edin.

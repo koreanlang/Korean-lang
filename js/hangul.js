@@ -41,7 +41,7 @@
         }
         if ((t === 'ㅎ' || t === 'ㄶ' || t === 'ㅀ') && ASP[b[0]]) { a[2] = t === 'ㅎ' ? '' : PAIR[t][0]; b[0] = ASP[b[0]]; continue; }
         if (t === 'ㅎ' && b[0] === 'ㅅ') { a[2] = ''; b[0] = 'ㅆ'; continue; }
-        t = END[t];
+        t = t === 'ㄺ' && b[0] === 'ㄱ' ? 'ㄹ' : END[t];
         if (b[0] === 'ㅎ' && ASP[t]) { a[2] = ''; b[0] = ASP[t]; continue; }
         if (NAS[t] && 'ㄴㅁ'.includes(b[0])) t = NAS[t];
         else if (NAS[t] && b[0] === 'ㄹ') { t = NAS[t]; b[0] = 'ㄴ'; }
@@ -66,6 +66,37 @@
       return out;
     }).join('');
   };
+  // Koreya hərfləri ilə real tələffüz: 같이 → 가치, 학교 → 학꾜
+  const TENSE = { ㄱ: 'ㄲ', ㄷ: 'ㄸ', ㅂ: 'ㅃ', ㅅ: 'ㅆ', ㅈ: 'ㅉ' }, EXC = { 비빔밥: '비빔빱', 문법: '문뻡', 열둘: '열뚤', 열두: '열뚜', 물고기: '물꼬기', 한자: '한짜', 맛없다: '마덥따', 맛없어요: '마덥써요' };
+  H.pron = text => String(text).split(/(\s+)/).map(w => {
+    if (EXC[w]) return EXC[w];
+    const src = [...w].map(c => H.is(c) ? H.split(c) : c), s = H.sounds(w);
+    s.forEach((x, i) => {
+      const a = src[i - 1], b = src[i]; if (!Array.isArray(x) || !Array.isArray(a) || !a[2]) return;
+      if (b[0] === 'ㅇ') { if (a[2] === 'ㅄ') x[0] = 'ㅆ'; return; }                              // 없어요 → 업써요
+      if (a[2] === 'ㄺ' && b[0] === 'ㄱ') { s[i - 1][2] = 'ㄹ'; x[0] = 'ㄲ'; return; }           // 읽고 → 일꼬
+      if (TENSE[x[0]] && b[0] === x[0] && ('ㄱㄷㅂ'.includes(END[a[2]]) && !'ㅎㄶㅀ'.includes(a[2]) || 'ㄵㄼㄾ'.includes(a[2]))) x[0] = TENSE[x[0]];
+    });
+    return s.map(x => Array.isArray(x) ? H.join(x[0], x[1], x[2]) : x).join('');
+  }).join('');
+  // Felin işlənən formaları: 먹다 → 먹어요, 먹었어요, 먹고, 먹을까요, 먹읍시다…
+  const BIEUP = ['가깝다', '맵다', '춥다', '덥다', '반갑다', '고맙다', '쉽다', '어렵다', '무겁다', '가볍다', '귀엽다', '아름답다', '즐겁다', '돕다', '눕다'], DIEUT = ['듣다', '걷다', '묻다', '싣다'];
+  H.forms = verb => {
+    const st = verb.slice(0, -1), last = st.slice(-1), pre = st.slice(0, -1); if (!verb.endsWith('다') || !H.is(last)) return [];
+    let [l, v, f] = H.split(last), eu, inf; // eu: "(으)" formaları üçün kök, inf: 아/어 forması
+    const J = (a, b, c) => pre + H.join(a, b, c || '');
+    if (last === '하') { inf = J(l, 'ㅐ'); eu = st; }
+    else if (BIEUP.includes(verb)) { eu = J(l, v) + '우'; inf = J(l, v) + (verb === '돕다' ? '와' : '워'); }
+    else if (DIEUT.includes(verb)) { eu = J(l, v, 'ㄹ') + '으'; inf = J(l, v, 'ㄹ') + ('ㅏㅗ'.includes(v) ? '아' : '어'); }
+    else if (f) { eu = f === 'ㄹ' ? st : st + '으'; inf = st + ('ㅏㅗㅑ'.includes(v) ? '아' : '어'); }
+    else { eu = st;
+      if (last === '르' && pre) { const p = H.split(pre.slice(-1)); inf = pre.slice(0, -1) + H.join(p[0], p[1], 'ㄹ') + ('ㅏㅗ'.includes(p[1]) ? '라' : '러'); }
+      else if (v === 'ㅡ') { const p = pre && H.split(pre.slice(-1)); inf = J(l, p && 'ㅏㅗ'.includes(p[1]) ? 'ㅏ' : 'ㅓ'); }
+      else inf = 'ㅏㅓㅐㅔㅕ'.includes(v) ? st : v === 'ㅗ' ? J(l, 'ㅘ') : v === 'ㅜ' ? J(l, 'ㅝ') : v === 'ㅣ' ? J(l, 'ㅕ') : st + '어'; }
+    const add = (s, c) => { const x = H.split(s.slice(-1)); return x[2] ? s : s.slice(0, -1) + H.join(x[0], x[1], c); }, past = add(inf, 'ㅆ'), lst = f === 'ㄹ', r = lst ? eu : add(eu, 'ㄹ'), drop = lst ? J(l, v) : eu;
+    return [...new Set([inf, inf + '요', past + '어요', past + '습니다', past + '습니까', past + '어', st + '고', st + '지', st + '지만', st + '네요', f && !lst ? st + '습니다' : add(drop, 'ㅂ') + '니다', f && !lst ? st + '습니까' : add(drop, 'ㅂ') + '니까', r + '까요', r + '까', r, r + '게요', add(drop, 'ㅂ') + '시다', drop + '세요', eu + '면', eu + '러', eu + '려고', inf + '서', ...(verb.endsWith('하다') ? [st + '여', st + '여요'] : [])])];
+  };
+
   const NAME = { ㄱ: '기역', ㄴ: '니은', ㄷ: '디귿', ㄹ: '리을', ㅁ: '미음', ㅂ: '비읍', ㅅ: '시옷', ㅇ: '이응', ㅈ: '지읒', ㅊ: '치읓', ㅋ: '키읔', ㅌ: '티읕', ㅍ: '피읖', ㅎ: '히읗', ㄲ: '쌍기역', ㄸ: '쌍디귿', ㅃ: '쌍비읍', ㅆ: '쌍시옷', ㅉ: '쌍지읒' };
   H.letter = c => {
     if (V.includes(c)) return { vowel: true, name: H.join('ㅇ', c), say: H.join('ㅇ', c), rr: RR.v[c], az: AZ.v[c] };

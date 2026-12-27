@@ -4,5 +4,7 @@
    Dərslərin sırasını faylın içindəki  order  müəyyən edir. */
 window.DILCATE_LESSON_FILES = [
   '17-haradansiniz',
-  '18-ailem'
+  '18-ailem',
+  '19-idman',
+  '20-gorus'
 ];

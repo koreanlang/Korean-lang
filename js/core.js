@@ -29,13 +29,15 @@
 
   // ---------- dil ----------
   const langIds = D.cfg.languages.map(l => l.id);
-  D.settings = Object.assign({ lang: langIds[0], course: D.cfg.courses[0].id, theme: 'sakura', custom: null, latin: 'rr', showLatin: true, sfx: true, rate: 0.85, goal: 30 }, D.store.get('settings', {}));
+  D.settings = Object.assign({ lang: langIds[0], course: D.cfg.courses[0].id, theme: 'sakura', custom: null, latin: 'az', showLatin: true, sfx: true, rate: 0.85, goal: 30 }, D.store.get('settings', {}));
   // Sayt həmişə birinci dildə (Azərbaycan) açılır; başqa dil yalnız istifadəçi özü seçəndə
   if (!D.settings.langChosen || !langIds.includes(D.settings.lang)) D.settings.lang = langIds[0];
   D.portal = window.DILCATE_PORTAL || '';           // 'pms' və ya 'tms' səhifəsi
   D.setLang = l => { D.settings.lang = l; D.settings.langChosen = true; D.saveSettings(); document.documentElement.lang = l; D.render(true); };
   D.acts.lang = () => D.setLang(langIds[(langIds.indexOf(D.settings.lang) + 1) % langIds.length]);
-  D.saveSettings = () => D.store.set('settings', D.settings);
+  D.saveSettings = () => { D.store.set('settings', D.settings); D.emit('settings'); };
+  // Oxunuş bir dəfə azərbaycan hərflərinə keçir; sonra seçim istifadəçinindir
+  if (!D.settings.latin2) { D.settings.latin2 = 1; if (D.settings.lang === 'az') D.settings.latin = 'az'; }
   D.t = (s, v) => {
     let r = (D.i18n[D.settings.lang] || {})[s] || s;
     if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]);
@@ -142,8 +144,8 @@ const EM = { sound: '🔊', slow: '🐢', mic: '🎤', play: '▶️', repeat: '
   D.render = keepScroll => {
     if (leave) { const f = leave; leave = null; f(); }
     let [name, ...args] = D.route(); const main = D.$('#main');
-    const home = { pms: 'panel', tms: 'tms' }[D.portal] || 'home', can = { pms: ['panel', 'lesson'], tms: ['tms', 'lesson', 'stories'] }[D.portal];
-    if (!D.portal && name === 'panel') { if (window.DILCATE_IMG) D.portal = 'pms'; else return location.replace('pms.html'); }
+    const home = { pms: 'panel', tms: 'tms' }[D.portal] || 'home', can = { pms: ['panel', 'lesson'], tms: ['tms', 'lesson', 'stories', 'yaz'] }[D.portal];
+    if (!D.portal && name === 'panel') { if (window.DILCATE_IMG) D.portal = 'pms'; else return location.replace('pms.html' + (args[0] ? '#/panel/' + args[0] : '')); }
     if (D.closeMia) D.closeMia();
     if (!D.views[name] || (can && !can.includes(name))) name = home;
     const v = D.views[name]; D.current = name;
@@ -154,7 +156,7 @@ const EM = { sound: '🔊', slow: '🐢', mic: '🎤', play: '▶️', repeat: '
   };
   window.addEventListener('hashchange', () => { D.closeModal(); D.render(); });
   // Bulud məlumatı gələndə yalnız uyğun səhifələri yenilə (dərsin ortasında yox)
-  D.refresh = D.debounce((...names) => { if (D.busy && D.busy() && ['home', 'words', 'lesson', 'test'].includes(D.current)) return; if ((names.includes(D.current) || (D.current === 'tms' && names.some(n => n === 'profile' || n === 'home'))) && !D.$('#modal')) D.render(true); }, 120);
+  D.refresh = D.debounce((...names) => { if (D.busy && D.busy() && ['home', 'words', 'lesson', 'test'].includes(D.current)) return; if ((names.includes(D.current) || (D.current === 'tms' && names.some(n => n === 'profile' || n === 'home'))) && !D.$('#modal') && !D.$('#miabox')) D.render(true); }, 120);
 
   // ---------- irəliləyiş ----------
   const blank = () => ({ xp: 0, streak: 0, best: 0, lastDay: '', days: {}, lessons: {}, srs: {}, myWords: [], letters: {}, weak: {} });

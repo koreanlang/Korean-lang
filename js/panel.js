@@ -11,14 +11,15 @@
     speak: '? 이름이 뭐예요? | Adınız nədir? | What is your name?\n> 저는 레일라예요. | Mən Leylayam. | I am Leyla.',
     write: 'az: Özünüzü 3 cümlə ilə təqdim edin.\nen: Introduce yourself in 3 sentences.\n> 안녕하세요? 저는 레일라예요. | Salam! Mən Leylayam. | Hello! I am Leyla.'
   };
-  D.views.panel = main => {
+  D.views.panel = (main, sub) => {
+    if (sub) { tab = sub; history.replaceState(null, '', '#/panel'); }
     F = D.F;
     if (!D.user) { main.innerHTML = `<div class="panel stack" style="max-width:440px;margin:20px auto"><h1>${D.icon('shield')} ${t('PMS girişi')}</h1><p class="muted">${t('Personal məlumat sistemi. Yalnız admin və müəllimlər daxil ola bilər.')}</p><div data-l></div></div>`; D.cloudReady.then(() => { const h = D.$('[data-l]', main); if (h) D.loginForm(h, 'in', () => {}); }); return; }
     if (!D.roleReady) { main.innerHTML = `<p class="empty">${t('Yüklənir…')}</p>`; return; }
-    if (!D.isStaff()) { claim(); main.innerHTML = `<div class="panel stack" style="max-width:560px;margin:20px auto"><h1>${t('Bu hesabın idarəetmə icazəsi yoxdur')}</h1><p>${t('Müəllimsinizsə, admindən sizə "müəllim" rolu verməsini xahiş edin. Hesabınız: {e}', { e: esc(D.user.email) })}</p>${D.user.verified ? '' : `<div class="note" style="margin:0">${t('E-poçtunuz təsdiqlənməyib. Sizə gələn linkə toxunun, sonra "Təsdiqlədim" basın.')}<div class="row" style="margin-top:8px"><button class="btn soft sm" data-act="resend">${t('Yenidən göndər')}</button><button class="btn sm" data-act="recheck">${t('Təsdiqlədim')}</button></div></div>`}<div class="row"><button class="btn plain" data-act="logout">${t('Başqa hesabla gir')}</button></div></div>`; return; }
-    const adm = D.role === 'admin', tabs = [['lessons', t('Dərslər')], ['stories', t('Hekayələr')], ['classes', t('Siniflər')], ['students', t('Tələbələr')]]; tabs.push(['me', t('Kartım')]); if (adm) tabs.splice(-1, 1, ['staff', t('Personal')], ['design', t('Dizayn')], ['import', t('Köhnə sayt')]);
+    if (!D.isStaff()) { claim(); main.innerHTML = `<div class="panel stack" style="max-width:560px;margin:20px auto"><h1>${t('Bu hesabın idarəetmə icazəsi yoxdur')}</h1><p>${t('Müəllimsinizsə, admindən sizə "müəllim" rolu verməsini xahiş edin. Hesabınız: {e}', { e: esc(D.loginName()) })}</p>${D.user.verified || D.isNumber() ? '' : `<div class="note" style="margin:0">${t('E-poçtunuz təsdiqlənməyib. Sizə gələn linkə toxunun, sonra "Təsdiqlədim" basın.')}<div class="row" style="margin-top:8px"><button class="btn soft sm" data-act="resend">${t('Yenidən göndər')}</button><button class="btn sm" data-act="recheck">${t('Təsdiqlədim')}</button></div></div>`}<div class="row"><button class="btn plain" data-act="logout">${t('Başqa hesabla gir')}</button></div></div>`; return; }
+    const adm = D.role === 'admin', tabs = [['lessons', t('Dərslər')], ['stories', t('Hekayələr')], ['classes', t('Siniflər')], ['students', t('Tələbələr')]]; tabs.push(['me', t('Kartım')]); if (adm) tabs.splice(-1, 1, ['staff', t('Personal')], ['msgs', D.support.tab()], ['design', t('Dizayn')], ['import', t('Köhnə sayt')]);
     if (!tabs.some(x => x[0] === tab)) tab = 'lessons';
-    main.innerHTML = `<div class="stack"><h1>${adm ? t('Admin paneli') : t('Müəllim paneli')}</h1>${D.seg(tabs, tab, 'ptab')}<div data-p></div></div>`; ({ lessons, stories, classes, students: D.studentsTab, me: D.myStaffCard, staff: D.staffTab, design, import: importer })[tab](D.$('[data-p]', main));
+    main.innerHTML = `<div class="stack"><h1>${adm ? t('Admin paneli') : t('Müəllim paneli')}</h1>${D.seg(tabs, tab, 'ptab')}<div data-p></div></div>`; ({ lessons, stories, classes, students: D.studentsTab, me: D.myStaffCard, staff: D.staffTab, msgs: D.support.adminTab, design, import: importer })[tab](D.$('[data-p]', main));
   };
   D.acts.ptab = b => { tab = b.dataset.id; edit = null; D.render(true); };
   // Saytın sahibi: e-poçtu firestore.rules-da yazılan hesab özü admin olur. Qalan hər kəsə Firebase rədd cavabı verir.

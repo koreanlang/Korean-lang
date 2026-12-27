@@ -75,7 +75,14 @@
     return [...m.values()];
   };
   D.latin = x => { const w = typeof x === 'string' ? { w: x } : x; if (D.settings.course !== 'ko' || !H.has(w.w)) return w.lat || ''; return w.lat && D.settings.latin === 'rr' ? w.lat : H.latin(w.w); };
-  D.lat = x => { const l = D.settings.showLatin && D.latin(x); return l ? `<span class="lat">${D.esc(l)}</span>` : ''; };
+  // Oxunuş: azərbaycan (və ya beynəlxalq) hərfləri ilə; yazılışdan fərqlidirsə, koreya hərfləri ilə də: kaçi [가치]
+  D.readOf = x => { const w = typeof x === 'string' ? x : x.w, l = D.latin(x); if (!l || D.settings.course !== 'ko') return l; const p = H.pron(w); return p !== w && !H.isJamo(w) ? `${l} [${p}]` : l; };
+  D.lat = x => { const l = D.readOf(x); return l ? `<span class="lat rd">${D.esc(l)}</span>` : ''; };
+  D.rd = w => { const l = D.settings.course === 'ko' && H.has(w) && H.latin(w); return l ? `<span class="lat rd rdl">${D.esc(l)}</span>` : ''; };
+  D.rdBtn = () => `<button class="btn soft sm" data-act="rd" aria-pressed="${!!D.settings.showLatin}">🔤 ${D.t('Oxunuş')}</button>`;
+  const rdSet = () => document.documentElement.classList.toggle('no-rd', !D.settings.showLatin);
+  D.acts && (D.acts.rd = () => { D.settings.showLatin = !D.settings.showLatin; D.saveSettings(); rdSet(); D.$$('[data-act=rd]').forEach(b => b.setAttribute('aria-pressed', D.settings.showLatin)); });
+  D.onEvent && D.onEvent('settings', rdSet); if (typeof document !== 'undefined') rdSet();
 
   // Redaktordan lessons/ qovluğu üçün hazır fayl
   D.lessonFile = raw => {
