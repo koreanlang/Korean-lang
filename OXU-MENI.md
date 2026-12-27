@@ -79,7 +79,7 @@ Hazırda müəllim qız dərslərdən cavab verir: pulsuz və offline. Sərbəst
 ## 7. Tez-tez lazım olanlar
 - **Rəfdəki kartın emojisi:** dərsdə `icon: '🌸'`, paneldə "Kartın emojisi".
 - **Söz toplamaq:** hekayədə, dialoqda və qrammatika nümunəsində sözə toxunub "Lüğətə əlavə et" basılır. Sözlər Lüğət → "Öz sözlərim" mövzusuna düşür.
-- **Səslər:** `ses/` qovluğu, dərs və hekayələrin hazır səs yazılarıdır. Yeni əlavə etdiyiniz mətnin yazısı yoxdursa, cihazın öz koreya səsi oxuyur. Səslər Supertonic 2 modeli ilə yaradılıb (OpenRAIL-M).
+- **Səslər:** `ses/` qovluğu, dərs və hekayələrin hazır səs yazılarıdır. PMS-də dərc etdiyiniz yeni dərs və hekayələri GitHub hər 3 saatdan bir özü səsləndirir (Actions → "Yeni sözləri səsləndir"). O vaxta qədər cihazın öz koreya səsi oxuyur. Səslər Supertonic 2 modeli ilə yaradılıb (OpenRAIL-M).
 - **Lüğətin mövzuları:** `content/topics.js`. **Hərflərin izahı:** `content/letters.js`.
 - **Rəng, loqo, ad:** PMS → Dizayn.
 - **Köhnə saytın dərsləri:** PMS → Köhnə sayt → "Axtar və köçür".

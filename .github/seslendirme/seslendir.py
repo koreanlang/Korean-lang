@@ -1,0 +1,99 @@
+"""yeni.json-dakı mətnləri səsləndirir (Supertonic 2), nitq tanıma ilə yoxlayır və ses/ qovluğuna yazır."""
+import difflib, glob, json, os, re, subprocess, sys, tempfile, unicodedata
+import numpy as np
+import sherpa_onnx as so
+
+MODEL = sys.argv[1]
+st = glob.glob(MODEL + '/sherpa-onnx-supertonic*/')[0]
+sv = glob.glob(MODEL + '/sherpa-onnx-sense-voice*/')[0]
+SKIP = '.github/seslendirme/alinmayanlar.json'
+tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(num_threads=2, supertonic=so.OfflineTtsSupertonicModelConfig(
+    st + 'duration_predictor.int8.onnx', st + 'text_encoder.int8.onnx', st + 'vector_estimator.int8.onnx',
+    st + 'vocoder.int8.onnx', st + 'tts.json', st + 'unicode_indexer.bin', st + 'voice.bin'))))
+rec = so.OfflineRecognizer.from_sense_voice(model=sv + 'model.int8.onnx', tokens=sv + 'tokens.txt', language='ko', use_itn=False, num_threads=2)
+
+
+def gen(text, sid, steps, speed):
+    g = so.GenerationConfig()
+    g.sid, g.num_steps, g.speed, g.extra = sid, steps, speed, {'lang': 'ko'}
+    o = tts.generate(text, g)
+    return np.array(o.samples, 'f'), o.sample_rate
+
+
+def save(a, sr, f):  # səssiz ucları kəs, səsi bərabərləşdir, mp3 yaz
+    e = np.where(np.abs(a) > .006)[0]
+    a = a[max(0, e[0] - int(.07 * sr)):e[-1] + int(.16 * sr)].copy()
+    a *= min(.95 / np.abs(a).max(), .12 / np.sqrt((a[np.abs(a) > .01] ** 2).mean()))
+    a[:300] *= np.linspace(0, 1, 300)
+    a[-2000:] *= np.linspace(1, 0, 2000)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-ar', '24000', '-b:a', '40k',
+                    '-write_xing', '0', '-map_metadata', '-1', f], input=a.astype('f').tobytes(), check=True)
+
+
+def hear(f):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ar', '16000', '-ac', '1', '-'], capture_output=True, check=True).stdout
+    z = np.zeros(5000, 'f')
+    s = rec.create_stream()
+    s.accept_waveform(16000, np.concatenate([z, np.frombuffer(raw, 'f'), z]))
+    rec.decode_stream(s)
+    return s.result.text
+
+
+# Tanıma rəqəmi "7" kimi yaza bilər; eyni səslənən saitlər (ㅐ/ㅔ, ㅚ/ㅙ/ㅞ) bir sayılır
+NUM = {'일': '1', '이': '2', '삼': '3', '사': '4', '오': '5', '육': '6', '칠': '7', '팔': '8', '구': '9', '십': '10', '하나': '1', '한': '1',
+       '두': '2', '둘': '2', '세': '3', '셋': '3', '네': '4', '넷': '4', '다섯': '5', '여섯': '6', '일곱': '7', '여덟': '8', '아홉': '9',
+       '열': '10', '백': '100', '천': '1000', '만': '10000', '이천': '2000', '삼천': '3000'}
+SAME = str.maketrans({'\u1162': '\u1166', '\u1164': '\u1168', '\u116c': '\u1170', '\u116b': '\u1170'})
+
+
+def norm(s):
+    s = unicodedata.normalize('NFD', re.sub(r'[^\w]', '', s)).translate(SAME)
+    for c in '\u110c\u110d\u110e':
+        for a, b in ('\u1163\u1161', '\u1167\u1165', '\u116d\u1169', '\u1172\u116e'):
+            s = s.replace(c + a, c + b)
+    return s
+
+
+def score(heard, want):
+    v = {want}
+    for a in sorted(NUM, key=len, reverse=True):
+        if len(v) < 100:
+            v |= {re.sub(r'(^| )' + a + r'(?= |$)', r'\g<1>' + NUM[a], x) for x in v}
+    return max(difflib.SequenceMatcher(None, norm(heard), norm(x)).ratio() for x in v)
+
+
+TRY = [(1, 8, .92, 0), (1, 12, .92, 1), (1, 14, .85, 0), (1, 10, 1, 1), (1, 16, .8, 1), (1, 20, .95, 0), (0, 12, .9, 1), (0, 16, .85, 0), (3, 12, .9, 1)]
+new = json.load(open(os.environ.get('YENI', 'yeni.json'), encoding='utf-8'))
+skip = json.load(open(SKIP, encoding='utf-8')) if os.path.exists(SKIP) else []
+tmp = tempfile.mkdtemp()
+done = 0
+for x in new:
+    k, f, best = x['k'], f"ses/{x['f']}.mp3", 0
+    assert re.fullmatch(r'[0-9a-z]+', x['f'])
+    good = .999 if len(k) == 1 else .97 if len(k) < 5 else .93
+    for i, (sid, steps, speed, dot) in enumerate(TRY):
+        a, sr = gen(k + '.' if dot else re.sub(r'[‘’~]', '', x['s']), sid, steps, speed)
+        if (np.abs(a) > .03).sum() < 800:
+            continue
+        c = f'{tmp}/c.mp3'
+        save(a, sr, c)
+        q = score(hear(c), k)
+        if q > best:
+            best = q
+            os.replace(c, f'{tmp}/best.mp3')
+        if q >= good:
+            break
+    if best >= (.999 if len(k) == 1 else .85):
+        subprocess.run(['cp', f'{tmp}/best.mp3', f], check=True)
+        done += 1
+    else:
+        skip.append(k)  # yaxşı alınmadı: bunu cihazın öz səsi oxuyacaq
+    print(('OK   ' if best >= .85 else 'ZEIF ') + k, round(best, 2), flush=True)
+
+names = ' '.join(sorted(n[:-4] for n in os.listdir('ses') if n.endswith('.mp3')))
+with open('ses/siyahi.js', 'w', encoding='utf-8') as o:
+    o.write('/* Hazır koreya səslərinin siyahısı. Səslər Supertonic 2 ilə yaradılıb (OpenRAIL-M). Bu faylı GitHub özü yeniləyir. */\n')
+    o.write(f"D.audio.setPack('{names}');\n")
+if skip:
+    json.dump(sorted(set(skip)), open(SKIP, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(f'Yeni səs: {done}, alınmayan: {len(new) - done}')
