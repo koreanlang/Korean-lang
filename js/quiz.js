@@ -123,7 +123,7 @@
           if (a.dataset.w === b.dataset.w) { [a, b].forEach(x => { x.disabled = true; x.classList.add('gone'); }); if (!--left) verdict(bad < 3); } else { bad++; [a, b].forEach(x => { x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong'), 400); }); } };
       }
     };
-    const next = () => { if (dead) return; v.innerHTML = ''; if (!queue.length) return finish(); cur = queue.shift(); locked = false; handlers = {}; body.onclick = null; if (cur.q.t === 'match' && !cur.first) { done++; stat(); return next(); } show[cur.q.t](cur.q); if (innerWidth < 900 && !opt.stay) window.scrollTo(0, 0); };
+    const next = () => { if (dead) return; v.innerHTML = ''; if (!queue.length) return finish(); cur = queue.shift(); locked = false; handlers = {}; body.onclick = null; if (cur.q.t === 'match' && !cur.first) { done++; stat(); return next(); } show[cur.q.t](cur.q); if (innerWidth < 900) { const y = host.getBoundingClientRect().top; if (y < 0 || y > innerHeight / 2) window.scrollTo(0, scrollY + y - 12); } };
     const keys = e => { if (D.$('#modal') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (locked) return; if (handlers.key && handlers.key(e)) e.preventDefault(); };
     document.addEventListener('keydown', keys); stat(); next();
     return { destroy: cleanup };

@@ -174,6 +174,7 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:
 .tile{background:var(--card);border:1.5px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:8px 15px;font:500 1.2rem var(--ko);min-height:46px}.tile:disabled{opacity:.25}
 .verdict{border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:2px solid var(--good);background:color-mix(in srgb,var(--good) 14%,var(--bg))}
 .verdict.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+@media (max-width:640px){.verdict{gap:8px 14px}.verdict>.grow:not(:empty){flex:1 1 100%}.verdict>.btn{margin-left:auto}}
 .kb{display:flex;flex-direction:column;gap:5px;align-items:center;user-select:none}
 .kb div{display:flex;gap:4px;width:100%;justify-content:center}
 .kb button{flex:1 1 0;max-width:52px;min-width:0;height:46px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);font:500 1.15rem var(--ko);padding:0}.kb button:hover{background:var(--hover)}.kb .w{max-width:110px;flex-grow:1.700}
