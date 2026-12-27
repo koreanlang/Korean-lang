@@ -7,23 +7,17 @@ addLesson({
   native: '일상생활',
   goal: 'Nə etdiyinizi və nəyi xoşladığınızı rəsmi dildə demək | Say what you do and what you like, in the formal style',
 
-  letters: 'ㅐ ㅔ ㅒ ㅖ ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ ㄲ ㄸ ㅃ ㅆ ㅉ 개 밥 빵 꽃',
-
   text: `
 az: Bu dərsdə ilk felləri və sifətləri, rəsmi **-습니다** sonluğunu, "nəyi" sualına cavab verən **을/를** və "də, da" mənalı **도** şəkilçilərini öyrənəcəksiniz.
 
 Lüğətdə bütün fel və sifətlər **다** ilə bitir: 먹다, 좋다. Cümlədə isə 다 düşür, yerinə sonluq gəlir.
 
 Düşünün: hansı mahnıları dinləyirsiniz? Koreya yeməklərini xoşlayırsınız?
-
-**Əlifbanın sonu.** **Yazı dəftəri** bölməsində birləşmiş saitləri və qoşa samitləri yazın. Hecanın altına da samit gələ bilər: 바 + ㅂ = **밥**. Bununla koreya əlifbası tamamlanır.
 en: In this lesson you will learn your first verbs and adjectives, the formal ending **-습니다**, the object marker **을/를**, and **도**, which means "too".
 
 In the dictionary every verb and adjective ends in **다**: 먹다, 좋다. In a sentence 다 drops and an ending takes its place.
 
 Think: what songs do you listen to? Do you like Korean food?
-
-**The end of the alphabet.** Write the combined vowels and double consonants in the **Writing notebook** tab. A syllable can also have a consonant at the bottom: 바 + ㅂ = **밥**. That completes the Korean alphabet.
 `,
 
   words: `
