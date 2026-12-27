@@ -225,7 +225,7 @@
     const c = word.replace(/[.,!?"“”'()]/g, ''); if (!c) return null; const all = new Map(D.words().map(w => [w.w, w])), g = Object.assign(Object.create(extra()), gloss);
     const own = gloss || {}, hit = x => own[x] || all.get(x) || g[x]; if (hit(c)) return { ...hit(c), ex: true };
     const vb = verbs([...all.keys(), ...Object.keys(g), ...Object.keys(extra())]).get(c); if (vb) return { ...hit(vb), form: c };
-    const P = ['부터', '까지', '한테', '에게', '에서', '으로', '하고', '이에요', '예요', '은', '는', '이', '가', '을', '를', '에', '도', '로', '와', '과', '의', '만', '씨'];
+    const P = ['한테는', '한테만', '에게는', '에는', '이요', '는요', '요', '부터', '까지', '한테', '에게', '에서', '으로', '하고', '이에요', '예요', '은', '는', '이', '가', '을', '를', '에', '도', '로', '와', '과', '의', '만', '씨'];
     for (const p of P) if (c.endsWith(p) && c.length > p.length && hit(c.slice(0, -p.length))) return { ...hit(c.slice(0, -p.length)), tail: p };
     return null;
   };
