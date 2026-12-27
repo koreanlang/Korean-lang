@@ -9,7 +9,23 @@
     mint: { bg: '#e7f8f2', accent: '#2a8f6c', ink: '#173a2e', line: '#2c6f58', side: '#c58c45', out: '#d3efe4', n: 'Nanə', e: '🌿' },
     persimmon: { bg: '#f3e3c8', accent: '#6b2d0c', ink: '#4a200c', line: '#6b3418', side: '#a86a3a', out: '#fbd0b8', n: 'Payız', e: '🍂' },
     plum: { bg: '#2a1724', accent: '#ff9dbf', ink: '#ffeaf2', line: '#c47a97', side: '#5d3350', out: '#1b0d17', n: 'Gavalı', e: '🍇' },
-    notebook: { bg: '#fdfcf6', accent: '#3467b1', ink: '#24324a', line: '#5876a3', side: '#b07c55', out: '#e6edf6', n: 'Dəftər', e: '📓' }
+    notebook: { bg: '#fdfcf6', accent: '#3467b1', ink: '#24324a', line: '#5876a3', side: '#b07c55', out: '#e6edf6', n: 'Dəftər', e: '📓' },
+    icecream: { bg: '#fff1ec', accent: '#d6456f', ink: '#4d2a2a', line: '#a8606a', side: '#a8724c', out: '#ffd3cf', n: 'Dondurma', e: '🍦' },
+    latte: { bg: '#f4e8da', accent: '#8a5230', ink: '#3f2618', line: '#7d5a42', side: '#a5714a', out: '#dfc6a8', n: 'Kofe', e: '☕' },
+    sea: { bg: '#e3f4fb', accent: '#0f6f9e', ink: '#12384c', line: '#3b7894', side: '#3f86a3', out: '#b9e1f0', n: 'Dəniz', e: '🌊' },
+    flowers: { bg: '#fff3f7', accent: '#c2447c', ink: '#3e2a35', line: '#6f8a55', side: '#5f8a52', out: '#e3efd3', n: 'Çiçəklər', e: '🌷' },
+    pearl: { bg: '#f8f5f1', accent: '#8d6f86', ink: '#3d3440', line: '#a393a4', side: '#9a8298', out: '#e6dfe4', n: 'İnci', e: '🦪' },
+    lavender: { bg: '#efeefc', accent: '#5b58b8', ink: '#2b2a4c', line: '#6d6ba8', side: '#7c78b8', out: '#d3d3f4', n: 'Lavanda', e: '🪻' },
+    strawberry: { bg: '#fff0ee', accent: '#cf3346', ink: '#4a1f22', line: '#a24a50', side: '#5f8f4d', out: '#ffcdc9', n: 'Çiyələk', e: '🍓' },
+    peach: { bg: '#fff0e4', accent: '#c9552f', ink: '#4c2a1c', line: '#a86a4e', side: '#c07a4e', out: '#ffd2b5', n: 'Şaftalı', e: '🍑' },
+    lemon: { bg: '#fffbe0', accent: '#8f6b00', ink: '#40360f', line: '#8c7a2c', side: '#a5842a', out: '#f7eda6', n: 'Limon', e: '🍋' },
+    matcha: { bg: '#f0f5e2', accent: '#54752d', ink: '#29381a', line: '#65804a', side: '#8c7a4a', out: '#d5e3b8', n: 'Matça', e: '🍵' },
+    sky: { bg: '#edf6ff', accent: '#2f6fc4', ink: '#1d3350', line: '#5a82b3', side: '#5b8ac0', out: '#c9e2fb', n: 'Səma', e: '☁️' },
+    sunset: { bg: '#ffe9df', accent: '#b8406a', ink: '#47233a', line: '#99506c', side: '#bf6b45', out: '#ffc3a6', n: 'Qürub', e: '🌇' },
+    rose: { bg: '#fbe9ea', accent: '#a32842', ink: '#431c24', line: '#8b4552', side: '#97604f', out: '#efc2c7', n: 'Qızılgül', e: '🌹' },
+    chocolate: { bg: '#2b1a14', accent: '#f0a868', ink: '#fbeadb', line: '#b07a56', side: '#6b4229', out: '#1c100b', n: 'Şokolad', e: '🍫' },
+    ocean: { bg: '#0d2a33', accent: '#4fd0c8', ink: '#e0f7f6', line: '#3f9a9b', side: '#1f5d67', out: '#071c23', n: 'Dərin dəniz', e: '🐬' },
+    space: { bg: '#17142e', accent: '#b79bff', ink: '#efeaff', line: '#8674c9', side: '#40377a', out: '#0d0b1e', n: 'Kosmos', e: '🌌' }
   };
   const lum = c => { const v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
   D.contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };

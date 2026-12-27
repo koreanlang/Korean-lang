@@ -1,6 +1,6 @@
 /* Offline: bütün sayt ilk açılışda yaddaşa yazılır.
    Yeni versiya yükləyəndə VERSION-u dəyişin (məs. 2 → 3). */
-const VERSION = 5, CACHE = 'dilcate-app-' + VERSION;
+const VERSION = 6, CACHE = 'dilcate-app-' + VERSION;
 self.window = self; let langs = ['en'];
 try { importScripts('config.js'); langs = self.DILCATE_CONFIG.languages.slice(1).map(l => l.id); } catch (e) {}
 try { importScripts('lessons/index.js'); } catch (e) {}
@@ -11,7 +11,7 @@ const CORE = ['./', 'index.html', 'pms.html', 'tms.html', 'config.js', 'manifest
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => console.warn('yaddaşa yazılmadı:', u)))))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('dilcate') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || /\/ses\/.*\.mp3$/.test(u.pathname)) return; // səs faylları birbaşa internetdən
   const cached = () => caches.match(e.request, { ignoreSearch: true }).then(r => r || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()));
   // Şrift, şəkil və kitabxana əvvəl yaddaşdan; qalan hər şey əvvəl internetdən (yeniliklər dərhal görünsün)
   if (/\/(fonts|img|vendor)\//.test(u.pathname)) { e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(x => { const c = x.clone(); if (x.ok) caches.open(CACHE).then(k => k.put(e.request, c)); return x; }))); return; }

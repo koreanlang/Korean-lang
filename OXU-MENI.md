@@ -3,8 +3,18 @@
 Zip-ə sağ düymə ilə basıb **Extract All** seçin, sonra yeni qovluqdakı `index.html`-i açın. (Zip-in içindən açsanız, boş səhifə görünəcək.) Dərslər, yazı, sözlər və müəllim qız dərhal işləyir.
 Giriş, dostlar, zənglər və admin paneli üçün aşağıdakı addımları bir dəfə edin.
 
-## 1. Saytı yükləyin
-Bu qovluqdakı **bütün faylları** GitHub reponuza yükləyin (köhnələri silin). `.nojekyll` faylını da unutmayın.
+## 1. Saytı yayınlayın
+**Yol A: GitHub Pages.** github.com → reponuz → **Add file → Upload files** → bu qovluğun içindəki hər şeyi sürükləyin → **Commit changes**. Sonra **Settings → Pages → Deploy from a branch → main / (root) → Save**.
+
+**Yol B: Firebase Hosting** (ünvan: `dilcate-57cda.web.app`). Kompüterdə Node.js quraşdırın, bu qovluqda terminal açın:
+```
+npm install -g firebase-tools
+firebase login
+firebase deploy
+```
+`firebase deploy` həm saytı, həm də `firestore.rules` faylını yükləyir. Ona görə **əvvəl 2-ci addımdakı e-poçtu yazın**.
+
+GitHub reposu açıqdırsa, e-poçtunuzu oradakı `firestore.rules` faylına yazmayın: hamı görər. Onu yalnız Firebase-ə yapışdırdığınız mətndə yazın.
 
 ## 2. Admin olun (vacibdir)
 1. `firestore.rules` faylını açın, `SIZIN-EMAIL@gmail.com` yerinə öz e-poçtunuzu **kiçik hərflərlə** yazın.
@@ -68,6 +78,8 @@ Hazırda müəllim qız dərslərdən cavab verir: pulsuz və offline. Sərbəst
 
 ## 7. Tez-tez lazım olanlar
 - **Rəfdəki kartın emojisi:** dərsdə `icon: '🌸'`, paneldə "Kartın emojisi".
+- **Söz toplamaq:** hekayədə, dialoqda və qrammatika nümunəsində sözə toxunub "Lüğətə əlavə et" basılır. Sözlər Lüğət → "Öz sözlərim" mövzusuna düşür.
+- **Səslər:** `ses/` qovluğu, dərs və hekayələrin hazır səs yazılarıdır. Yeni əlavə etdiyiniz mətnin yazısı yoxdursa, cihazın öz koreya səsi oxuyur. Səslər Supertonic 2 modeli ilə yaradılıb (OpenRAIL-M).
 - **Lüğətin mövzuları:** `content/topics.js`. **Hərflərin izahı:** `content/letters.js`.
 - **Rəng, loqo, ad:** PMS → Dizayn.
 - **Köhnə saytın dərsləri:** PMS → Köhnə sayt → "Axtar və köçür".
