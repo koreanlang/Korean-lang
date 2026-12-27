@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "dilcate",
+    "public": ".",
+    "ignore": ["firebase.json", ".firebaserc", "**/.*", "**/.*/**", "**/node_modules/**", "OXU-MENI.md", "README.md", "firestore.rules"],
+    "headers": [
+      { "source": "**/*.@(html|js|css|json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "ses/*.mp3", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+    ]
+  }
+}
