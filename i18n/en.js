@@ -854,5 +854,7 @@ D.i18n['en'] = {
   "Koreyaca yazılışı": "Korean spelling",
   "Hangul hərfləri ilə yazın": "Use Hangul letters",
   "Ləqəbiniz belə olacaq: {a}. Dostlarınız sizi bu adla görəcək və axtaracaq.": "Your nickname will be: {a}. Friends will see and search for you by this name.",
-  "Adınızı latın hərfləri ilə yazın": "Type your name in Latin letters"
+  "Adınızı latın hərfləri ilə yazın": "Type your name in Latin letters",
+  "Gizlilik siyasəti": "Privacy policy",
+  "Hesab açmaqla {a} ilə tanış olduğunuzu bildirirsiniz. 18 yaşınız tamam olmayıbsa, valideyninizin razılığı lazımdır.": "By creating an account you confirm that you have read the {a}. If you are under 18, you need a parent’s consent."
 };

@@ -156,7 +156,7 @@ const EM = { sound: '🔊', slow: '🐢', mic: '🎤', play: '▶️', repeat: '
   D.render = keepScroll => {
     if (leave) { const f = leave; leave = null; f(); }
     let [name, ...args] = D.route(); const main = D.$('#main');
-    const home = { pms: 'panel', tms: 'tms' }[D.portal] || 'home', can = { pms: ['panel', 'lesson'], tms: ['tms', 'lesson', 'stories', 'yaz'] }[D.portal];
+    const home = { pms: 'panel', tms: 'tms' }[D.portal] || 'home', can = { pms: ['panel', 'lesson', 'gizlilik'], tms: ['tms', 'lesson', 'stories', 'yaz', 'gizlilik'] }[D.portal];
     if (!D.portal && name === 'panel') { if (window.DILCATE_IMG) D.portal = 'pms'; else return location.replace('pms.html' + (args[0] ? '#/panel/' + args[0] : '')); }
     if (D.closeMia) D.closeMia();
     if (!D.views[name] || (can && !can.includes(name))) name = home;

@@ -52,15 +52,23 @@
   D.acts.note = b => { const { do: w, id } = b.dataset, all = D.notes().map(n => n.id); if (w === 'mute') ns.mute = !ns.mute; if (w === 'read' || w === 'open') ns.read.push(id); if (w === 'readall') ns.read.push(...all); if (w === 'del') ns.gone.push(id); if (w === 'delall') ns.gone.push(...all); keep(); if (w === 'open') { D.closeModal(); return D.go(b.dataset.to); } D.renderChrome(); bellBox(); };
   D.acts.bell = () => { D.modal('🔔 ' + t('Bildirişlər'), '<div id="bellbox" class="stack s"></div>'); bellBox(); };
   D.acts.contact = () => D.go('yaz');
+  // Gizlilik siyasəti: mətn gizlilik.html faylındadır (oradan həm ayrıca səhifə, həm də bu bölmə oxuyur)
+  D.views.gizlilik = async main => {
+    main.innerHTML = `<p class="muted">${t('Yüklənir…')}</p>`; const box = main.firstChild;
+    try {
+      const r = await fetch('gizlilik.html'); if (!r.ok) throw r.status; const x = new DOMParser().parseFromString(await r.text(), 'text/html');
+      if (box.isConnected) box.replaceWith(document.adoptNode(x.querySelector(`article[lang="${D.settings.lang}"]`) || x.querySelector('article')));
+    } catch (e) { if (box.isConnected) box.innerHTML = `<a href="gizlilik.html">${t('Gizlilik siyasəti')}</a>`; }
+  };
   const LANG = () => D.cfg.languages.length > 1 ? `<button class="iconbtn" data-act="lang" style="font-weight:700;font-size:.85rem" aria-label="${t('Saytın dili')}">${D.settings.lang.toUpperCase()}</button>` : '';
   D.renderChrome = () => {
     const dark = document.documentElement.hasAttribute('data-dark'), s = D.site, title = s.title || D.cfg.title, n = D.socialCount ? D.socialCount() : 0, cus = D.safeImg(dark ? s.logoNight : s.logoDay), logo = cus ? `<img src="${cus}" alt="">` : D.logoSvg(), word = title.toLowerCase() === 'dilcate' ? D.wordSvg() : `<span>${esc(title)}</span>`;
     if (D.portal) { const P = { pms: ['PMS', t('Personal məlumat sistemi')], tms: ['TMS', t('Tələbə məlumat sistemi')] }[D.portal];
       D.$('#top').innerHTML = `<a class="brand" href="#/" aria-label="${esc(title)}">${logo}</a><div class="grow"><b style="font-size:1.35rem">${P[0]}</b><div class="muted">${P[1]}</div></div><div class="top-r"><button class="btn soft sm" data-act="portal" data-id="">🏠 ${t('Sayta keç')}</button>${LANG()}<button class="iconbtn theme-b" data-act="themeMenu" aria-label="${t('Saytın rəngi')}">${themeE()}</button>${D.portal === 'pms' && D.user ? `<button class="btn soft sm" data-act="logout">${t('Çıxış')}</button>` : ''}</div>`;
-      D.$('#foot').innerHTML = `<span>${esc(D.cfg.copyright)}</span>`; document.title = `${P[0]} — ${title}`; D.renderMia(); return; }
+      D.$('#foot').innerHTML = `<a href="#/gizlilik">${t('Gizlilik siyasəti')}</a><span>${esc(D.cfg.copyright)}</span>`; document.title = `${P[0]} — ${title}`; D.renderMia(); return; }
     const nn = ns.mute ? 0 : D.notes().filter(n => !n.read).length;
     D.$('#top').innerHTML = `<a class="brand" href="#/" aria-label="${esc(title)}">${logo}${word}</a><nav class="nav" aria-label="${t('Əsas menyu')}">${NAV.map(([to, v, l, e]) => `<a href="#/${to}" ${D.current === v || (v === 'home' && D.current === 'lesson') ? 'aria-current="page"' : ''}><span class="ne ${v === 'friends' ? 'on' : ''}">${e}</span>${t(l)}${v === 'friends' && n ? `<span class="dot">${n}</span>` : ''}</a>`).join('')}</nav><div class="top-r"><button class="iconbtn" data-act="bell" aria-label="${t('Bildirişlər')}">${ns.mute ? '🔕' : '🔔'}${nn ? `<span class="dot">${nn}</span>` : ''}</button><button class="pill" data-act="person" data-id="me" title="${t('XP və təqvim')}">🔥 ${D.p.xp} XP</button><button class="ava" data-act="cabinet" aria-label="${t('Kabinet')}">${D.user && D.me ? D.avaHtml(D.me) : '👤'}</button><button class="iconbtn" data-act="themeMenu" aria-label="${t('Saytın rəngi')}">${themeE()}</button></div>`;
-    D.$('#foot').innerHTML = `<button class="fpill sm" data-act="contact">💌 ${t('Bizə yazın')}</button><a href="${esc(D.cfg.instagram)}" target="_blank" rel="noopener">📷 Instagram</a>${D.cfg.languages.length > 1 ? `<button class="fpill sm" data-act="lang" aria-label="${t('Saytın dili')}">🌐 ${D.settings.lang.toUpperCase()}</button>` : ''}<span>${esc(D.cfg.copyright)}</span>`;
+    D.$('#foot').innerHTML = `<button class="fpill sm" data-act="contact">💌 ${t('Bizə yazın')}</button><a href="${esc(D.cfg.instagram)}" target="_blank" rel="noopener">📷 Instagram</a><a href="#/gizlilik">🔒 ${t('Gizlilik siyasəti')}</a>${D.cfg.languages.length > 1 ? `<button class="fpill sm" data-act="lang" aria-label="${t('Saytın dili')}">🌐 ${D.settings.lang.toUpperCase()}</button>` : ''}<span>${esc(D.cfg.copyright)}</span>`;
     D.renderMia();
     document.title = `${title} — ${D.tr(D.course().name)}`;
   };
