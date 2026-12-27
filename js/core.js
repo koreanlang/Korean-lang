@@ -188,7 +188,7 @@ const EM = { sound: '🔊', slow: '🐢', mic: '🎤', play: '▶️', repeat: '
     learn(w) { const s = D.p.srs[w] || { b: 0, c: D.settings.course }, first = !s.got; s.b = Math.max(4, s.b); s.due = D.addDays(STEP[s.b]); s.got = 1; s.ts = Date.now(); D.p.srs[w] = s; return first; },
     // "Təkrar": söz bu günkü təkrara düşür
     again(w) { const s = D.p.srs[w] || { c: D.settings.course }; s.b = 0; s.due = D.day(); s.ts = Date.now(); D.p.srs[w] = s; },
-    due() { const d = D.day(); return Object.keys(D.p.srs).filter(w => { const s = D.p.srs[w]; return s.due <= d && (s.c || 'ko') === D.settings.course; }); },
+    due() { const d = D.day(), has = new Set(D.words().map(w => w.w)); return Object.keys(D.p.srs).filter(w => { const s = D.p.srs[w]; return has.has(w) && s.due <= d && (s.c || 'ko') === D.settings.course; }); },
     level(w) { const s = D.p.srs[w]; return s ? s.b : -1; }
   };
   D.mergeProgress = (a, b) => {

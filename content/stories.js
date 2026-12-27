@@ -12,6 +12,12 @@ addStories([
 한국은 정말 아름다워요. | Koreya həqiqətən gözəldir. | Korea is truly beautiful.
 `,
     words: `
+안녕하세요 | Salam (hörmətli) | Hello (polite)
+저 | mən (hörmətli) | I (polite)
+오늘 | bu gün | today
+학교 | məktəb | school
+같이 | birlikdə | together
+물 | su | water
 가요 | gedirəm | I go
 마셔요 | içirəm | I drink
 배워요 | öyrənirəm | I learn
@@ -31,6 +37,19 @@ addStories([
 모찌도 학교에 가고 싶어요. | Moçi də məktəbə getmək istəyir. | Mochi wants to go to school too.
 `,
     words: `
+고양이 | pişik | cat
+우유 | süd | milk
+지금 | indi | now
+어디 | hara | where
+있어요 | var; yerləşir | there is; to have
+책상 | yazı masası | desk
+위 | üst | on top
+없어요 | yoxdur | there is not; to not have
+의자 | stul | chair
+아래 | alt | below
+가방 | çanta | bag
+안 | iç | inside
+학교 | məktəb | school
 제 | mənim | my
 모찌 | Moçi (ad) | Mochi (name)
 좋아해요 | xoşlayır | likes
@@ -50,6 +69,20 @@ addStories([
 민지는 주말을 기다려요. | Minci həftəsonunu gözləyir. | Minji is waiting for the weekend.
 `,
     words: `
+아침 | səhər; səhər yeməyi | morning; breakfast
+일곱 | 7 (ədəd) | 7 (native)
+시 | saat (vaxt) | o'clock
+날씨 | hava (durumu) | weather
+지하철 | metro | subway
+회사 | şirkət | company
+역 | stansiya, vağzal | station
+앞 | qabaq | in front
+김밥 | kimbap (düyülü rulet) | gimbap (rice roll)
+원 | von (pul vahidi) | won (currency)
+커피 | qəhvə | coffee
+주말 | həftəsonu | weekend
+같이 | birlikdə | together
+영화 | film | film, movie
 민지 | Minci (ad) | Minji (name)
 좋아요 | yaxşıdır | is good
 샀어요 | aldı | bought
@@ -71,6 +104,9 @@ addStories([
 만나서 반가워요! | Tanış olmağa şadam! | Nice to meet you!
 `,
     words: `
+안녕하세요 | Salam (hörmətli) | Hello (polite)
+저 | mən (hörmətli) | I (polite)
+반가워요 | Şadam (tanışlığa) | Nice to meet you
 준호 | Cunho (ad) | Junho (name)
 레일라 | Leyla (ad) | Leyla (name)
 이 | bu | this
@@ -90,6 +126,16 @@ addStories([
 감사합니다! 커피가 맛있어요. | Təşəkkür edirəm! Qəhvə dadlıdır. | Thank you! The coffee is delicious.
 `,
     words: `
+안녕하세요 | Salam (hörmətli) | Hello (polite)
+뭐 | nə | what
+커피 | qəhvə | coffee
+주세요 | verin, zəhmət olmasa | please give me
+얼마예요 | Neçəyədir? | How much is it?
+원 | von (pul vahidi) | won (currency)
+여기 | bura | here
+있어요 | var; yerləşir | there is; to have
+감사합니다 | Təşəkkür edirəm | Thank you
+맛있어요 | dadlıdır | it is delicious
 드릴까요 | verim? (hörmətli) | shall I give? (polite)
 두 | iki (sayğacla) | two (with a counter)
 한 | bir (sayğacla) | one (with a counter)
@@ -108,6 +154,16 @@ addStories([
 저는 우리 가족을 사랑해요. | Mən ailəmizi sevirəm. | I love our family.
 `,
     words: `
+가족 | ailə | family
+아버지 | ata | father
+의사 | həkim | doctor
+병원 | xəstəxana | hospital
+어머니 | ana | mother
+음악 | musiqi | music
+주말 | həftəsonu | weekend
+같이 | birlikdə | together
+밥 | düyü, yemək | rice, meal
+저 | mən (hörmətli) | I (polite)
 우리 | bizim, biz | our, we
 네 | dörd (sayğacla) | four (with a counter)
 명 | nəfər (sayğac) | people (counter)
@@ -130,6 +186,19 @@ addStories([
 내일은 집에서 쉴 거예요. | Sabah evdə dincələcəyəm. | Tomorrow I am going to rest at home.
 `,
     words: `
+저 | mən (hörmətli) | I (polite)
+매일 | hər gün | every day
+일곱 | 7 (ədəd) | 7 (native)
+시 | saat (vaxt) | o'clock
+여덟 | 8 (ədəd) | 8 (native)
+아침 | səhər; səhər yeməyi | morning; breakfast
+버스 | avtobus | bus
+학교 | məktəb | school
+도서관 | kitabxana | library
+책 | kitab | book
+어제 | dünən | yesterday
+내일 | sabah (növbəti gün) | tomorrow
+집 | ev | house, home
 일어나요 | dururam (yuxudan) | I get up
 먹어요 | yeyirəm | I eat
 가요 | gedirəm | I go
