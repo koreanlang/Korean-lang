@@ -7,13 +7,19 @@ addLesson({
   native: '나라',
   goal: 'Ölkənizi və peşənizi demək, dostunuzu təqdim etmək | Say your country and job, and introduce a friend',
 
+  letters: 'ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ 아 이 오 우',
+
   text: `
 az: Bu dərsdə özünüzü və dostunuzu təqdim etməyi öyrənəcəksiniz. Milləti demək üçün koreya dilində ölkənin adına **사람** (adam) sözünü əlavə etmək kifayətdir: 한국 + 사람 = **한국 사람** (koreyalı).
 
 Düşünün: siz haralısınız? Bəs dostunuz?
+
+**Əlifba: saitlər.** Hərfləri hələ tanımırsınızsa, əvvəlcə **Yazı dəftəri** bölməsində 10 saiti yazın. Koreya dilində sait tək yazılmır, qarşısına səssiz **ㅇ** qoyulur: ㅏ → **아**.
 en: In this lesson you will introduce yourself and a friend. To say a nationality in Korean, just add **사람** (person) to the country: 한국 + 사람 = **한국 사람** (Korean).
 
 Think: where are you from? And your friend?
+
+**Alphabet: vowels.** If you do not know the letters yet, start with the **Writing notebook** tab and write the 10 vowels. In Korean a vowel is never written alone; a silent **ㅇ** goes before it: ㅏ → **아**.
 `,
 
   words: `

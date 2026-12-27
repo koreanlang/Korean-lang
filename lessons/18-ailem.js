@@ -7,17 +7,23 @@ addLesson({
   native: '가족',
   goal: 'Ailənizi və peşələri tanıtmaq, "… deyil" demək | Introduce your family and their jobs, and say what someone is not',
 
+  letters: 'ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ 가 나 모 수',
+
   text: `
 az: Bu dərsdə ailə üzvlərini, peşələri və "bu, … deyil" deməyi öyrənəcəksiniz.
 
 Azərbaycan dilində olduğu kimi, koreya dilində də **əmi** ilə **dayı**, **bibi** ilə **xala** ayrı sözlərdir. Fərqli olan budur: böyük qardaş və böyük bacı üçün **kimin danışdığı** önəmlidir. Oğlan böyük bacısına **누나**, qız isə **언니** deyir.
 
 Düşünün: ailənizdə kimlər var? Onlar nəçidir?
+
+**Əlifba: samitlər.** **Yazı dəftəri** bölməsində 14 samiti yazın. Samitlə sait birləşib heca olur: ㄴ + ㅏ = **나**. ㅏ, ㅓ, ㅣ kimi şaquli saitlər samitin sağında, ㅗ, ㅜ, ㅡ kimi üfüqi saitlər altında yazılır.
 en: In this lesson you will learn family members, jobs and how to say "is not".
 
 Korean has separate words for relatives on your father's and your mother's side. And for older brothers and sisters it matters **who is speaking**: a man calls his older sister **누나**, a woman calls hers **언니**.
 
 Think: who is in your family? What do they do?
+
+**Alphabet: consonants.** Write the 14 consonants in the **Writing notebook** tab. A consonant and a vowel make a syllable: ㄴ + ㅏ = **나**. Vertical vowels such as ㅏ, ㅓ, ㅣ go to the right of the consonant; horizontal ones such as ㅗ, ㅜ, ㅡ go below it.
 `,
 
   words: `
