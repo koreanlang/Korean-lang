@@ -6,15 +6,7 @@ Giriş, dostlar, zənglər və admin paneli üçün aşağıdakı addımları bi
 ## 1. Saytı yayınlayın
 **Yol A: GitHub Pages.** github.com → reponuz → **Add file → Upload files** → bu qovluğun içindəki hər şeyi sürükləyin → **Commit changes**. Sonra **Settings → Pages → Deploy from a branch → main / (root) → Save**.
 
-**Yol B: Firebase Hosting** (ünvan: `dilcate-57cda.web.app`). Kompüterdə Node.js quraşdırın, bu qovluqda terminal açın:
-```
-npm install -g firebase-tools
-firebase login
-firebase deploy
-```
-`firebase deploy` həm saytı, həm də `firestore.rules` faylını yükləyir. Ona görə **əvvəl 2-ci addımdakı e-poçtu yazın**.
-
-GitHub reposu açıqdırsa, e-poçtunuzu oradakı `firestore.rules` faylına yazmayın: hamı görər. Onu yalnız Firebase-ə yapışdırdığınız mətndə yazın.
+**Yol B: Firebase Hosting** (ünvan: `dilcate.web.app`). Artıq qurulub: `main` budağında hər dəyişiklik GitHub → Actions → "dilcate.web.app" ilə özü yüklənir. Quraşdırma: `.github/firebase-qur.sh`, ayarlar: `firebase.json`. `firestore.rules` faylı bununla yüklənmir, onu Firebase Console-da əl ilə dəyişin.
 
 ## 2. Admin olun (vacibdir)
 1. `firestore.rules` faylını açın, `SIZIN-EMAIL@gmail.com` yerinə öz e-poçtunuzu **kiçik hərflərlə** yazın.
@@ -42,7 +34,7 @@ Firebase Console → **Authentication → Sign-in method**:
 | GitHub | github.com → Settings → Developer settings → OAuth Apps → yeni tətbiq. Firebase-in verdiyi callback ünvanını ora, Client ID və Secret-i Firebase-ə yazın |
 | Facebook | developers.facebook.com → yeni tətbiq → Facebook Login. App ID və Secret-i Firebase-ə, Firebase-in OAuth redirect ünvanını Facebook-a yazın |
 
-**Authentication → Settings → Authorized domains** siyahısına saytınızın ünvanını əlavə edin (məs. `koreanlang.github.io`).
+**Authentication → Settings → Authorized domains** siyahısına saytınızın ünvanını əlavə edin (`dilcate.web.app`, `koreanlang.github.io`).
 Hazır olmayan üsulu `config.js` → `logins` hissəsində `false` edin, düyməsi gizlənəcək.
 
 ## 4. Dərs əlavə etmək

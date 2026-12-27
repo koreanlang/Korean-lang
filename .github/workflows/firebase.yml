@@ -1,0 +1,27 @@
+# Saytı https://dilcate.web.app ünvanına yükləyir: hər dəyişiklikdən və yeni səslərdən sonra.
+name: dilcate.web.app
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Yeni sözləri səsləndir']   # səsləri GitHub özü yazır, o yazı "push" sayılmır
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write   # Google-a şifrəsiz giriş
+concurrency: firebase
+jobs:
+  yukle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/999069826800/locations/global/workloadIdentityPools/github/providers/korean-lang
+          service_account: github-sayt@dilcate-57cda.iam.gserviceaccount.com
+      - run: npx -y firebase-tools@14 deploy --only hosting --project dilcate-57cda --non-interactive
