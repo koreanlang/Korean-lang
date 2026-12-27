@@ -11,18 +11,19 @@ Giriş, dostlar, zənglər və admin paneli üçün aşağıdakı addımları bi
 ## 2. Admin olun (vacibdir)
 1. `firestore.rules` faylını açın, `SIZIN-EMAIL@gmail.com` yerinə öz e-poçtunuzu **kiçik hərflərlə** yazın.
 2. [Firebase Console](https://console.firebase.google.com) → layihəniz → **Firestore Database → Rules**: faylın bütün mətnini ora yapışdırın, **Publish** basın.
-3. `saytınızın-ünvanı/pms.html` səhifəsini açın və həmin e-poçtla (Google ilə) girin. Admin paneli özü açılacaq.
+3. Saytda həmin e-poçtla (Google ilə) daxil olun: hesabınız özü admin olur, kabinetdə **Admin paneli** düyməsi çıxır (birbaşa ünvan: `admin.html`).
 
 **Səhifələr**
 | Səhifə | Kim üçün | Linki harada görünür |
 |---|---|---|
 | `index.html` | hamı | – |
 | `tms.html` (TMS) | tələbələr | kabinet ikonuna (👤) basanda |
-| `pms.html` (PMS) | siz və müəllimlər | kabinet ikonuna (👤) basanda |
+| `admin.html` (Admin) | yalnız siz | kabinetdəki "Admin paneli" düyməsi |
+| `pms.html` (PMS) | yalnız müəllimlər | kabinet ikonuna (👤) basanda |
 
-**Səlahiyyət:** admin yalnız sizsiniz. Dizaynı, personalı, rolları və bütün tələbələri yalnız siz görür və dəyişirsiniz. Müəllim yalnız dərsləri, hekayələri, öz siniflərini və öz tələbələrini görür. Bunu Firebase qaydaları qoruyur, yəni ünvanı bilən kənar adam da içəri girə bilmir.
+**Səlahiyyət:** admin yalnız `firestore.rules`-dakı e-poçtdur. Hekayələr, personal, mesajlar, dizayn, rollar və bütün tələbələr yalnız admindədir. Müəllim yalnız dərsləri, öz tələbələrini, öz siniflərini və qrupları görür. Bunu Firebase qaydaları qoruyur, yəni ünvanı bilən kənar adam da içəri girə bilmir.
 
-Müəllim əlavə etmək: müəllim `pms.html`-də hesab açır → siz **PMS → Tələbələr** bölməsində "Müəllim et" basırsınız.
+Müəllim əlavə etmək: müəllim `pms.html`-də hesab açır → siz **Admin paneli → Tələbələr** bölməsində "Müəllim et" basırsınız.
 
 ## 3. Giriş üsulları
 Firebase Console → **Authentication → Sign-in method**:
@@ -40,7 +41,7 @@ Hazır olmayan üsulu `config.js` → `logins` hissəsində `false` edin, düym�
 ## 4. Dərs əlavə etmək
 **Asan yol:** PMS → Dərslər → **Yeni dərs**. Sözləri belə yazın: `날씨 | hava | weather`. "Dərc et" basan kimi hamıda görünür.
 
-**Müəllimlər** də dərs əlavə edə və istənilən dərsdə düzəliş edə bilir. Hər düzəlişdən əvvəlki variant tarixçədə qalır, bir düyməyə basıb geri qaytarmaq olur. İstəsəniz, PMS → Dərslər-dəki işarəni götürün: onda müəllimin dərsi əvvəl sizin təsdiqinizə gələcək.
+**Müəllimlər** də dərs əlavə edə və istənilən dərsdə düzəliş edə bilir. Hər düzəlişdən əvvəlki variant tarixçədə qalır, bir düyməyə basıb geri qaytarmaq olur. İstəsəniz, Admin paneli → Dərslər-dəki işarəni götürün: onda müəllimin dərsi əvvəl sizin təsdiqinizə gələcək.
 
 **Fayl ilə:** hər dərs `lessons/` qovluğunda ayrıca fayldır.
 1. `lessons/_SABLON.js` faylını kopyalayın, məs. `17-hava.js`
@@ -74,8 +75,8 @@ Hazırda müəllim qız dərslərdən cavab verir: pulsuz və offline. Sərbəst
 - **Söz toplamaq:** hekayədə, dialoqda və qrammatika nümunəsində sözə toxunub "Lüğətə əlavə et" basılır. Sözlər Lüğət → "Öz sözlərim" mövzusuna düşür.
 - **Səslər:** `ses/` qovluğu, dərs və hekayələrin hazır səs yazılarıdır. PMS-də dərc etdiyiniz yeni dərs və hekayələri GitHub hər 3 saatdan bir özü səsləndirir (Actions → "Yeni sözləri səsləndir"). O vaxta qədər cihazın öz koreya səsi oxuyur. Səslər Supertonic 2 və 3 modelləri ilə yaradılıb (OpenRAIL-M).
 - **Lüğətin mövzuları:** `content/topics.js`. **Hərflərin izahı:** `content/letters.js`.
-- **Rəng, loqo, ad:** PMS → Dizayn.
-- **Köhnə saytın dərsləri:** PMS → Köhnə sayt → "Axtar və köçür".
+- **Rəng, loqo, ad:** Admin paneli → Dizayn.
+- **Köhnə saytın dərsləri:** Admin paneli → Köhnə sayt → "Axtar və köçür".
 - **Loqo və ya şrift faylını dəyişdiniz, amma köhnəsi görünür:** `sw.js` içində `VERSION` rəqəmini artırın.
 - **Bəzi mobil şəbəkələrdə zəng bağlanmır:** `config.js` → `iceServers` hissəsinə TURN server yazın.
 - **Koreya səsi yoxdur:** cihazın ayarlarından koreya dilinin səsini yükləyin, və ya panelin dərs redaktorunda sözləri öz səsinizlə yazın.
@@ -85,7 +86,7 @@ Hazırda müəllim qız dərslərdən cavab verir: pulsuz və offline. Sərbəst
 
 ## Mesajlar və tələbə nömrəsi
 
-- **Bizə yazın:** istifadəçi Hanaya "Bizə yaz" deyir və ya saytın altındakı düyməyə basır. Mesaj PMS → **Mesajlar** bölməsinə düşür, cavabı oradan yazırsınız. Bunu yalnız admin görür.
+- **Bizə yazın:** istifadəçi Hanaya "Bizə yaz" deyir və ya saytın altındakı düyməyə basır. Mesaj Admin paneli → **Mesajlar** bölməsinə düşür, cavabı oradan yazırsınız. Bunu yalnız admin görür.
   İşləməsi üçün `firestore.rules` faylındakı `match /support/{uid}` bloku Firebase → Firestore → Rules bölməsində olmalıdır.
 - **Tələbə nömrəsi ilə hesab:** e-poçtla girişdən istifadə edir (Firebase → Authentication → Email/Password açıq olmalıdır). Belə hesabın şifrəsi e-poçtla bərpa olunmur.
 - **Oxunuş:** avtomatik yaranır, dərsə ayrıca yazmaq lazım deyil. Cümlədə mənası çıxmayan sözü `content/topics.js` faylındakı `D.extraWords` siyahısına əlavə edin.

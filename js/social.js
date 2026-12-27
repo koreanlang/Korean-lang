@@ -28,6 +28,8 @@
     main.innerHTML = `<div class="panel stack"><h1>🏆 ${t('Yarışma, Dostlar və Siniflər')} · 친구</h1><div class="ruled">${D.seg(TABS, tab, 'ftab')}</div>${D.user ? '<div data-f></div>' : `<p class="muted">🔐 ${t('Dostlarınızı, siniflərinizi və şəkilləri görmək üçün hesabınızla daxil olun.')}</p><div class="empty" style="padding:50px 14px 70px"><p style="margin-bottom:14px;color:var(--ink)">${t('Əvvəlcə daxil ol')}</p><button class="btn big" data-act="login">${t('Daxil ol / Qeydiyyat')}</button></div>`}</div>`;
     if (D.user) ({ chat: chatTab, class: classTab, group: groupTab, board: boardTab, gallery: galTab })[tab](D.$('[data-f]', main));
   };
+  // Panelin "Qruplar" bölməsi: eyni qruplar və söhbət
+  D.groupsTab = h => { if (tab !== 'group') { closeRoom(); tab = 'group'; } groupTab(h); };
   D.acts.ftab = b => { tab = b.dataset.id; D.render(true); };
   const row = (p, btns, act) => `<div class="item"><button class="ava" data-act="person" data-id="${esc(p.id)}" aria-label="${t('Profil')}: ${esc(p.nick)}">${D.avaHtml(p)}</button><${act ? `button data-act="${act}" data-id="${esc(p.id)}" style="border:0;background:none;text-align:left;padding:0"` : 'div'} class="grow"><b>${esc(p.nick)}</b> ${unreadDot(p.id)}<div class="muted">${D.isOnline(p) ? `<span class="online"></span> ${t('onlayn')}` : D.ago(p.lastSeen)}</div></${act ? 'button' : 'div'}>${btns || ''}</div>`;
   const unreadDot = id => D.isFriend(id) && unread(id) ? `<span class="tag" style="background:var(--accent);color:var(--on-accent)">${t('yeni')}</span>` : '';

@@ -856,5 +856,14 @@ D.i18n['en'] = {
   "Ləqəbiniz belə olacaq: {a}. Dostlarınız sizi bu adla görəcək və axtaracaq.": "Your nickname will be: {a}. Friends will see and search for you by this name.",
   "Adınızı latın hərfləri ilə yazın": "Type your name in Latin letters",
   "Gizlilik siyasəti": "Privacy policy",
-  "Hesab açmaqla {a} ilə tanış olduğunuzu bildirirsiniz. 18 yaşınız tamam olmayıbsa, valideyninizin razılığı lazımdır.": "By creating an account you confirm that you have read the {a}. If you are under 18, you need a parent’s consent."
+  "Hesab açmaqla {a} ilə tanış olduğunuzu bildirirsiniz. 18 yaşınız tamam olmayıbsa, valideyninizin razılığı lazımdır.": "By creating an account you confirm that you have read the {a}. If you are under 18, you need a parent’s consent.",
+  "Saytın idarəsi": "Site management",
+  "Müəllimlər üçün": "For teachers",
+  "Admin girişi": "Admin sign-in",
+  "Saytın sahibi üçün. Öz Google hesabınızla daxil olun.": "For the site owner. Sign in with your Google account.",
+  "Personal məlumat sistemi. Yalnız müəllimlər daxil ola bilər.": "Staff information system. Only teachers can sign in.",
+  "PMS yalnız müəllimlər üçündür": "PMS is for teachers only",
+  "Siz adminsiniz. Bütün idarəetmə admin panelindədir.": "You are the admin. All management is in the admin panel.",
+  "Bura yalnız admin girə bilər": "Only the admin can enter here",
+  "Sizin səhifəniz PMS-dir.": "Your page is the PMS."
 };

@@ -34,7 +34,6 @@
     safe(() => F().get('info/' + uid)).then(v => { const h = D.$('[data-i]', box), s = show(INFO(), v); if (h) h.innerHTML = s ? `<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${s}</div>` : `<p class="muted">${t('Hələ doldurulmayıb. Müəlliminiz sizi tanısın deyə ad və soyadınızı yazın.')}</p>`; });
     cs.forEach(async c => { const j = await safe(() => F().get(`classes/${c.id}/journal/${uid}`)), h = D.$('[data-j]', box); if (h) h.insertAdjacentHTML('beforeend', `<div class="stack s"><h3>${esc(c.name)}</h3>${journal(j)}</div>`); });
   };
-  D.myStaffCard = async h => { h.innerHTML = `<p class="muted">${t('Yüklənir…')}</p>`; const v = await safe(() => F().get('staff/' + me())), s = show(STAFF().filter(f => f[0] !== 'note'), v); h.innerHTML = `<div class="panel stack"><h2>${t('İş məlumatlarım')}</h2>${s ? `<div class="cols">${s}</div>` : ''}<p class="muted">${t('Bu kartı yalnız admin dəyişə bilər.')}</p></div>`; };
 
   // ================= TMS: tələbənin öz səhifəsi =================
   D.views.tms = main => {

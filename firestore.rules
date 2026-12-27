@@ -8,8 +8,9 @@ service cloud.firestore {
     function signed() { return request.auth != null; }
     function me() { return request.auth.uid; }
     function role() { return exists(/databases/$(db)/documents/roles/$(me())) ? get(/databases/$(db)/documents/roles/$(me())).data.role : ''; }
-    function admin() { return signed() && role() == 'admin'; }
-    function staff() { return signed() && role() in ['admin', 'teacher']; }
+    // Admin yalnız yuxarıdakı e-poçtdur: bazada kiməsə "admin" yazılsa belə, işləmir.
+    function admin() { return owner(); }
+    function staff() { return admin() || (signed() && role() == 'teacher'); }
     function pair(a, b) { return a < b ? a + '__' + b : b + '__' + a; }
     function friends(a, b) { return exists(/databases/$(db)/documents/friendships/$(pair(a, b))); }
     function cls(id) { return get(/databases/$(db)/documents/classes/$(id)).data; }
@@ -40,7 +41,7 @@ service cloud.firestore {
       allow delete: if admin() || (staff() && resource.data.authorUid == me() && resource.data.status == 'pending');
       match /versions/{v} { allow read: if staff(); allow create: if editor() && request.resource.data.byUid == me(); allow delete: if admin(); }
     }
-    match /stories/{id} { allow read: if resource.data.status == 'published' || admin(); allow create, update: if editor(); allow delete: if admin(); }
+    match /stories/{id} { allow read: if resource.data.status == 'published' || admin(); allow create, update, delete: if admin(); }
 
     // Açıq profil (ləqəb, avatar, XP). E-poçt burada saxlanılmır.
     match /people/{uid} {

@@ -156,8 +156,8 @@ const EM = { sound: '🔊', slow: '🐢', mic: '🎤', play: '▶️', repeat: '
   D.render = keepScroll => {
     if (leave) { const f = leave; leave = null; f(); }
     let [name, ...args] = D.route(); const main = D.$('#main');
-    const home = { pms: 'panel', tms: 'tms' }[D.portal] || 'home', can = { pms: ['panel', 'lesson', 'gizlilik'], tms: ['tms', 'lesson', 'stories', 'yaz', 'gizlilik'] }[D.portal];
-    if (!D.portal && name === 'panel') { if (window.DILCATE_IMG) D.portal = 'pms'; else return location.replace('pms.html' + (args[0] ? '#/panel/' + args[0] : '')); }
+    const home = { pms: 'panel', admin: 'panel', tms: 'tms' }[D.portal] || 'home', can = { pms: ['panel', 'lesson', 'gizlilik'], admin: ['panel', 'lesson', 'gizlilik'], tms: ['tms', 'lesson', 'stories', 'yaz', 'gizlilik'] }[D.portal];
+    if (!D.portal && name === 'panel') { const pg = D.role === 'admin' ? 'admin' : 'pms'; if (window.DILCATE_IMG) D.portal = pg; else return location.replace(pg + '.html' + (args[0] ? '#/panel/' + args[0] : '')); }
     if (D.closeMia) D.closeMia();
     if (!D.views[name] || (can && !can.includes(name))) name = home;
     const v = D.views[name]; D.current = name;
