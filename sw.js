@@ -1,6 +1,6 @@
 /* Offline: bütün sayt ilk açılışda yaddaşa yazılır.
    Yeni versiya yükləyəndə VERSION-u dəyişin (məs. 2 → 3). */
-const VERSION = 17, CACHE = 'dilcate-app-' + VERSION;
+const VERSION = 18, CACHE = 'dilcate-app-' + VERSION;
 self.window = self; let langs = ['en'];
 try { importScripts('config.js'); langs = self.DILCATE_CONFIG.languages.slice(1).map(l => l.id); } catch (e) {}
 try { importScripts('lessons/index.js'); } catch (e) {}

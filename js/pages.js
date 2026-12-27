@@ -14,7 +14,6 @@
   D.side = (title, act, items, foot, extra) => `<div class="sidecol"><nav class="side" aria-label="${esc(title)}"><h2 class="side-t">${title}</h2><div class="side-list">${items.map(i => i.head ? `<h3>${esc(i.head)}</h3>` : `<button data-act="${act}" data-id="${esc(i.id)}" ${i.on ? 'aria-current="true"' : ''}><span>${esc(i.label)}</span>${i.right ? `<small>${esc(i.right)}</small>` : ''}${i.ok ? '<small>✅</small>' : ''}</button>`).join('')}</div>${foot || ''}</nav>${extra || ''}</div>`;
   const seeSide = () => { const l = D.$('.side-list'), b = l && l.querySelector('[aria-current]'); if (b) { l.scrollTop = b.offsetTop - l.clientHeight / 2 + 30; l.scrollLeft = b.offsetLeft - l.clientWidth / 2 + b.offsetWidth / 2; } };
   D.weak = () => Object.keys(D.p.weak || {}).filter(c => D.p.weak[c]);
-  const plan = () => { const today = D.p.days[D.day()] || 0, g = D.settings.goal; return `<div class="side plan"><h2>🗓️ ${t('Bugünkü plan')}</h2><p>${t('Gündəlik məqsəd')}: ${today} / ${g} XP</p><div class="bar"><i style="width:${Math.min(100, today / g * 100)}%"></i></div><button class="btn sm nobow" data-act="go" data-to="words/review">🔁 ${t('Bu gün təkrar')}: ${D.srs.due().length}</button>${D.settings.course === 'ko' && D.weak().length ? `<button class="btn soft sm" data-act="weak">✍️ ${t('Zəif hərflər')}: ${D.weak().length}</button>` : ''}<p class="muted">🔥 ${t('Gündəlik seriya')}: ${t('{n} gün', { n: D.streakNow() })}</p></div>`; };
 
   // ================= RƏF =================
   let sel = null;
@@ -29,7 +28,7 @@
     if (!ls.some(l => l.id === sel)) sel = nextLesson().id;
     const items = []; let u = null; ls.forEach(l => { const x = D.tr(l.unit); if (x !== u) { items.push({ head: x }); u = x; } items.push({ id: l.id, label: D.tr(l.title), on: l.id === sel, ok: !!done(l.id) }); });
     const n = ls.filter(l => done(l.id)).length;
-    main.innerHTML = `${bar}<div class="home">${D.side(`${t('Dərslər')} · ${D.lbl('lessons')}`, 'pickLesson', items, `<p class="muted" style="margin-top:12px">${t('Öyrənmə yolu')}: ${n} / ${ls.length}</p><div class="bar"><i style="width:${n / ls.length * 100}%"></i></div>`, plan())}
+    main.innerHTML = `${bar}<div class="home">${D.side(`${t('Dərslər')} · ${D.lbl('lessons')}`, 'pickLesson', items, `<p class="muted" style="margin-top:12px">${t('Öyrənmə yolu')}: ${n} / ${ls.length}</p><div class="bar"><i style="width:${n / ls.length * 100}%"></i></div>`)}
       <div class="stack"><div class="panel shelfbox"><p class="hint">${t('Sürüşdürün, oxlara basın və ya karta klikləyin')} ✨</p><div class="shelf" id="shelf">${ls.map(l => `<button class="vol" data-act="volume" data-id="${esc(l.id)}"><span class="em">${l.icon ? esc(l.icon) : '📚'}</span><b>${esc(D.tr(l.title))}</b><span class="ko">${esc(l.native)}</span>${done(l.id) ? '<span class="ok">✅</span>' : ''}</button>`).join('')}<button class="iconbtn prev" data-act="shelf" data-d="-1" aria-label="${t('Əvvəlki dərs')}">‹</button><button class="iconbtn next" data-act="shelf" data-d="1" aria-label="${t('Növbəti dərs')}">›</button></div><p class="cap" id="cap"></p></div><div id="classBox"></div><div id="book"></div></div></div>`;
     place(); swipe(D.$('#shelf')); openBook(D.lesson(sel), D.$('#book')); D.onLeave(stopAll); if (D.renderAssignments) D.renderAssignments(D.$('#classBox'));
   };
