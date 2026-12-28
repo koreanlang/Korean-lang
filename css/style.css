@@ -232,6 +232,13 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;
 
 /* ============ DİLCATE ÜSLUBU ============ */
 #dust{position:fixed;inset:0;z-index:0;pointer-events:none}
+/* fonda öz şəkli: üstündə rəngin pərdəsi, yazılar oxunsun deyə */
+#bgpic{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--out)}#bgpic i{position:absolute;inset:-24px;background:center/cover no-repeat;opacity:var(--show,.6)}
+[data-pic] :is(#foot,#main h1,#main .muted){text-shadow:0 0 4px var(--bg),0 0 8px var(--bg),0 0 12px var(--bg)}[data-pic] :is(button,.btn,.fpill){text-shadow:none}
+/* mənzərəli rənglərdə və öz şəklində fon panellərin arxasından görünsün */
+:is([data-theme=dark],[data-theme=hacker],[data-theme=math],[data-theme=cake],[data-theme=gold],[data-theme=goldfall],[data-theme=winter],[data-theme=snow],[data-theme=spring],[data-theme=sun],[data-theme=moon],[data-theme=sand]){--see:86%;--frame:18%}[data-pic]:root{--see:82%;--frame:12%}
+:is([data-pic],[data-theme=dark],[data-theme=hacker],[data-theme=math],[data-theme=cake],[data-theme=gold],[data-theme=goldfall],[data-theme=winter],[data-theme=snow],[data-theme=spring],[data-theme=sun],[data-theme=moon],[data-theme=sand]) :is(#main .panel:not(.panel .panel),#main .side,#main .infocard){background:color-mix(in srgb,var(--panel) var(--see),transparent)}
+[data-theme=hacker] :is(h1,h2,h3,h4,.btn){font-family:ui-monospace,Consolas,Menlo,monospace,var(--ko);letter-spacing:-.02em}
 .em-i{font-style:normal;line-height:1}
 .panel{border-radius:22px;padding:22px}
 .btn{border-radius:22px;position:relative}.btn.sm{border-radius:18px}.btn.big{border-radius:28px}
@@ -318,3 +325,4 @@ html[data-course=ja] .ko,[lang=ja]{word-break:normal;line-break:strict;overflow-
 html[data-course=ja] .story{gap:4px 6px}html[data-course=ja] .story button[data-word]{padding:2px 3px}
 .furi{display:block;font-family:var(--ko);font-weight:500}
 .jkb button{height:42px}.jkb .w{font-size:.95rem}
+@media(min-width:901px){:is([data-pic],[data-theme=dark],[data-theme=hacker],[data-theme=math],[data-theme=cake],[data-theme=gold],[data-theme=goldfall],[data-theme=winter],[data-theme=snow],[data-theme=spring],[data-theme=sun],[data-theme=moon],[data-theme=sand]) #app{background:color-mix(in srgb,var(--bg) var(--frame),transparent)}}

@@ -25,18 +25,50 @@
     rose: { bg: '#fbe9ea', accent: '#a32842', ink: '#431c24', line: '#8b4552', side: '#97604f', out: '#efc2c7', n: 'Qızılgül', e: '🌹' },
     chocolate: { bg: '#2b1a14', accent: '#f0a868', ink: '#fbeadb', line: '#b07a56', side: '#6b4229', out: '#1c100b', n: 'Şokolad', e: '🍫' },
     ocean: { bg: '#0d2a33', accent: '#4fd0c8', ink: '#e0f7f6', line: '#3f9a9b', side: '#1f5d67', out: '#071c23', n: 'Dərin dəniz', e: '🐬' },
-    space: { bg: '#17142e', accent: '#b79bff', ink: '#efeaff', line: '#8674c9', side: '#40377a', out: '#0d0b1e', n: 'Kosmos', e: '🌌' }
+    space: { bg: '#17142e', accent: '#b79bff', ink: '#efeaff', line: '#8674c9', side: '#40377a', out: '#0d0b1e', n: 'Kosmos', e: '🌌' },
+    dark: { bg: '#17181c', accent: '#c9ccd6', ink: '#f1f2f5', line: '#7d818e', side: '#3a3d47', out: '#0c0d10', n: 'Qaranlıq', e: '🌑' },
+    hacker: { bg: '#07130b', accent: '#35e06f', ink: '#c9ffd9', line: '#239a4c', side: '#14502a', out: '#020704', n: 'Xaker', e: '💻' },
+    math: { bg: '#fbfdff', accent: '#1f55b5', ink: '#1a2c52', line: '#5b7fb8', side: '#5877ad', out: '#eaf2fc', n: 'Riyaziyyat dəftəri', e: '📐' },
+    cake: { bg: '#fff6ee', accent: '#c23a6b', ink: '#4a2430', line: '#a3645a', side: '#9a6242', out: '#ffdfe6', n: 'Tort', e: '🎂' },
+    gold: { bg: '#fff9e6', accent: '#8a6410', ink: '#3b2c0a', line: '#a8842f', side: '#a37a1e', out: '#f3dd9a', n: 'Qızıl', e: '👑' },
+    goldfall: { bg: '#fff3da', accent: '#a84a0c', ink: '#45230b', line: '#a4652a', side: '#b8791f', out: '#f6cd84', n: 'Qızıl payız', e: '🍁' },
+    winter: { bg: '#eef4fa', accent: '#2f5f8f', ink: '#1d3044', line: '#6d8aa6', side: '#5d7f9e', out: '#c4d7e8', n: 'Qış', e: '⛄' },
+    snow: { bg: '#f8fbff', accent: '#3d6fae', ink: '#22344d', line: '#8ea9c9', side: '#7390b5', out: '#dbe8f6', n: 'Qar', e: '❄️' },
+    spring: { bg: '#f3fbe9', accent: '#b23c78', ink: '#26391f', line: '#6b9455', side: '#5f8f49', out: '#d3efbc', n: 'Yaz', e: '🌱' },
+    sun: { bg: '#fff7d9', accent: '#a75300', ink: '#46290a', line: '#b9802a', side: '#b9762a', out: '#ffdc7a', n: 'Günəş', e: '☀️' },
+    moon: { bg: '#1c2033', accent: '#f1dc9b', ink: '#f4f1e6', line: '#9a93a8', side: '#4a4a63', out: '#0f1220', n: 'Ay', e: '🌕' },
+    sand: { bg: '#fbf1dd', accent: '#8f5a20', ink: '#40301a', line: '#a98a5a', side: '#a5814d', out: '#ecd6a8', n: 'Qum', e: '🏖️' }
   };
+  // Rəng menyusunun bölmələri. Burada olmayan rənglər "Rənglər" bölməsinə düşür
+  const GROUPS = [['Rejimlər', ['night', 'dark', 'hacker', 'math', 'notebook', 'cake', 'gold']], ['Fəsillər və təbiət', ['spring', 'persimmon', 'goldfall', 'winter', 'snow', 'sun', 'moon', 'sand', 'sea', 'ocean', 'sky', 'sunset', 'space']]];
   const lum = c => { const v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
   D.contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
   D.paint = c => { const r = document.documentElement; ['bg', 'accent', 'ink', 'line'].forEach(k => /^#[0-9a-f]{6}$/i.test(c[k]) && r.style.setProperty('--' + k, c[k])); r.toggleAttribute('data-dark', lum(c.bg) < .2); ['side', 'out'].forEach(k => c[k] ? r.style.setProperty('--' + k, c[k]) : r.style.removeProperty('--' + k)); r.style.setProperty('--on-accent', D.contrast('#ffffff', c.accent) >= 3.4 ? '#fff' : '#1c1018'); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = c.accent; };
   D.colors = () => { const s = D.settings; if (s.theme === 'custom' && s.custom) return s.custom; if (s.theme === 'sakura' && D.site.theme) return { ...D.THEMES.sakura, ...D.site.theme }; return D.THEMES[s.theme] || D.THEMES.sakura; };
-  D.applyTheme = () => { const c = D.colors(); D.paint(c); D.favicon(c); if (D.setBackdrop) D.setBackdrop(); };
+  D.applyTheme = () => { const c = D.colors(); document.documentElement.dataset.theme = D.settings.theme; D.paint(c); D.favicon(c); if (D.setBackdrop) D.setBackdrop(); };
   D.fxPicker = () => `<h3>${t('Hərəkətli fon')}</h3><div class="themes">${Object.entries(D.FX).map(([k, [e, n]]) => `<button data-act="fx" data-id="${k}" style="padding:6px 14px" aria-pressed="${(D.settings.fx || 'auto') === k}">${e} ${t(n)}</button>`).join('')}</div>`;
+  // Fonda istifadəçinin öz şəkli: yalnız bu cihazda (IndexedDB) saxlanır
+  const PIC = () => Object.assign({ on: false, show: 60, blur: 0 }, D.settings.pic); let picUrl = '';
+  const picBox = () => { const p = PIC(); return `<h3>${t('Fonda öz şəkliniz')}</h3><div class="stack s"><div class="row">${D.fileBtn('data-bgpic', p.on ? t('Şəkli dəyiş') : t('Şəkil seç'))}${p.on ? `<button class="btn soft sm" data-act="picOff">🗑️ ${t('Şəkli sil')}</button>` : ''}</div>${p.on ? `<label class="f">${t('Şəkil nə qədər görünsün')}<input type="range" min="20" max="100" step="5" value="${p.show}" data-pic="show"></label><label class="f">${t('Bulanıqlıq')}<input type="range" min="0" max="20" value="${p.blur}" data-pic="blur"></label>` : ''}<p class="muted" style="font-size:.88rem">${t('Şəkil yalnız bu cihazda qalır, başqaları onu görmür.')}</p></div>`; };
+  D.setPic = () => {
+    const p = PIC(), r = document.documentElement, on = p.on && !!picUrl; let b = D.$('#bgpic'); r.toggleAttribute('data-pic', on);
+    if (!on) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.id = 'bgpic'; b.innerHTML = '<i></i>'; document.body.prepend(b); }
+    b.firstChild.style.backgroundImage = `url("${picUrl}")`; b.firstChild.style.filter = p.blur ? `blur(${p.blur}px)` : ''; b.style.setProperty('--show', p.show / 100);
+  };
+  if (PIC().on) D.big.get('bgpic').then(v => { picUrl = D.safeImg(v || ''); D.setPic(); });
+  D.acts.picOff = () => { D.settings.pic = { ...PIC(), on: false }; D.saveSettings(); picUrl = ''; D.big.set('bgpic', ''); D.setPic(); recolor(); };
+  document.addEventListener('change', async e => { const i = e.target; if (!i.matches || !i.matches('[data-bgpic]') || !i.files[0]) return; try { const v = await D.shrink(i.files[0], 1600, .8); picUrl = v; D.big.set('bgpic', v); D.settings.pic = { ...PIC(), on: true }; D.saveSettings(); D.setPic(); recolor(); D.toast(t('Şəkil fona qoyuldu')); } catch (x) { D.toast(t('Bu şəkil açılmadı')); } });
+  document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.pic; if (k) { D.settings.pic = { ...PIC(), [k]: +e.target.value }; D.saveSettings(); D.setPic(); } });
   const recolor = () => { const h = D.$('#themebox'); if (h) h.innerHTML = D.themePicker() + D.fxPicker(); if (D.current === 'profile') D.render(true); else D.renderChrome(); };
   D.acts.fx = b => { D.settings.fx = b.dataset.id; D.saveSettings(); D.setBackdrop(); recolor(); };
   D.acts.themeMenu = () => D.modal('🎨 ' + t('Saytın rəngi'), '<div id="themebox" class="stack"></div>', { wide: 1 }) && recolor();
-  D.themePicker = () => { const c = D.settings.custom || D.colors(); return `<div class="themes">${Object.entries(D.THEMES).map(([k, v]) => `<button data-act="theme" data-id="${k}" aria-pressed="${D.settings.theme === k}"><i style="background:linear-gradient(135deg,${v.bg} 50%,${v.accent} 50%)"></i>${v.e} ${k === 'sakura' && D.site.theme ? t('Saytın rəngi') : t(v.n)}</button>`).join('')}<button data-act="theme" data-id="custom" aria-pressed="${D.settings.theme === 'custom'}"><i style="background:linear-gradient(135deg,${c.bg} 50%,${c.accent} 50%)"></i>${t('Öz rənglərim')}</button></div>${D.settings.theme === 'custom' ? `<div class="row">${[['bg', t('Fon')], ['accent', t('Əsas rəng')], ['ink', t('Yazı')], ['line', t('Çərçivə')]].map(([k, n]) => `<label class="f" style="align-items:flex-start">${n}<input type="color" data-col="${k}" value="${c[k]}"></label>`).join('')}</div>` : ''}`; };
+  D.themePicker = () => {
+    const c = D.settings.custom || D.colors(), T = D.THEMES, now = D.settings.theme, used = GROUPS.flatMap(g => g[1]);
+    const b = (k, v, n) => `<button data-act="theme" data-id="${k}" aria-pressed="${now === k}"><i style="background:linear-gradient(135deg,${v.bg} 50%,${v.accent} 50%)"></i>${n}</button>`;
+    const one = k => b(k, T[k], `${T[k].e} ${k === 'sakura' && D.site.theme ? t('Saytın rəngi') : t(T[k].n)}`);
+    return picBox() + [...GROUPS, ['Rənglər', Object.keys(T).filter(k => !used.includes(k))]].map(([n, ks], i) => `<h4>${t(n)}</h4><div class="themes">${ks.map(one).join('')}${i === GROUPS.length ? b('custom', c, t('Öz rənglərim')) : ''}</div>`).join('') + (now === 'custom' ? `<div class="row">${[['bg', t('Fon')], ['accent', t('Əsas rəng')], ['ink', t('Yazı')], ['line', t('Çərçivə')]].map(([k, n]) => `<label class="f" style="align-items:flex-start">${n}<input type="color" data-col="${k}" value="${c[k]}"></label>`).join('')}</div>` : '');
+  };
   D.acts.theme = b => { if (b.dataset.id === 'custom' && !D.settings.custom) { const { bg, accent, ink, line } = D.colors(); D.settings.custom = { bg, accent, ink, line }; } D.settings.theme = b.dataset.id; if (b.dataset.id !== 'custom') D.settings.day = D.THEMES[b.dataset.id] && lum(D.THEMES[b.dataset.id].bg) > .2 ? b.dataset.id : D.settings.day; D.saveSettings(); D.applyTheme(); recolor(); };
   document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.col; if (k) { D.settings.custom[k] = e.target.value; D.saveSettings(); D.applyTheme(); } });
 
