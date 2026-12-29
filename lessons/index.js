@@ -98,5 +98,21 @@ window.DILCATE_LESSON_FILES = [
   'ru-07-gun',
   'ru-08-seher',
   'ru-09-sevimli',
-  'ru-10-dunen'
+  'ru-10-dunen',
+  'es-01-oxunus',
+  'es-02-hola',
+  'es-03-de-donde',
+  'es-04-familia',
+  'es-05-cafeteria',
+  'es-06-mi-dia',
+  'es-07-ciudad',
+  'es-08-gustos',
+  'de-01-oxunus',
+  'de-02-hallo',
+  'de-03-woher',
+  'de-04-familie',
+  'de-05-cafe',
+  'de-06-mein-tag',
+  'de-07-stadt',
+  'de-08-gern'
 ];

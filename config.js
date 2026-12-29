@@ -34,6 +34,14 @@ window.DILCATE_CONFIG = {
     { id: 'ru', icon: '🪆', name: { az: 'Rus dili', en: 'Russian', ru: 'Русский язык' }, native: 'Русский', tts: 'ru-RU', hello: 'Здравствуйте!', welcome: 'Пожалуйста!',
       say: { az: 'rus', en: 'Russian', ru: 'русск' },
       labels: { lessons: 'Уроки', topics: 'Темы', dict: 'Словарь', test: 'Тест', stories: 'Рассказы' },
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' }] },
+    { id: 'es', icon: '💃', name: { az: 'İspan dili', en: 'Spanish', ru: 'Испанский язык' }, native: 'Español', tts: 'es-ES', hello: '¡Hola!', welcome: '¡De nada!',
+      say: { az: 'ispan', en: 'Spanish', ru: 'испанск' },
+      labels: { lessons: 'Lecciones', topics: 'Temas', dict: 'Vocabulario', test: 'Examen', stories: 'Historias' },
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' }] },
+    { id: 'de', icon: '🥨', name: { az: 'Alman dili', en: 'German', ru: 'Немецкий язык' }, native: 'Deutsch', tts: 'de-DE', hello: 'Hallo!', welcome: 'Bitte!',
+      say: { az: 'alman', en: 'German', ru: 'немецк' },
+      labels: { lessons: 'Lektionen', topics: 'Themen', dict: 'Wortschatz', test: 'Prüfung', stories: 'Geschichten' },
       levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' }] }
   ],
 
