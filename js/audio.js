@@ -24,7 +24,7 @@
     let done = false, began = false; const end = () => { if (!done) { done = true; res(); } };
     const go = () => {
       if (me !== turn) return end(); if (!voices.length) load();
-      const u = keep = new SpeechSynthesisUtterance(lang.startsWith('ja') ? text.replace(/[\s~()〜]+/g, '') : text.replace(/[~()]/g, ' ')), v = voiceFor(lang); u.lang = lang; u.rate = rate; if (v) u.voice = v;
+      const u = keep = new SpeechSynthesisUtterance(/^(ja|zh)/.test(lang) ? text.replace(/[\s~()〜]+/g, '') : text.replace(/[~()]/g, ' ')), v = voiceFor(lang); u.lang = lang; u.rate = rate; if (v) u.voice = v;
       if (!v && voices.length && !warned) { warned = true; D.toast(D.t('Cihazınızda koreya səsi yoxdur. Ayarlar → Dil → Mətni səsləndirmə bölməsindən koreya dilini yükləyin.')); }
       u.onstart = () => { began = true; }; u.onend = u.onerror = end; synth.resume(); synth.speak(u);
       setTimeout(() => { if (!began && !done && me === turn) { synth.cancel(); synth.resume(); synth.speak(u); } }, 1500);
@@ -61,7 +61,7 @@
     r.onresult = e => { got = true; ok([...e.results[0]].map(x => x.transcript)); };
     r.onerror = e => no(new Error(e.error)); r.onend = () => { if (!got) no(new Error('no-speech')); }; r.start();
   });
-  const norm = s => s.replace(/[\s.,?!~]/g, '');
+  const norm = s => s.replace(/[\s.,?!~。，、！？：؟،؛\u200c]/g, '');
   A.similar = (heard, want) => { // 0..1, jamo səviyyəsində
     if (D.settings.course === 'ja') { heard = D.ja.flat(heard); want = D.ja.flat(want); }
     const j = s => [...norm(s)].flatMap(c => D.hangul.is(c) ? D.hangul.split(c).filter(Boolean) : [c.toLowerCase()]);

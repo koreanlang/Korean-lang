@@ -21,7 +21,7 @@
       : { t: 'mc', key: '', letter: c, title: D.t('Dinləyin və hərfi seçin'), ear: H.letter(c).say, say: H.letter(c).say, txt: `[ ${by(c)} ]`, opts: o.map(x => ({ h: ko(x) })), ok: o.indexOf(c), show };
   };
   Q.build = (s, extra) => { const tk = D.toks(s.w).map(D.bare); const ex = D.shuffle(extra.filter(x => !tk.includes(x))).slice(0, 2); return { t: 'build', key: '', title: D.t('Cümləni yığın'), txt: D.tr(s.tr), tiles: D.shuffle([...tk, ...ex]), ans: tk.join(' '), show: s }; };
-  Q.own = q => { const o = D.shuffle([q.a, ...q.wrong]); return { t: 'mc', key: '', title: '', txt: D.tr(q.q), opts: o.map(x => { const s = D.tr(x); return { h: H.has(s) || (D.ja && D.ja.has(s)) ? ko(s) : esc(s) }; }), ok: o.indexOf(q.a), show: null, ansText: D.tr(q.a) }; };
+  Q.own = q => { const o = D.shuffle([q.a, ...q.wrong]); return { t: 'mc', key: '', title: '', txt: D.tr(q.q), opts: o.map(x => { const s = D.tr(x); return { h: H.has(s) || (D.ja && D.ja.has(s)) || (D.serq && D.serq.has(s)) ? ko(s) : esc(s) }; }), ok: o.indexOf(q.a), show: null, ansText: D.tr(q.a) }; };
   // Dərsin tapşırıqları (D.parseTasks)
   Q.task = x => {
     const b = { key: '', title: D.tr(x.head || []), ear: x.ear, say: x.ear }, s = x.w ? { w: x.w, tr: x.tr } : null;
@@ -79,12 +79,12 @@
       if (q.letter && !ok) (D.p.weak = D.p.weak || {})[q.letter] = 1;
       if (ok || opt.once) done++; else queue.push({ q, first: false }); stat(); D.saveProgress();
       const s = q.show; // hərf suallarında çaşdırıcı tərcümə göstərmə
-      const line = s ? `<span class="grow">${ko(s.w)} ${D.latin(s) && !q.letter ? `<span class="lat">[${esc(D.latin(s))}]</span>` : ''}<br>${esc(D.tr(s.tr))}</span>` : q.ansText && !ok ? `<span class="grow">${H.has(q.ansText) || (D.ja && D.ja.has(q.ansText)) ? ko(q.ansText) : esc(q.ansText)}</span>` : '<span class="grow"></span>';
+      const line = s ? `<span class="grow">${ko(s.w)} ${D.latin(s) && !q.letter ? `<span class="lat">[${esc(D.latin(s))}]</span>` : ''}<br>${esc(D.tr(s.tr))}</span>` : q.ansText && !ok ? `<span class="grow">${H.has(q.ansText) || (D.ja && D.ja.has(q.ansText)) || (D.serq && D.serq.has(q.ansText)) ? ko(q.ansText) : esc(q.ansText)}</span>` : '<span class="grow"></span>';
       v.innerHTML = `<div class="verdict ${ok ? '' : 'no'}"><b>${D.icon(ok ? 'check' : 'x')} ${ok ? (combo >= 4 ? D.t('Ardıcıl {n} düzgün!', { n: combo }) : D.t('Düzdür')) : D.t('Düzgün cavab')}</b>${note ? `<span class="muted">${esc(note)}</span>` : ''}${line}${s && !q.letter ? D.sayBtn(s.w, { sm: 1 }) : ''}<button class="btn" data-next>${D.t('Davam et')}</button></div>`;
       const n = D.$('[data-next]', v); n.onclick = next; n.focus({ preventScroll: true }); if (innerWidth < 900) n.scrollIntoView({ block: 'nearest' });
       const a = q.after || (s && q.t !== 'match' && !q.ear && s.w); if (a && !(q.say && !ok)) D.audio.say(q.letter && H.isJamo(a) ? H.letter(a).say : a);
     };
-    const head = q => `<div class="q-ask">${q.title ? `<p class="muted">${esc(q.title)}</p>` : ''}${q.ear ? `<div class="row mid"><button class="btn big" data-act="say" data-text="${esc(q.ear)}">${D.icon('sound')} ${D.t('Dinlə')}</button>${D.sayBtn(q.ear, { slow: 1 })}</div>` : ''}${q.big ? ko(q.big) : ''}${q.sub || ''}${q.txt ? `<div class="txt" ${H.has(q.txt) ? 'style="font-family:Quicksand,var(--ko)"' : D.ja && D.ja.has(q.txt) ? 'lang="ja" style="font-family:var(--ko)"' : ''}>${esc(q.txt)}</div>` : ''}${q.note ? `<p class="muted">${esc(q.note)}</p>` : ''}</div>`;
+    const head = q => `<div class="q-ask">${q.title ? `<p class="muted">${esc(q.title)}</p>` : ''}${q.ear ? `<div class="row mid"><button class="btn big" data-act="say" data-text="${esc(q.ear)}">${D.icon('sound')} ${D.t('Dinlə')}</button>${D.sayBtn(q.ear, { slow: 1 })}</div>` : ''}${q.big ? ko(q.big) : ''}${q.sub || ''}${q.txt ? `<div class="txt" ${H.has(q.txt) ? 'style="font-family:Quicksand,var(--ko)"' : D.serq && D.serq.is() ? 'dir="auto"' : D.ja && D.ja.has(q.txt) ? 'lang="ja" style="font-family:var(--ko)"' : ''}>${esc(D.serq && D.serq.is() && /[a-zəа-я]/i.test(q.txt) ? D.serq.iso(q.txt) : q.txt)}</div>` : ''}${q.note ? `<p class="muted">${esc(q.note)}</p>` : ''}</div>`;
     let handlers = {};
     const show = {
       mc(q) {
