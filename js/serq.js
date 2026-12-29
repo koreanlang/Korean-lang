@@ -1,0 +1,57 @@
+/* Ərəb, fars, ivrit və çin dilləri: yazıdan oxunuş çıxmır, ona görə hər söz lüğətdən götürülür.
+   Sözlər: content/ereb.js, content/fars.js, content/ivrit.js, content/cin.js */
+(function () {
+  'use strict';
+  const D = window.D, S = D.serq = { W: { ar: {}, fa: {}, he: {}, zh: {} }, P: { ar: {}, fa: {}, he: {}, zh: {} } };
+  const HAN = /[\u3400-\u9fff]/, RTL = /[\u0590-\u06ff]/;
+  S.is = c => !!S.W[c || D.settings.course];
+  S.has = s => S.is() && (HAN.test(s) || RTL.test(s));
+  // Latın cümləsinin içindəki ərəb/ivrit hissəsi: boşluq və rəqəm düzgün tərəfdə qalsın
+  S.iso = s => String(s || '').replace(/(?:…\s*)?[\u0590-\u06ff][\u0590-\u06ff\u200c\s…!?.,]*/g, m => { const e = m.match(/\s*$/)[0]; return '\u2067' + m.slice(0, m.length - e.length) + '\u2069' + e; });
+  // Durğu işarələrini at (geniş aralıq U+200C sözün içindədir, qalır)
+  const clean = w => String(w || '').normalize('NFC').replace(/[.,!?¿¡:;"“”„«»()…؟،؛۔。，、！？：；《》]/g, '').trim();
+  const split = t => String(t || '').normalize('NFC').replace(/([.,!?:;"“”«»()…؟،؛۔。，、！？：；])/g, ' $1 ').split(/[\s\u00a0]+/).filter(Boolean);
+
+  S.learn = (c, s) => {
+    const ex = [];
+    s.trim().split('\n').forEach(l => { const [a, ...t] = l.split(' | '), i = a.indexOf(' '); if (i < 0) return; const w = a.slice(0, i).normalize('NFC'), r = a.slice(i + 1).trim(); S.W[c][w] = r; if (t.length) ex.push(`${w} | ${t.join(' | ')}`); });
+    D.extra = { ...(D.extra || {}), [c]: ((D.extra || {})[c] || '') + '\n' + ex.join('\n') };
+  };
+  S.pairs = (c, s) => s.trim().split('\n').forEach(l => { const [a, b] = l.split('='); if (b) S.P[c][a.trim().normalize('NFC')] = b.trim(); });
+
+  // Çin sözü lüğətdə yoxdursa, onu tanış hissələrə böl: 小猫 → 小 + 猫
+  const cut = (c, w) => { const o = []; for (let i = 0; i < w.length;) { let n = Math.min(4, w.length - i); while (n > 1 && !S.W[c][w.substr(i, n)]) n--; o.push(w.substr(i, n)); i += n; } return o; };
+  const one = (c, w) => S.W[c][w] || (c === 'zh' && w.length > 1 ? cut(c, w).map(x => S.W[c][x] || '').join(' ') : '');
+  const read = c => t => {
+    const ws = split(t), o = [];
+    for (let i = 0; i < ws.length; i++) {
+      if (!clean(ws[i])) continue;
+      let p = ws[i + 1] && S.P[c][ws[i] + ' ' + ws[i + 1]];
+      if (p) { // zəncir: اسم دوست من → hər iki bağ görünsün
+        const nx = ws[i + 2] && S.P[c][ws[i + 1] + ' ' + ws[i + 2]];
+        if (nx) { o.push(p.slice(0, p.lastIndexOf(' '))); continue; }
+        o.push(p); i++; continue;
+      }
+      o.push(one(c, ws[i]) || (S.has(ws[i]) ? '' : ws[i]));
+    }
+    return o.filter(Boolean).join(' ');
+  };
+  const finder = c => (word, hit) => {
+    const w = clean(word); if (!w) return null; const d = hit(w) || hit(w + '؟') || hit(w + '？'); if (d) return d;
+    if (c === 'zh' && w.length > 1) for (const x of cut(c, w)) { const r = hit(x); if (r) return r; }
+    return null;
+  };
+  const all = f => Object.fromEntries(Object.keys(S.W).map(c => [c, f(c)]));
+  D.readers = { ...(D.readers || {}), ...all(read) };
+  D.finders = { ...(D.finders || {}), ...all(finder) };
+  // Çin dilində düymə yoxdur: ieroqlif və ya pinyin yazmaq olar
+  D.kbRows = { ...(D.kbRows || {}), zh: [], ar: ['ضصثقفغعهخحجد', 'شسيبلاتنمكط', 'ئءؤرىةوزظذ', 'أإآ'], fa: ['ضصثقفغعهخحجچ', 'شسیبلاتنمکگ', 'ظطزرذدپوئآژ'], he: ['קראטוןםפ', 'שדגכעיחלךף', 'זסבהנמצתץ'] };
+
+  // Yazılı cavab: eyni yazılış → "ok"; işarəsiz və ya oxunuşla yazılıbsa da düzdür
+  const flat = s => clean(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7\u064b-\u065f\u0670\u200c\s'’‘׳`ʿʾ-]/g, '').replace(/ى|ي/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ه');
+  const lat = s => flat(s).replace(/ı/g, 'i').replace(/ə/g, 'a').replace(/kh/g, 'x').replace(/sh/g, 's').replace(/ch|j/g, 'c');
+  S.check = (a, b) => {
+    const n = s => clean(s).replace(/\s/g, ''); if (n(a) === n(b)) return 'ok'; if (flat(a) === flat(b)) return 'vurğu';
+    if (S.has(a)) return ''; const r = D.latin(b), f = D.settings.course === 'zh' ? flat : lat; return r && f(a) === f(r) ? 'ok' : '';
+  };
+})();

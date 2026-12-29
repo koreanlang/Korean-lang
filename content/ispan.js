@@ -1,5 +1,5 @@
 /* İspan dili üçün əlavə məlumat: qaydasız oxunuş, qaydasız formalar və mətnlərdə toxunanda çıxan sözlər (söz | azərbaycanca | ingiliscə) */
-D.latinic.setX('es', `méxico méxiko | y i | hay ay | muy muy | estoy estóy | soy soy | voy boy | hoy oy`);
+D.latinic.setX('es', `méxico méxiko | y i | hay ay | muy muy | estoy estóy | soy soy | voy boy | hoy oy | tranquilo trankílo | tranquila trankíla`);
 D.latinic.setForms('es', `
 ser: soy eres es somos sois son
 estar: estoy estás está estamos estáis están
@@ -25,6 +25,43 @@ ciudad: ciudades
 adónde: dónde
 cuántos: cuántas
 sí: sí
+haber: he has ha hemos habéis han
+hacer: hecho hiciste hice hizo hacías
+ver: visto vi vio veías veía
+ir: fui fuiste fue fuimos fueron iba íbamos ido
+ser: era eras éramos eran
+estar: estado estuve estuvo estuviste
+viajar: viajado viajamos
+reservar: reservado
+visitar: visitado
+perder: perdido
+olvidar: olvidado
+llegar: llegado llegó llegaba
+trabajar: trabajado trabajó trabajé
+leer: leído leyendo leía
+comprar: compré compraste compró compraron compramos
+nacer: nací naciste nació
+terminar: terminó
+conocer: conociste conocí conoció
+estudiar: estudié
+empezar: empecé empezó
+comer: comí comíamos comieron comió
+vivir: vivía vivías vivíamos
+tener: tenías tenía
+jugar: jugaba jugabas
+gustar: gustaba
+cocinar: cocinaba
+poder: puedo puede puedes
+probarse: probármelos probó probar
+buscar: buscas busco buscaba
+doler: duele duelen
+ojo: ojos
+dormir: durmiendo duermo
+mirar: mira
+feliz: felices
+haber: había
+alguna vez: alguna vez
+hace dos días: hace
 `);
 D.extra = D.extra || {};
 D.extra.es = `
@@ -137,6 +174,34 @@ sheki | Şəki | Sheki
 ganyá | Gəncə | Ganja
 veces | dəfə (a veces: bəzən) | times (a veces: sometimes)
 camarero | ofisiant | waiter
+haber | köməkçi fel (keçmiş zaman) | to have (helper verb)
+el móvil | mobil telefon | mobile phone
+el problema | problem | problem
+mamá | ana | mum
+papá | ata | dad
+estado | olub | been
+pasado | keçən | last, past
+Lucía | Lusiya (ad) | Lucía (name)
+final | son | end
+cada | hər | each, every
+repente | (de repente) birdən | (de repente) suddenly
+llover | yağış yağmaq | to rain
+buscar | axtarmaq | to look for
+claro | əlbəttə | of course
+queda | (sənə) yaraşır | suits (you)
+tan | … qədər, belə | as, so
+cuarenta | qırx | forty
+treinta | otuz | thirty
+esos | o (cəm) | those
+lo | onu | it, him
+nada | heç nə | nothing
+pasa | baş verir | is happening
+el lunes | bazar ertəsi | Monday
+dice | deyir | says
+la cama | yataq | bed
+el abrazo | qucaqlaşma | hug
+había | var idi | there was
+m | M ölçüsü | size M
 `;
 addStories([
   {

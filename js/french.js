@@ -66,5 +66,5 @@
     return { input: el, key: () => false };
   };
   // Yazılı cavab: "ok", "vurğu" (hərflər düz, işarə səhv) və ya ""
-  F.check = (a, b) => { const n = s => low(s).replace(/œ/g, 'oe').replace(/ß/g, 'ss').replace(/[¿¡]/g, '').replace(/[\s\u00a0.,!?'-]/g, ''), f = s => n(s).normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return n(a) === n(b) ? 'ok' : f(a) === f(b) ? 'vurğu' : ''; };
+  F.check = (a, b) => { if (D.serq && D.serq.is()) return D.serq.check(a, b); const n = s => low(s).replace(/œ/g, 'oe').replace(/ß/g, 'ss').replace(/[¿¡]/g, '').replace(/[\s\u00a0.,!?'-]/g, ''), f = s => n(s).normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return n(a) === n(b) ? 'ok' : f(a) === f(b) ? 'vurğu' : ''; };
 })();

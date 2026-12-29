@@ -34,7 +34,7 @@
   D.lessonTasks = L => [...L.drill, ...L.listen.tasks, ...L.read.tasks];
 
   D.parseLesson = raw => {
-    const L = { raw, id: String(raw.id), order: +raw.order || 999, course: raw.course || 'ko', level: raw.level || '', unit: tr(raw.unit), title: tr(raw.title), native: raw.native || '', icon: raw.icon || '', goal: tr(raw.goal), text: texts(raw.text), note: texts(raw.note), audio: raw.audio || {}, image: raw.image || '' };
+    const L = { raw, id: String(raw.id), order: +raw.order || 999, course: raw.course || 'ko', level: raw.level || '', unit: tr(raw.unit), title: tr(raw.title), native: /[\u0590-\u06ff]/.test(raw.native || '') ? '\u2067' + raw.native + '\u2069' : raw.native || '', icon: raw.icon || '', goal: tr(raw.goal), text: texts(raw.text), note: texts(raw.note), audio: raw.audio || {}, image: raw.image || '' };
     const lv = D.levels(L.course); if (!lv.some(x => x.id === L.level)) L.level = (lv[0] || {}).id || '';
     L.letters = String(raw.letters || '').split(/[\s,]+/).filter(Boolean);
     L.words = lines(raw.words).map(D.parseWord).filter(w => w.w);

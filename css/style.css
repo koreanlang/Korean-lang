@@ -327,3 +327,12 @@ html[data-course=ja] .story{gap:4px 6px}html[data-course=ja] .story button[data-
 .furi{display:block;font-family:var(--ko);font-weight:500}
 .jkb button{height:42px}.jkb .w{font-size:.95rem}
 @media(min-width:901px){:is([data-pic],[data-theme=dark],[data-theme=hacker],[data-theme=math],[data-theme=cake],[data-theme=gold],[data-theme=goldfall],[data-theme=winter],[data-theme=snow],[data-theme=spring],[data-theme=sun],[data-theme=moon],[data-theme=sand]) #app{background:color-mix(in srgb,var(--bg) var(--frame),transparent)}}
+
+/* Sağdan sola yazılan dillər və çin dili (js/serq.js) */
+[lang=ar],[lang=fa],[lang=he]{direction:rtl;unicode-bidi:isolate}
+html[data-course=ar] .tiles,html[data-course=fa] .tiles,html[data-course=he] .tiles,html[data-course=ar] .kb>div,html[data-course=fa] .kb>div,html[data-course=he] .kb>div{direction:rtl}
+html[data-course=ar] .sline .rdl,html[data-course=fa] .sline .rdl,html[data-course=he] .sline .rdl{display:block;text-align:right;direction:ltr}
+html[data-course=ar] .turn .ko,html[data-course=ar] .ex .ko,html[data-course=fa] .turn .ko,html[data-course=fa] .ex .ko,html[data-course=he] .turn .ko,html[data-course=he] .ex .ko{text-align:left}
+html[data-course=ar] .ko,html[data-course=ar] .tile,[lang=ar],html[data-course=fa] .ko,html[data-course=fa] .tile,[lang=fa]{font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;line-height:1.7}
+html[data-course=he] .ko,html[data-course=he] .tile,[lang=he]{font-family:"Noto Sans Hebrew","Arial Hebrew","Segoe UI",Arial,sans-serif}
+html[data-course=zh] .ko,html[data-course=zh] .tile,[lang=zh]{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}

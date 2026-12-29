@@ -1,5 +1,5 @@
 /* Alman dili üçün əlavə məlumat: qaydasız oxunuş, qaydasız formalar və mətnlərdə toxunanda çıxan sözlər (söz | azərbaycanca | ingiliscə) */
-D.latinic.setX('de', `ingenieur injenyör | familie familye | frühstück früştük | frühstücken früştüken | frühstücke früştüke | haustür haustüa | entschuldigung entşuldiqunq | flughafen flukhafen | abendessen abentesen | mittagessen mitakesen | baku baku | café kafe | cafés kafes | kaffee kafe | die di | sie zi | wie vi | nie ni | und unt | der dea | er ea | wer ver | her her | verkäufer ferkoyfa | aufstehen aufşteen | einkaufen aynkaufen | fernsehen fernzeen | geradeaus qeradeaus | bahnhof banhof | haltestelle halteştele | hause hauze | wohin vohin | woher voher | aus aus | studentin ştudentin | student ştudent | restaurant restoran | tschüss çüs | mädchen metxʹen | bisschen bisxʹen | wochenende voxenende | krankenhaus krankenhaus | apotheke apoteke | museum muzeum | leyla leyla | rauf rauf | maria maria | april april | aserbaidschan azerbaycan | jeden yeden | deutsch doyç | deutschland doyçlant | aber aba | oder oda | supermarkt zupamarkt | wieder vida | auf auf | geburtstag qeburtstak | elchin elçin | samstag zamstak | fußball fusbal | schwester şvesta | gestern qestan | taxi taksi | vier fia | mir mia | dir dia | ihr ia | wir via | hier hia | tür tüa | uhr ua | sehr zea | mehr mea`);
+D.latinic.setX('de', `ingenieur injenyör | familie familye | frühstück früştük | frühstücken früştüken | frühstücke früştüke | haustür haustüa | entschuldigung entşuldiqunq | flughafen flukhafen | abendessen abentesen | mittagessen mitakesen | baku baku | café kafe | cafés kafes | kaffee kafe | die di | sie zi | wie vi | nie ni | und unt | der dea | er ea | wer ver | her her | verkäufer ferkoyfa | aufstehen aufşteen | einkaufen aynkaufen | fernsehen fernzeen | geradeaus qeradeaus | bahnhof banhof | haltestelle halteştele | hause hauze | wohin vohin | woher voher | aus aus | studentin ştudentin | student ştudent | restaurant restoran | tschüss çüs | mädchen metxʹen | bisschen bisxʹen | wochenende voxenende | krankenhaus krankenhaus | apotheke apoteke | museum muzeum | leyla leyla | rauf rauf | maria maria | april april | aserbaidschan azerbaycan | jeden yeden | deutsch doyç | deutschland doyçlant | aber aba | oder oda | supermarkt zupamarkt | wieder vida | auf auf | geburtstag qeburtstak | elchin elçin | samstag zamstak | fußball fusbal | schwester şvesta | gestern qestan | taxi taksi | vier fia | mir mia | dir dia | ihr ia | wir via | hier hia | tür tüa | uhr ua | sehr zea | mehr mea | gefallen qefalen | gefällt qefelt | größe qröse | handy hendi | shirt şört | besuchen bezuxen | wien vin | warum varum | party parti | balkon balkon | gesund qezunt | vergessen ferqesen | verlieren ferliren | verloren ferloren | jahr yar | sofa zofa | jacke yake | medizin meditsin | studieren ştudiren | firma firma | beruf beruf | natürlich natürlixʹ`);
 D.latinic.setForms('de', `
 sein: bin bist ist sind seid
 haben: habe hast hat habt
@@ -33,6 +33,50 @@ ein: eine einen einer einem
 groß: große großen
 euro: euros
 gut: gute guten
+kaufen: gekauft
+essen: gegessen
+fahren: gefahren
+bleiben: geblieben bleibe bleib bleibt
+sein: war warst waren gewesen
+haben: hatte hattest hatten
+machen: gemacht
+tanzen: getanzt
+kommen: gekommen
+schlafen: geschlafen
+sehen: gesehen
+verlieren: verloren
+vergessen: vergessen
+besuchen: besucht
+gehen: gegangen
+aufstehen: aufgestanden
+frühstücken: gefrühstückt
+trinken: getrunken
+lesen: gelesen
+arbeiten: gearbeitet
+schön: schöner schönes
+buch: bücher
+museum: museen
+dein: deinem deiner
+teuer: teurer teuersten
+billig: billigeres billiger billigsten
+gefallen: gefällt
+passen: passt
+nehmen: nimm
+suchen: gesucht suche
+finden: gefunden findet
+gut: besten
+preis: preise
+tragen: trägst trägt
+wehtun: tut weh
+dürfen: darf darfst
+sich ausruhen: ausruhen
+gute besserung: besserung
+helfen: helfe hilft
+grün: grüne
+rot: rote
+werden: werde wirst wird
+letztes jahr: letztes
+nächstes jahr: nächstes
 `);
 D.extra = D.extra || {};
 D.extra.de = `
@@ -155,6 +199,38 @@ katzen | pişiklər | cats
 freut | sevindirir (freut mich: şadam) | pleases (freut mich: nice to meet you)
 mich | məni | me
 wiedersehen | yenidən görüş (auf Wiedersehen: sağ olun) | seeing again (auf Wiedersehen: goodbye)
+das Handy | mobil telefon | mobile phone
+stellen | qoymaq (dik) | to put
+stelle | qoyuram | I put
+liegen | uzanmaq, (bir yerdə) olmaq | to lie
+liegt | uzanıb, (bir yerdə)dir | lies
+hängen | asılı olmaq | to hang
+natürlich | əlbəttə | of course
+etwas | bir şey | something
+die Nummer | nömrə, ölçü | number, size
+ersten | birinci | first
+alles | hər şey | everything
+fehlt | çatışmır; (nə) olub | is missing; is the matter
+der Sport | idman | sport
+die Zahnschmerzen | diş ağrısı | toothache
+die Kopfschmerzen | baş ağrısı | headache
+oh | ay, oy | oh
+beim | -da (yanında) | at the
+der Montag | bazar ertəsi | Monday
+wieder | yenə | again
+die Grüße | salamlar | greetings
+dieses | bu | this
+Wien | Vyana | Vienna
+warum | niyə | why
+die Medizin | tibb | medicine
+die Menschen | insanlar | people
+schwer | çətin, ağır | hard, heavy
+schaffe | bacarıram | I manage
+schaffen | bacarmaq | to manage
+die Hilfe | kömək | help
+brauchst | ehtiyacın var | you need
+ruf | zəng elə, çağır | call
+sagt | deyir | says
 `;
 addStories([
   {
