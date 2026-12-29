@@ -12,7 +12,7 @@
   // ================= SOL SÜTUN =================
   // items: { head } və ya { id, label, right, on, ok }
   D.side = (title, act, items, foot, extra) => `<div class="sidecol"><nav class="side" aria-label="${esc(title)}"><h2 class="side-t">${title}</h2><div class="side-list">${items.map(i => i.head ? `<h3>${esc(i.head)}</h3>` : `<button data-act="${act}" data-id="${esc(i.id)}" ${i.on ? 'aria-current="true"' : ''}><span>${esc(i.label)}</span>${i.right ? `<small>${esc(i.right)}</small>` : ''}${i.ok ? '<small>✅</small>' : ''}</button>`).join('')}</div>${foot || ''}</nav>${extra || ''}</div>`;
-  const seeSide = () => { const l = D.$('.side-list'), b = l && l.querySelector('[aria-current]'); if (b) { l.scrollTop = b.offsetTop - l.clientHeight / 2 + 30; l.scrollLeft = b.offsetLeft - l.clientWidth / 2 + b.offsetWidth / 2; } };
+  const seeSide = () => { D.$$('.coursebar [aria-pressed=true]').forEach(b => { const p = b.parentElement; p.scrollLeft = b.offsetLeft - p.offsetLeft - p.clientWidth / 2 + b.offsetWidth / 2; }); const l = D.$('.side-list'), b = l && l.querySelector('[aria-current]'); if (b) { l.scrollTop = b.offsetTop - l.clientHeight / 2 + 30; l.scrollLeft = b.offsetLeft - l.clientWidth / 2 + b.offsetWidth / 2; } };
   D.weak = () => Object.keys(D.p.weak || {}).filter(c => D.p.weak[c]);
 
   // ================= RƏF =================
@@ -248,7 +248,7 @@
   let fx = {}; const foreign = (word, gloss) => { // koreya dilindən başqa dillər: artiklsiz də tapılır
     const c = D.settings.course, m = new Map(), put = w => { const k = w.w.toLowerCase().replace(/’/g, "'").replace(/[\s\u00a0]*[.,!?…]+$/, ''); [k, k.replace(/^(un|une|des|le|la|les|du|de la)\s+|^(l'|de l')/, '')].forEach(x => { if (x && !m.has(x)) m.set(x, w); }); };
     Object.values(gloss || {}).forEach(put); D.words().forEach(put); (fx[c] = fx[c] || ((D.extra || {})[c] || '').split('\n').map(x => x.trim()).filter(Boolean).map(D.parseWord)).forEach(put);
-    const r = c === 'ja' ? D.ja.lookup(word, k => m.get(k), [...m.keys()]) : D.french.lookup(word, k => m.get(k)); return r ? { ...r } : null;
+    const r = c === 'ja' ? D.ja.lookup(word, k => m.get(k), [...m.keys()])  : (D.finders || {})[c] ? D.finders[c](word, k => m.get(k), [...m.keys()]) : D.french.lookup(word, k => m.get(k)); return r ? { ...r } : null;
   };
   D.lookup = (word, gloss) => {
     if (D.settings.course !== 'ko') return foreign(word, gloss);

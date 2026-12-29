@@ -60,7 +60,7 @@
   // ---------- klaviatura: adi xana + vurğulu hərflər ----------
   const ACC = [...'éèêëàâçîïôœùû'];
   F.keyboard = (host, onText, input) => {
-    const own = !input; host.innerHTML = `${own ? `<input class="ltin" lang="${D.settings.course}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${D.t('Koreyaca yazın')}">` : ''}<div class="kb"><div>${ACC.map(c => `<button type="button" data-k="${c}">${c}</button>`).join('')}</div></div>`;
+    const own = !input; host.innerHTML = `${own ? `<input class="ltin" lang="${D.settings.course}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${D.t('Koreyaca yazın')}">` : ''}<div class="kb">${((D.kbRows || {})[D.settings.course] || [ACC]).map(r => `<div>${[...r].map(c => `<button type="button" data-k="${c}">${c}</button>`).join('')}</div>`).join('')}</div>`;
     const el = input || host.querySelector('.ltin'); if (own) { el.addEventListener('input', () => onText(el.value)); if (matchMedia('(pointer:fine)').matches) setTimeout(() => el.focus({ preventScroll: true }), 0); }
     host.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const a = el.selectionStart ?? el.value.length, z = el.selectionEnd ?? a; el.value = el.value.slice(0, a) + b.dataset.k + el.value.slice(z); el.focus({ preventScroll: true }); el.setSelectionRange(a + 1, a + 1); el.dispatchEvent(new Event('input', { bubbles: true })); if (!own) onText(el.value); });
     return { input: el, key: () => false };

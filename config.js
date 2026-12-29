@@ -30,7 +30,11 @@ window.DILCATE_CONFIG = {
     { id: 'ja', icon: '🍣', name: { az: 'Yapon dili', en: 'Japanese', ru: 'Японский язык' }, native: '日本語', tts: 'ja-JP', hello: 'こんにちは', welcome: 'どういたしまして',
       say: { az: 'yapon', en: 'Japanese', ru: 'японск' },
       labels: { lessons: '授業', topics: 'テーマ', dict: '単語帳', test: 'テスト', stories: '物語' },
-      levels: [{ id: 'a1', name: 'A1 · Başlanğıc (N5) | A1 · Beginner (N5) | A1 · Начальный (N5)' }, { id: 'a2', name: 'A2 · Əsas (N4) | A2 · Elementary (N4) | A2 · Базовый (N4)' }, { id: 'b1', name: 'B1 · Orta (N3) | B1 · Intermediate (N3) | B1 · Средний (N3)' }, { id: 'b2', name: 'B2 · Yüksək (N2) | B2 · Upper intermediate (N2) | B2 · Выше среднего (N2)' }] }
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc (N5) | A1 · Beginner (N5) | A1 · Начальный (N5)' }, { id: 'a2', name: 'A2 · Əsas (N4) | A2 · Elementary (N4) | A2 · Базовый (N4)' }, { id: 'b1', name: 'B1 · Orta (N3) | B1 · Intermediate (N3) | B1 · Средний (N3)' }, { id: 'b2', name: 'B2 · Yüksək (N2) | B2 · Upper intermediate (N2) | B2 · Выше среднего (N2)' }] },
+    { id: 'ru', icon: '🪆', name: { az: 'Rus dili', en: 'Russian', ru: 'Русский язык' }, native: 'Русский', tts: 'ru-RU', hello: 'Здравствуйте!', welcome: 'Пожалуйста!',
+      say: { az: 'rus', en: 'Russian', ru: 'русск' },
+      labels: { lessons: 'Уроки', topics: 'Темы', dict: 'Словарь', test: 'Тест', stories: 'Рассказы' },
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' }] }
   ],
 
   /* Hansı giriş düymələri görünsün. Facebook və GitHub əvvəlcə Firebase-də açılmalıdır (OXU-MENI.md, 3-cü addım). */
