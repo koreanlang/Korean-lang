@@ -10,26 +10,27 @@ window.DILCATE_CONFIG = {
   instagram: 'https://instagram.com/dilcate.az/',
 
   /* İnterfeys dilləri. SIRA VACİBDİR: dərs fayllarında tərcümələr də bu sıradadır.
-     Yeni dil: 1) i18n/en.js faylını kopyalayın (məs. i18n/ru.js), 2) bura { id:'ru', name:'Русский' } əlavə edin. */
+     Yeni dil: 1) i18n/en.js faylını kopyalayın (məs. i18n/tr.js), 2) bura { id:'tr', name:'Türkçe' } əlavə edin. */
   languages: [
     { id: 'az', name: 'Azərbaycanca' },
-    { id: 'en', name: 'English' }
+    { id: 'en', name: 'English' },
+    { id: 'ru', name: 'Русский' }
   ],
 
   /* Öyrədilən dillər. Yeni kurs: bura əlavə edin, dərs faylında  course: 'fr'  yazın.
      tts — səsləndirmə dilinin kodu. levels — səviyyələr: dərs faylında  level: 'middle'  yazılmasa, dərs birinci səviyyəyə düşür. */
   courses: [
-    { id: 'ko', icon: '🍜', name: { az: 'Koreya dili', en: 'Korean' }, native: '한국어', tts: 'ko-KR', hello: '안녕하세요', welcome: '천만에요',
+    { id: 'ko', icon: '🍜', name: { az: 'Koreya dili', en: 'Korean', ru: 'Корейский язык' }, native: '한국어', tts: 'ko-KR', hello: '안녕하세요', welcome: '천만에요',
       labels: { lessons: '수업', topics: '주제', dict: '단어장', test: '시험', stories: '이야기' },
-      levels: [{ id: 'basic', name: 'Başlanğıc | Beginner', native: '초급' }, { id: 'middle', name: 'Orta | Intermediate', native: '중급' }, { id: 'high', name: 'Yüksək | Advanced', native: '고급' }] },
-    { id: 'fr', icon: '🥐', name: { az: 'Fransız dili', en: 'French' }, native: 'Français', tts: 'fr-FR', hello: 'Bonjour !', welcome: 'De rien !',
-      say: { az: 'fransız', en: 'French' },   // yazılarda "koreya" sözünün yerinə
+      levels: [{ id: 'basic', name: 'Başlanğıc | Beginner | Начальный', native: '초급' }, { id: 'middle', name: 'Orta | Intermediate | Средний', native: '중급' }, { id: 'high', name: 'Yüksək | Advanced | Высокий', native: '고급' }] },
+    { id: 'fr', icon: '🥐', name: { az: 'Fransız dili', en: 'French', ru: 'Французский язык' }, native: 'Français', tts: 'fr-FR', hello: 'Bonjour !', welcome: 'De rien !',
+      say: { az: 'fransız', en: 'French', ru: 'французск' },   // yazılarda "koreya" sözünün yerinə
       labels: { lessons: 'Leçons', topics: 'Thèmes', dict: 'Vocabulaire', test: 'Examen', stories: 'Histoires' },
-      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner' }, { id: 'a2', name: 'A2 · Əsas | A2 · Elementary' }, { id: 'b1', name: 'B1 · Orta | B1 · Intermediate' }, { id: 'b2', name: 'B2 · Yüksək | B2 · Upper intermediate' }] },
-    { id: 'ja', icon: '🍣', name: { az: 'Yapon dili', en: 'Japanese' }, native: '日本語', tts: 'ja-JP', hello: 'こんにちは', welcome: 'どういたしまして',
-      say: { az: 'yapon', en: 'Japanese' },
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' }, { id: 'a2', name: 'A2 · Əsas | A2 · Elementary | A2 · Базовый' }, { id: 'b1', name: 'B1 · Orta | B1 · Intermediate | B1 · Средний' }, { id: 'b2', name: 'B2 · Yüksək | B2 · Upper intermediate | B2 · Выше среднего' }] },
+    { id: 'ja', icon: '🍣', name: { az: 'Yapon dili', en: 'Japanese', ru: 'Японский язык' }, native: '日本語', tts: 'ja-JP', hello: 'こんにちは', welcome: 'どういたしまして',
+      say: { az: 'yapon', en: 'Japanese', ru: 'японск' },
       labels: { lessons: '授業', topics: 'テーマ', dict: '単語帳', test: 'テスト', stories: '物語' },
-      levels: [{ id: 'a1', name: 'A1 · Başlanğıc (N5) | A1 · Beginner (N5)' }, { id: 'a2', name: 'A2 · Əsas (N4) | A2 · Elementary (N4)' }, { id: 'b1', name: 'B1 · Orta (N3) | B1 · Intermediate (N3)' }, { id: 'b2', name: 'B2 · Yüksək (N2) | B2 · Upper intermediate (N2)' }] }
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc (N5) | A1 · Beginner (N5) | A1 · Начальный (N5)' }, { id: 'a2', name: 'A2 · Əsas (N4) | A2 · Elementary (N4) | A2 · Базовый (N4)' }, { id: 'b1', name: 'B1 · Orta (N3) | B1 · Intermediate (N3) | B1 · Средний (N3)' }, { id: 'b2', name: 'B2 · Yüksək (N2) | B2 · Upper intermediate (N2) | B2 · Выше среднего (N2)' }] }
   ],
 
   /* Hansı giriş düymələri görünsün. Facebook və GitHub əvvəlcə Firebase-də açılmalıdır (OXU-MENI.md, 3-cü addım). */
