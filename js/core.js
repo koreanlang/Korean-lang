@@ -40,7 +40,9 @@
   if (!D.settings.latin2) { D.settings.latin2 = 1; if (D.settings.lang === 'az') D.settings.latin = 'az'; }
   D.t = (s, v) => {
     let r = (D.i18n[D.settings.lang] || {})[s] || s; const c = D.course().say;
-    if (c) r = D.settings.lang === 'az' ? r.replace(/koreya/g, c.az).replace(/Koreya/g, c.az[0].toUpperCase() + c.az.slice(1)) : r.replace(/Korean/g, c[D.settings.lang] || c.en);
+    if (c) r = D.settings.lang === 'az' ? r.replace(/koreya/g, c.az).replace(/Koreya/g, c.az[0].toUpperCase() + c.az.slice(1)) : D.settings.lang === 'ru' && c.ru ? r.replace(/корейск/g, c.ru).replace(/Корейск/g, c.ru[0].toUpperCase() + c.ru.slice(1)) : r.replace(/Korean/g, c[D.settings.lang] || c.en);
+    // Rus dilində söz rəqəmə görə dəyişir: {n:слово|слова|слов}
+    if (v) r = r.replace(/\{(\w+):([^|}]*)\|([^|}]*)\|([^}]*)\}/g, (m, k, one, few, many) => { const n = Math.abs(parseInt(v[k], 10)) || 0, a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; });
     if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]);
     return r;
   };

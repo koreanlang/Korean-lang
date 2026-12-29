@@ -1,13 +1,13 @@
 /* Offline: bütün sayt ilk açılışda yaddaşa yazılır.
    Yeni versiya yükləyəndə VERSION-u dəyişin (məs. 2 → 3). */
-const VERSION = 31, CACHE = 'dilcate-app-' + VERSION;
+const VERSION = 32, CACHE = 'dilcate-app-' + VERSION;
 self.window = self; let langs = ['en'];
 try { importScripts('config.js'); langs = self.DILCATE_CONFIG.languages.slice(1).map(l => l.id); } catch (e) {}
 try { importScripts('lessons/index.js'); } catch (e) {}
-const CORE = ['./', 'index.html', 'pms.html', 'admin.html', 'tms.html', 'gizlilik.html', 'config.js', 'manifest.json', 'css/style.css', 'content/stories.js', 'content/letters.js', 'content/topics.js', 'content/fransiz.js', 'content/yapon.js', 'content/yapon-xett.js', 'lessons/index.js', 'vendor/firebase.js',
-  ...['core', 'logo', 'backdrop', 'hangul', 'french', 'japanese', 'audio', 'content', 'quiz', 'pages', 'adim', 'avatar', 'tutor', 'cloud', 'social', 'call', 'support', 'panel', 'school', 'qapi', 'main'].map(f => `js/${f}.js`),
+const CORE = ['./', 'index.html', 'pms.html', 'admin.html', 'tms.html', 'gizlilik.html', 'config.js', 'manifest.json', 'css/style.css', 'content/stories.js', 'content/letters.js', 'content/topics.js', 'content/fransiz.js', 'content/yapon.js', 'content/rus.js', 'content/yapon-xett.js', 'lessons/index.js', 'vendor/firebase.js',
+  ...['core', 'logo', 'backdrop', 'hangul', 'french', 'japanese', 'russian', 'audio', 'content', 'quiz', 'pages', 'adim', 'avatar', 'tutor', 'cloud', 'social', 'call', 'support', 'panel', 'school', 'qapi', 'main'].map(f => `js/${f}.js`),
   ...langs.map(l => `i18n/${l}.js`), ...(self.DILCATE_LESSON_FILES || []).map(f => `lessons/${f}.js`),
-  'fonts/quicksand-latin.woff2', 'fonts/quicksand-ext.woff2', 'fonts/gowun-dodum.woff2', 'fonts/inspiration.woff2', 'img/logo-day.png', 'img/logo-night.png', 'img/icon-192.png', 'img/icon-512.png'];
+  'fonts/quicksand-latin.woff2', 'fonts/quicksand-ext.woff2', 'fonts/montserrat-cyrillic.woff', 'fonts/gowun-dodum.woff2', 'fonts/inspiration.woff2', 'img/logo-day.png', 'img/logo-night.png', 'img/icon-192.png', 'img/icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => console.warn('yaddaşa yazılmadı:', u)))))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('dilcate') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

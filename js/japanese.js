@@ -82,7 +82,7 @@
   H.isJamo = c => jamo(c) || (on() && J.isLetter(c));
   H.letter = c => jamo(c) ? letter(c) : { ja: true, vowel: false, name: J.isKana(c) ? (J.hira(c) === c ? J.kata(c) : J.hira(c)) : '', say: J.isKana(c) ? c : ((J.info[c] || {}).r || c).split('・')[0] };
   H.letterLatin = c => jamo(c) ? llat(c) : J.isKana(c) ? J.latin(c) || c : ((J.info[c] || {}).r || c).split('・').map(x => J.latin(x)).join(', ');
-  J.about = c => J.isKana(c) ? D.tr(J.hira(c) === c ? ['Hiraqana. Katakanası: ' + J.kata(c), 'Hiragana. In katakana: ' + J.kata(c)] : ['Katakana. Hiraqanası: ' + J.hira(c), 'Katakana. In hiragana: ' + J.hira(c)]) + (J.info[c] ? ' · ' + D.tr(J.info[c].tr) : '') : `${((J.info[c] || {}).r || '').split('・').join('、')} — ${D.tr((J.info[c] || {}).tr || [])}`;
+  J.about = c => J.isKana(c) ? D.tr(J.hira(c) === c ? ['Hiraqana. Katakanası: ' + J.kata(c), 'Hiragana. In katakana: ' + J.kata(c), 'Хирагана. На катакане: ' + J.kata(c)] : ['Katakana. Hiraqanası: ' + J.hira(c), 'Katakana. In hiragana: ' + J.hira(c), 'Катакана. На хирагане: ' + J.hira(c)]) + (J.info[c] ? ' · ' + D.tr(J.info[c].tr) : '') : `${((J.info[c] || {}).r || '').split('・').join('、')} — ${D.tr((J.info[c] || {}).tr || [])}`;
   J.inWord = (c, w) => w.w.includes(c) || (J.isKana(c) && J.hira(c) === c && w.w.length < 7 && J.kana(w.w).includes(c));
   H.strokes = c => J.xett[c] ? J.xett[c].split(' ').map(s => { const p = []; for (let i = 0; i < s.length; i += 4) p.push([+s.substr(i, 2), +s.substr(i + 2, 2)]); return p; }) : strokes(c);
 
@@ -104,9 +104,9 @@
     return o;
   };
   // Rəqəm + ölçü: 三百円 → 300 yen, 七時半 → 7:30
-  const UN = { 円: ['yen', 'yen'], 時: ['saat', "o'clock"], 分: ['dəqiqə', 'minutes'], 年: ['il', 'year(s)'], 月: ['-ci ay', '-th month'], 日: ['ayın günü; gün', 'day'], 世紀: ['-ci əsr', '-th century'], 割: ['0 faiz', '0 percent'], 人: ['nəfər', 'people'], 回: ['dəfə', 'times'], 歳: ['yaş', 'years old'], 階: ['-ci mərtəbə', '-th floor'], 週間: ['həftə', 'week(s)'], つ: ['dənə', 'thing(s)'], '': ['', ''] };
+  const UN = { 円: ['yen', 'yen', 'иен'], 時: ['saat', "o'clock", 'ч.'], 分: ['dəqiqə', 'minutes', 'мин.'], 年: ['il', 'year(s)', 'год (лет)'], 月: ['-ci ay', '-th month', '-й месяц'], 日: ['ayın günü; gün', 'day', 'число; день'], 世紀: ['-ci əsr', '-th century', '-й век'], 割: ['0 faiz', '0 percent', '0 процентов'], 人: ['nəfər', 'people', 'чел.'], 回: ['dəfə', 'times', 'раз(а)'], 歳: ['yaş', 'years old', 'лет (возраст)'], 階: ['-ci mərtəbə', '-th floor', '-й этаж'], 週間: ['həftə', 'week(s)', 'нед.'], つ: ['dənə', 'thing(s)', 'шт.'], '': ['', '', ''] };
   const kn = s => { if (/^\d+$/.test(s)) return +s; let n = 0, m = 0, c = 0; for (const x of s) { const d = '一二三四五六七八九'.indexOf(x) + 1, u = { 十: 10, 百: 100, 千: 1000 }[x]; if (d) c = d; else if (u) { m += (c || 1) * u; c = 0; } else { n += (m + c || 1) * 1e4; m = c = 0; } } return n + m + c; };
-  const number = c => { const m = c.match(/^約?([一二三四五六七八九十百千万]+|\d+)(円|時半|時間|時|分|年|月|日|世紀|割|人|回|歳|階|週間|つ|)/); if (!m || !m[0]) return null; const n = kn(m[1]); if (m[2] === '時半') return { w: m[0], tr: [`saat ${n}:30`, `half past ${n}`] }; if (m[2] === '時間') return { w: m[0], tr: [`${n} saat (müddət)`, `${n} hour(s)`] }; if (m[2] === '時') return { w: m[0], tr: [`saat ${n}`, `${n} o'clock`] }; const j = u => /^[-0]/.test(u) ? n + u : `${n} ${u}`.trim(); return { w: m[0], tr: UN[m[2]].map(j) }; };
+  const number = c => { const m = c.match(/^約?([一二三四五六七八九十百千万]+|\d+)(円|時半|時間|時|分|年|月|日|世紀|割|人|回|歳|階|週間|つ|)/); if (!m || !m[0]) return null; const n = kn(m[1]); if (m[2] === '時半') return { w: m[0], tr: [`saat ${n}:30`, `half past ${n}`, `${n}:30`] }; if (m[2] === '時間') return { w: m[0], tr: [`${n} saat (müddət)`, `${n} hour(s)`, `${n} ч. (длительность)`] }; if (m[2] === '時') return { w: m[0], tr: [`saat ${n}`, `${n} o'clock`, `${n} ч.`] }; const j = u => /^[-0]/.test(u) ? n + u : `${n} ${u}`.trim(); return { w: m[0], tr: UN[m[2]].map(j) }; };
   let sk = '', sm = null;
   J.lookup = (text, hit, keys) => {
     const c = String(text).replace(PUN, ''); if (!c) return null; const d = hit(c); if (d) return d;

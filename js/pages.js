@@ -12,7 +12,7 @@
   // ================= SOL SÜTUN =================
   // items: { head } və ya { id, label, right, on, ok }
   D.side = (title, act, items, foot, extra) => `<div class="sidecol"><nav class="side" aria-label="${esc(title)}"><h2 class="side-t">${title}</h2><div class="side-list">${items.map(i => i.head ? `<h3>${esc(i.head)}</h3>` : `<button data-act="${act}" data-id="${esc(i.id)}" ${i.on ? 'aria-current="true"' : ''}><span>${esc(i.label)}</span>${i.right ? `<small>${esc(i.right)}</small>` : ''}${i.ok ? '<small>✅</small>' : ''}</button>`).join('')}</div>${foot || ''}</nav>${extra || ''}</div>`;
-  const seeSide = () => { const l = D.$('.side-list'), b = l && l.querySelector('[aria-current]'); if (b) { l.scrollTop = b.offsetTop - l.clientHeight / 2 + 30; l.scrollLeft = b.offsetLeft - l.clientWidth / 2 + b.offsetWidth / 2; } };
+  const seeSide = () => { D.$$('.coursebar [aria-pressed=true]').forEach(b => { const p = b.parentElement; p.scrollLeft = b.offsetLeft - p.offsetLeft - p.clientWidth / 2 + b.offsetWidth / 2; }); const l = D.$('.side-list'), b = l && l.querySelector('[aria-current]'); if (b) { l.scrollTop = b.offsetTop - l.clientHeight / 2 + 30; l.scrollLeft = b.offsetLeft - l.clientWidth / 2 + b.offsetWidth / 2; } };
   D.weak = () => Object.keys(D.p.weak || {}).filter(c => D.p.weak[c]);
 
   // ================= RƏF =================
@@ -188,7 +188,7 @@
 
   // ================= LÜĞƏT =================
   let wmode = 'cards', wf = 'all', wt = '', wq = '', ci = 0;
-  const topicOf = (() => { let m; return w => { if (w.mine) return t('Öz sözlərim'); if (D.settings.course !== 'ko') { const l = D.lesson(w.lesson); return l ? (D.settings.course === 'ja' ? l.level.toUpperCase() + ' · ' : '') + D.tr(l.title) : D.tr(['Gündəlik', 'Daily']); } if (!m) { m = {}; for (const k in D.topics) D.topics[k].split(',').forEach(x => { m[x.trim()] = k; }); } if (m[w.w]) return D.tr(m[w.w].split('|').map(x => x.trim())); const l = w.lesson && D.lesson(w.lesson); return l && l.remote && !D.fileLessons[l.id] ? D.tr(l.title) : D.tr(['Gündəlik', 'Daily']); }; })();
+  const topicOf = (() => { let m; return w => { if (w.mine) return t('Öz sözlərim'); if (D.settings.course !== 'ko') { const l = D.lesson(w.lesson); return l ? (D.settings.course === 'ja' ? l.level.toUpperCase() + ' · ' : '') + D.tr(l.title) : D.tr(['Gündəlik', 'Daily', 'Повседневное']); } if (!m) { m = {}; for (const k in D.topics) D.topics[k].split(',').forEach(x => { m[x.trim()] = k; }); } if (m[w.w]) return D.tr(m[w.w].split('|').map(x => x.trim())); const l = w.lesson && D.lesson(w.lesson); return l && l.remote && !D.fileLessons[l.id] ? D.tr(l.title) : D.tr(['Gündəlik', 'Daily', 'Повседневное']); }; })();
   const filtered = () => { const q = wq.toLowerCase().trim(), due = new Set(D.srs.due()); return D.words().filter(w => (!wt || topicOf(w) === wt) && (wf === 'all' || (wf === 'due' && due.has(w.w)) || (wf === 'known' && D.srs.level(w.w) >= 4)) && (!q || w.w.includes(q) || w.tr.some(x => x && x.toLowerCase().includes(q)) || D.latin(w).includes(q))); };
   D.views.words = (main, tab) => {
     if (tab === 'review') { history.replaceState(null, '', '#/words'); wf = 'due'; wt = ''; }
@@ -248,7 +248,7 @@
   let fx = {}; const foreign = (word, gloss) => { // koreya dilindən başqa dillər: artiklsiz də tapılır
     const c = D.settings.course, m = new Map(), put = w => { const k = w.w.toLowerCase().replace(/’/g, "'").replace(/[\s\u00a0]*[.,!?…]+$/, ''); [k, k.replace(/^(un|une|des|le|la|les|du|de la)\s+|^(l'|de l')/, '')].forEach(x => { if (x && !m.has(x)) m.set(x, w); }); };
     Object.values(gloss || {}).forEach(put); D.words().forEach(put); (fx[c] = fx[c] || ((D.extra || {})[c] || '').split('\n').map(x => x.trim()).filter(Boolean).map(D.parseWord)).forEach(put);
-    const r = c === 'ja' ? D.ja.lookup(word, k => m.get(k), [...m.keys()]) : D.french.lookup(word, k => m.get(k)); return r ? { ...r } : null;
+    const r = c === 'ja' ? D.ja.lookup(word, k => m.get(k), [...m.keys()])  : (D.finders || {})[c] ? D.finders[c](word, k => m.get(k), [...m.keys()]) : D.french.lookup(word, k => m.get(k)); return r ? { ...r } : null;
   };
   D.lookup = (word, gloss) => {
     if (D.settings.course !== 'ko') return foreign(word, gloss);
@@ -261,7 +261,7 @@
     for (const f of ['하다', ...H.forms('하다')]) if (c.endsWith(f) && c.length > f.length + 1 && hit(c.slice(0, -f.length))) return { ...hit(c.slice(0, -f.length)), tail: '하다' };
     // Tarix və dəqiqə: 십오일 → 15-i, 시월 → 10-cu ay
     const d = c.match(/^([일이삼사오육유시칠팔구십]+)(일|월|분)(?:에는|에|이에요|은|이)?$/);
-    if (d) for (let n = 1; n < 60; n++) if ((d[2] === '월' && { 6: '유', 10: '시' }[n] || H.sino(n)) === d[1] && (d[2] !== '월' || n < 13) && (d[2] !== '일' || n < 32)) return { w: d[1] + d[2], tr: { 일: [`ayın günü (${n})`, `day ${n} of the month`], 월: [`ay (${n})`, `month ${n} of the year`], 분: [`${n} dəqiqə`, `${n} minutes`] }[d[2]] };
+    if (d) for (let n = 1; n < 60; n++) if ((d[2] === '월' && { 6: '유', 10: '시' }[n] || H.sino(n)) === d[1] && (d[2] !== '월' || n < 13) && (d[2] !== '일' || n < 32)) return { w: d[1] + d[2], tr: { 일: [`ayın günü (${n})`, `day ${n} of the month`, `${n}-е число`], 월: [`ay (${n})`, `month ${n} of the year`, `${n}-й месяц`], 분: [`${n} dəqiqə`, `${n} minutes`, `${n} мин.`] }[d[2]] };
     return null;
   };
   D.acts.story = b => D.go('stories/' + encodeURIComponent(b.dataset.id));
@@ -281,13 +281,13 @@
 /* ===== Hekayə və dərsdəki sözləri lüğətə əlavə etmək ===== */
 (function () {
   'use strict';
-  const D = window.D, esc = D.esc, L = (az, en) => D.tr([az, en]), has = w => D.p.myWords.some(x => x.w === w);
+  const D = window.D, esc = D.esc, L = (az, en, ru) => D.tr([az, en, ru]), has = w => D.p.myWords.some(x => x.w === w);
   document.head.insertAdjacentHTML('beforeend', `<style>.tip{pointer-events:auto}.tip .btn{margin-top:7px}.tapw{border:0;background:none;padding:1px 2px;border-radius:6px;font:inherit;color:inherit;border-bottom:1.5px dashed var(--accent)}.tapw:hover,.tapw.on{background:var(--hover)}.turn .say .ko{display:inline}.turn .say .tr{display:block}.turn .say .iconbtn{margin-left:6px;vertical-align:middle}.wordcell .addw{left:7px;right:auto}</style>`);
   // Lüğət: əlavə olunan dərs sözləri də "Öz sözlərim"də görünür
   const words = D.words, del = D.acts.delWord;
   D.words = () => words().map(w => has(w.w) ? { ...w, mine: true } : w);
   D.acts.delWord = b => { const s = D.p.srs[b.dataset.w]; del(b); if (s && words().some(x => x.w === b.dataset.w)) { D.p.srs[b.dataset.w] = s; D.saveProgress(); } };
-  const save = w => { if (has(w.w)) return; D.p.myWords.unshift({ w: w.w, tr: w.tr.slice(), ...(w.lat ? { lat: w.lat } : {}), c: D.settings.course }); if (!D.p.srs[w.w]) { D.srs.add(w.w); D.p.srs[w.w].due = D.day(); } D.saveProgress(); D.renderChrome(); D.toast('📚 ' + w.w + ' — ' + L('lüğətə əlavə edildi', 'added to your dictionary')); };
+  const save = w => { if (has(w.w)) return; D.p.myWords.unshift({ w: w.w, tr: w.tr.slice(), ...(w.lat ? { lat: w.lat } : {}), c: D.settings.course }); if (!D.p.srs[w.w]) { D.srs.add(w.w); D.p.srs[w.w].due = D.day(); } D.saveProgress(); D.renderChrome(); D.toast('📚 ' + w.w + ' — ' + L('lüğətə əlavə edildi', 'added to your dictionary', 'добавлено в словарь')); };
   // Sözə toxunanda açılan pəncərə
   let tip = null, y = 0;
   const hide = () => { if (tip) tip.remove(); tip = null; D.$$('[data-word].on').forEach(b => b.classList.remove('on')); };
@@ -296,9 +296,9 @@
     const c = b.dataset.word.replace(/[.,!?:;«»"“”()。、！？「」『』（）]/g, '').trim(); if (!c) return;
     const [v, id] = D.route(), s = v === 'stories' && (D.stories().find(x => x.id === id) || D.stories()[0]), r = D.lookup(c, s && D.parseStory(s).gloss);
     b.classList.add('on'); D.audio.say(D.settings.course === 'ja' && r && !D.audio.packed(c, 'ja') && D.audio.packed(r.w, 'ja') ? r.w : c); y = scrollY; tip = document.createElement('div'); tip.className = 'tip';
-    tip.innerHTML = `<b class="ko">${esc(r ? r.w + (r.tail ? ' + ' + r.tail : '') : c)}</b> ${esc(D.readOf(c))}<br>${r ? esc(D.tr(r.tr)) : L('Lüğətdə yoxdur', 'Not in the dictionary')}<br><button class="btn soft sm"></button>`;
-    const k = D.$('button', tip), ok = () => { k.disabled = true; k.textContent = '✅ ' + L('Lüğətinizdədir', 'In your dictionary'); };
-    k.textContent = '➕ ' + (r ? L('Lüğətə əlavə et', 'Add to my dictionary') : L('Mənasını özüm yazım', 'Write the meaning myself')); if (r && has(r.w)) ok();
+    tip.innerHTML = `<b class="ko">${esc(r ? r.w + (r.tail ? ' + ' + r.tail : '') : c)}</b> ${esc(D.readOf(c))}<br>${r ? esc(D.tr(r.tr)) : L('Lüğətdə yoxdur', 'Not in the dictionary', 'Нет в словаре')}<br><button class="btn soft sm"></button>`;
+    const k = D.$('button', tip), ok = () => { k.disabled = true; k.textContent = '✅ ' + L('Lüğətinizdədir', 'In your dictionary', 'Уже в вашем словаре'); };
+    k.textContent = '➕ ' + (r ? L('Lüğətə əlavə et', 'Add to my dictionary', 'Добавить в словарь') : L('Mənasını özüm yazım', 'Write the meaning myself', 'Написать значение самостоятельно')); if (r && has(r.w)) ok();
     k.onclick = () => { if (r) { save(r); ok(); return; } hide(); D.acts.addWord(); const f = D.$('#modal form'); f.w.value = c; f.m.focus(); };
     document.body.appendChild(tip); const q = b.getBoundingClientRect(), w = tip.offsetWidth / 2 + 8, up = q.top - tip.offsetHeight - 6;
     tip.style.left = Math.min(innerWidth - w, Math.max(w, q.left + q.width / 2)) + 'px'; tip.style.top = (up > 6 ? q.top - 6 : q.bottom + tip.offsetHeight + 6) + 'px';
@@ -313,7 +313,7 @@
   const dress = () => {
     D.$$('#main .turn button.say').forEach(b => { const d = document.createElement('div'); d.className = 'say'; d.innerHTML = b.innerHTML; D.$('.ko', d).insertAdjacentHTML('afterend', D.sayBtn(b.dataset.text, { sm: 1 })); b.replaceWith(d); });
     D.$$('#main .turn .say .ko:not(.taps), #main .ex .grow > .ko:not(.taps)').forEach(k => { k.classList.add('taps'); k.innerHTML = D.toks(k.textContent).filter(Boolean).map(x => `<button class="tapw" data-word="${esc(x)}">${esc(x)}</button>`).join(' '); });
-    D.$$('#main .words .wordcell:not(.dressed)').forEach(c => { c.classList.add('dressed'); const w = D.$('.flip', c).dataset.say; c.insertAdjacentHTML('afterbegin', `<button class="iconbtn sm addw" data-w="${esc(w)}" aria-label="${L('Lüğətə əlavə et', 'Add to my dictionary')}: ${esc(w)}">${has(w) ? '✅' : '➕'}</button>`); });
+    D.$$('#main .words .wordcell:not(.dressed)').forEach(c => { c.classList.add('dressed'); const w = D.$('.flip', c).dataset.say; c.insertAdjacentHTML('afterbegin', `<button class="iconbtn sm addw" data-w="${esc(w)}" aria-label="${L('Lüğətə əlavə et', 'Add to my dictionary', 'Добавить в словарь')}: ${esc(w)}">${has(w) ? '✅' : '➕'}</button>`); });
     if (tip && !D.$('[data-word].on')) hide();
   };
   new MutationObserver(dress).observe(D.$('#main') || document.body, { childList: true, subtree: true });

@@ -88,5 +88,15 @@ window.DILCATE_LESSON_FILES = [
   'ja-b2-6-bunka',
   'ja-b2-7-kyouiku',
   'ja-b2-8-iryou',
-  'ja-b2-9-shizen'
+  'ja-b2-9-shizen',
+  'ru-01-elifba-1',
+  'ru-02-elifba-2',
+  'ru-03-tanisliq',
+  'ru-04-haradan',
+  'ru-05-aile',
+  'ru-06-kafe',
+  'ru-07-gun',
+  'ru-08-seher',
+  'ru-09-sevimli',
+  'ru-10-dunen'
 ];
