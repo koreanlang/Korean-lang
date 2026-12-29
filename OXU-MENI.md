@@ -70,6 +70,7 @@ Hazırda müəllim qız dərslərdən cavab verir: pulsuz və offline. Sərbəst
 - **Yeni sayt dili** (məs. türk): `i18n/en.js` faylını `tr.js` adı ilə kopyalayıb tərcümə edin, `config.js` → `languages` siyahısının sonuna əlavə edin.
 - **Öyrədilən dil** və **səviyyələr**: `config.js` → `courses`. Dərs faylında `course: 'fr'` və `level: 'a2'` yazın; yazılmasa, dərs koreya dilinin birinci səviyyəsinə düşür. Fransızca oxunuş: `js/french.js`, əlavə sözlər: `content/fransiz.js`.
 - **Yapon dili:** səviyyələr `a1`–`b2`. Cümlədə sözlərin arasına boşluq qoyun: `私は 学生です。` Kancili yeni sözün oxunuşunu kvadrat mötərizədə yazın: `学生 [がくせい] | tələbə | student`. Mətnə toxunanda çıxan əlavə sözlər və kancilərin oxunuşu: `content/yapon.js`. Xətt ardıcıllığı (`content/yapon-xett.js`) KanjiVG layihəsindəndir (© Ulrich Apel, CC BY-SA 3.0).
+- **İspan və alman dilləri:** hazırda A1 səviyyəsi var. Oxunuş qaydaları və xüsusi hərflər: `js/latin.js`. Mətnlərdə toxunanda çıxan əlavə sözlər, qaydasız formalar və oxunuşlar: `content/ispan.js`, `content/alman.js`.
 - **Rus dili:** hazırda A1 səviyyəsi var. Oxunuş qaydaları və klaviatura: `js/russian.js`. Yeni dərsin sözlərinin vurğusunu (`водА`), qaydasız formalarını və mətnlərdə toxunanda çıxan sözləri `content/rus.js` faylına yazın. Səsini cihazın öz rus səsi oxuyur.
 
 ## 7. Tez-tez lazım olanlar

@@ -246,7 +246,7 @@
   let vk = '', vm; const verbs = ks => { const v = ks.filter(k => k.endsWith('다') && !k.includes(' ')), k = v.join(); if (k !== vk) { vk = k; vm = new Map(); v.forEach(w => H.forms(w).forEach(f => vm.has(f) || vm.set(f, w))); } return vm; };
   let ex; const extra = () => ex = ex || Object.fromEntries((D.extraWords || '').split('\n').map(x => x.trim()).filter(Boolean).map(D.parseWord).map(w => [w.w, w]));
   let fx = {}; const foreign = (word, gloss) => { // koreya dilindən başqa dillər: artiklsiz də tapılır
-    const c = D.settings.course, m = new Map(), put = w => { const k = w.w.toLowerCase().replace(/’/g, "'").replace(/[\s\u00a0]*[.,!?…]+$/, ''); [k, k.replace(/^(un|une|des|le|la|les|du|de la)\s+|^(l'|de l')/, '')].forEach(x => { if (x && !m.has(x)) m.set(x, w); }); };
+    const c = D.settings.course, m = new Map(), put = w => { const k = w.w.toLowerCase().replace(/’/g, "'").replace(/[\s\u00a0]*[.,!?…]+$/, ''); [k, k.replace(/^(un|une|des|le|la|les|du|de la|el|los|las|der|die|das)\s+|^(l'|de l')/, '')].forEach(x => { if (x && !m.has(x)) m.set(x, w); }); };
     Object.values(gloss || {}).forEach(put); D.words().forEach(put); (fx[c] = fx[c] || ((D.extra || {})[c] || '').split('\n').map(x => x.trim()).filter(Boolean).map(D.parseWord)).forEach(put);
     const r = c === 'ja' ? D.ja.lookup(word, k => m.get(k), [...m.keys()])  : (D.finders || {})[c] ? D.finders[c](word, k => m.get(k), [...m.keys()]) : D.french.lookup(word, k => m.get(k)); return r ? { ...r } : null;
   };
