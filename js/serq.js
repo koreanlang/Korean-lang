@@ -33,7 +33,31 @@
     for (const x of ['كم', 'هم', 'ها', 'نا', 'ي', 'ك', 'ه', 'ا']) if (w.endsWith(x) && w.length > x.length + 1) { const b = w.slice(0, -x.length), t = b.endsWith('ت') ? b.slice(0, -1) + 'ة' : '', k = t && W[t] ? t : W[b] && !(x === 'ا' && b.endsWith('ة')) ? b : ''; if (k) return [k, W[k] + (k === t ? 't' : '') + (k !== t && /[āīūaiu]$/.test(W[k]) ? SUF[x].replace(/^u/, '') : SUF[x])].map((z, i) => i ? z.replace(/[aiu]ī$/, 'ī') : z); }
     return null;
   };
-  const one = (c, w) => S.W[c][w] || (c === 'ar' && (S.ar(w) || [])[1]) || (c === 'zh' && w.length > 1 ? cut(c, w).map(x => S.W[c][x] || '').join(' ') : '');
+  // Fars sözü: fel şəxslənir (می‌روم، نرفته‌ام، بخوانند), isim ها، ـم، ـت، ـش، ـمان، ـی، تر alır. Kök lüğətdədirsə, oxunuş özü düzəlir
+  // S.V: feli kök → [oxunuş, məsdər, keçmiş zamandır?]
+  S.V = {};
+  S.verbs = s => s.trim().split('\n').forEach(l => { const [inf, past, pr, now, nr] = l.split(' '); S.V[past] = [pr, inf, 1]; if (now) S.V[now] = [nr, inf, 0]; });
+  const END = { م: 'am', ی: 'i', یم: 'im', ید: 'id', ند: 'and' }, PER = { ام: 'am', ای: 'i', ایم: 'im', اید: 'id', اند: 'and' };
+  const NOM = [['هایمان', 'hâyemân'], ['هایشان', 'hâyeşân'], ['هایم', 'hâyam'], ['های', 'hâ-ye'], ['هایی', 'hâyi'], ['ها', 'hâ'], ['ترین', 'tarin'], ['تر', 'tar'], ['مان', 'emân'], ['تان', 'etân'], ['شان', 'eşân'], ['ام', 'am'], ['ات', 'at'], ['اش', 'aş'], ['ای', 'i'], ['یم', 'yam'], ['یی', 'yi'], ['م', 'am'], ['ت', 'at'], ['ش', 'aş'], ['ی', 'i']];
+  S.fa = w => { // → [kök, oxunuş] və ya null
+    const W = S.W.fa; if (W[w]) return [w, W[w]]; let m, r;
+    if ((m = w.match(/^(ن?)(می)\u200c(.+)$/)) && (r = stem(m[3], 0))) return [r[0], (m[1] ? 'nemi' : 'mi') + r[1]];
+    if ((m = w.match(/^(ن?)(.+)ه(?:\u200c(ام|ای|ایم|اید|اند))?$/)) && S.V[m[2]] && S.V[m[2]][2]) return [S.V[m[2]][1], (m[1] ? 'na' : '') + S.V[m[2]][0] + 'e' + (m[3] ? '-' + PER[m[3]] : '')];
+    if ((r = stem(w, 1))) return r;
+    if ((m = w.match(/^([بن])(.+)$/)) && (r = stem(m[2], m[1] === 'ن' ? 2 : 3))) return [r[0], (m[1] === 'ب' ? 'be' : 'na') + r[1]];
+    for (const [x, y] of NOM) if (w.endsWith(x) && w.length > x.length + 1) { const b = w.slice(0, -x.length).replace(/\u200c$/, ''); if (W[b]) return [b, W[b] + (/[eaiouâ]$/.test(W[b]) && /^e/.test(y) ? y.slice(1) : /[ei]$/.test(W[b]) && /^[ai]/.test(y) ? '-' + y : y)]; }
+    return null;
+  };
+  // q: 0 – می ilə (hər iki kök), 1 – yalnız keçmiş, 2 – ن ilə, 3 – ب ilə (yalnız indiki kök)
+  const stem = (w, q) => {
+    for (const x of ['', 'یم', 'ید', 'ند', 'م', 'ی', 'د']) {
+      if (x && !w.endsWith(x)) continue; const v = S.V[x ? w.slice(0, -x.length) : w]; if (!v) continue;
+      if (v[2] ? q === 3 || x === 'د' : q === 1 || !x && !(q > 1)) continue;
+      return [v[1], v[0] + (x === 'د' ? 'ad' : END[x] || '')];
+    }
+    return null;
+  };
+  const one = (c, w) => S.W[c][w] || (S[c] && (S[c](w) || [])[1]) || (c === 'zh' && w.length > 1 ? cut(c, w).map(x => S.W[c][x] || '').join(' ') : '');
   const read = c => t => {
     const ws = split(t), o = [];
     for (let i = 0; i < ws.length; i++) {
@@ -50,7 +74,7 @@
   };
   const finder = c => (word, hit) => {
     const w = clean(word); if (!w) return null; const d = hit(w) || hit(w + '؟') || hit(w + '？'); if (d) return d;
-    if (c === 'ar') { const r = S.ar(w), k = r && (hit(r[0]) || hit(r[0] + '؟')); if (k) return k; }
+    if (S[c]) { const r = S[c](w), k = r && (hit(r[0]) || hit(r[0] + '؟')); if (k) return k; }
     if (c === 'zh' && w.length > 1) for (const x of cut(c, w)) { const r = hit(x); if (r) return r; }
     return null;
   };
