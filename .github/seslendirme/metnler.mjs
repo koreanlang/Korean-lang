@@ -37,7 +37,7 @@ const ko = s => (ALF[c] || /[a-zà-ÿœ]/i).test(s) && !/[<>{}_+→]/.test(s) &&
 const add = (s, split) => {
   s = String(s || '').trim(); if (!ko(s)) return;
   if (!D.audio.clips[s] && key(s)) put(s);
-  if (split && c !== 'ja') for (const w of s.split(/\s+/)) { const x = w.replace(c === 'ko' ? /[.,!?"“”()‘’'~]/g : /[.,!?:;«»"“”()~¿¡،؛؟。，！？：；、]/g, ''); if (ko(x)) put(x); }
+  if (split && c !== 'ja') for (const w of (c === 'zh' ? s.replace(/[，。！？、：；]/g, ' ') : s).split(/\s+/)) { const x = w.replace(c === 'ko' ? /[.,!?"“”()‘’'~]/g : /[.,!?:;«»"“”()~¿¡،؛؟。，！？：；、]/g, ''); if (ko(x)) put(x); }
 };
 for (const course of D.cfg.courses) { c = D.settings.course = course.id;
 Object.values(D.elifba[c] || {}).forEach(l => add(l.name));

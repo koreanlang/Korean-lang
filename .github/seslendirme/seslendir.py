@@ -88,10 +88,11 @@ def score_zh(f, want):  # eyni səslənən ieroqliflər bir sayılır: pinyin (t
     from pypinyin import lazy_pinyin
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ar', '16000', '-ac', '1', '-'], capture_output=True, check=True).stdout
     z, s = np.zeros(5000, 'f'), chinese()[1].create_stream()
-    s.accept_waveform(16000, np.concatenate([z, np.frombuffer(raw, 'f'), z]))
+    n = 3 if len(re.sub(r'\W', '', want)) < 3 else 1  # tək heca üç dəfə təkrarlananda daha dəqiq tanınır
+    s.accept_waveform(16000, np.concatenate([z] + [np.concatenate([np.frombuffer(raw, 'f'), z])] * n))
     chinese()[1].decode_stream(s)
     py = lambda t: ''.join(lazy_pinyin(re.sub(r'[^\w]', '', t)))
-    return difflib.SequenceMatcher(None, py(s.result.text), py(want)).ratio()
+    return difflib.SequenceMatcher(None, py(s.result.text), py(want) * n).ratio()
 
 
 # Yaponca: Supertonic 3 oxuyur, SenseVoice eşidir, hər iki yazı kanaya çevrilib tutuşdurulur
