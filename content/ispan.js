@@ -1,5 +1,5 @@
 /* İspan dili üçün əlavə məlumat: qaydasız oxunuş, qaydasız formalar və mətnlərdə toxunanda çıxan sözlər (söz | azərbaycanca | ingiliscə) */
-D.latinic.setX('es', `méxico méxiko | y i | hay ay | muy muy | estoy estóy | soy soy | voy boy | hoy oy | tranquilo trankílo | tranquila trankíla`);
+D.latinic.setX('es', `méxico méxiko | y i | hay ay | muy muy | estoy estóy | soy soy | voy boy | hoy oy | tranquilo trankílo | tranquila trankíla | quizás kisás`);
 D.latinic.setForms('es', `
 ser: soy eres es somos sois son
 estar: estoy estás está estamos estáis están
@@ -62,6 +62,90 @@ feliz: felices
 haber: había
 alguna vez: alguna vez
 hace dos días: hace
+vivir: viviré viviría vivienda
+haber: habrá habría habríamos hubiera hubieras
+llover: llueve llueva
+ser: será serán sea seas seamos sean fuera fueras
+tener: tendré tendrían tenga tengas tuviera
+saber: sé sabe
+hacer: harán harás haré harías haga hagas hagan haz hazlo
+poder: podrás podría podía pudiera pueda
+cambiar: cambiará
+trabajar: trabajaremos
+desaparecer: desaparecerán
+estudiar: estudiaré estudiado
+viajar: viajaré viajaremos viajaría
+venir: vengas venido
+dormir: duermas duerme
+estar: estés estabas estaba
+sacar: saque saquen sácala
+alegrarse de: alegro
+limpiar: limpiado
+apagar: apaguen
+fregar: friego
+dejar de: dejé
+dejar: dejarías
+hablar: hábleme hablaría
+llegar: llegué llegues llegue
+empezar: empezado empieza
+decir: dijo dijiste dicho
+preguntar: preguntó pregunté
+pasar: pasó
+llamar: llamaste llamó llamaré llamaremos llamado llámame
+asustarse: asusté
+perder: perdió perdido
+faltar: faltaba
+salir: salido
+contaminar: contaminado
+estar de acuerdo: acuerdo
+la red social: redes sociales
+ir: irían iremos
+ganar: ganaras
+ayudar: ayudaría ayudarme
+comprar: compraría
+elegir: elegiría
+leer: leyera leeré leerla
+arrepentirse de: arrepientes
+discutir: discutí discutieron
+perdonar: perdonado
+equivocarse: equivoqué
+echar de menos: eché
+aprender: aprendido aprendiendo
+subir: subirán subido
+bajar: bajado
+construir: construirán construyen
+publicar: publicada
+anunciar: anunció
+vender: venden
+meter la pata: metí pata
+tomar el pelo: tomaba pelo
+estar harto de: harto
+estar en las nubes: nubes
+dar igual: igual
+quedarse: quedaremos quedé
+poner: puso puse
+encender: encendí
+cantar: cantó
+mentir: mintió
+agradecer: agradezco
+volver: vuelva volvieron
+explicar: explique
+próximo: próxima
+joven: jóvenes
+creer: creen creo crees
+deber: debería deberes
+el próximo año: próximo
+sin embargo: embargo
+a pesar de: pesar
+en resumen: resumen
+por cierto: cierto
+en cuanto: cuanto
+seguro que: seguro
+dentro de: dentro
+tener razón: razón
+preferir: prefieres prefiero
+ofrecer: ofrece ofrecemos
+encontrar: encontrado encontró
 `);
 D.extra = D.extra || {};
 D.extra.es = `
@@ -202,6 +286,142 @@ la cama | yataq | bed
 el abrazo | qucaqlaşma | hug
 había | var idi | there was
 m | M ölçüsü | size M
+saber | bilmək | to know
+venir | gəlmək | to come
+abrir | açmaq | to open
+abierto | açıq, açılmış | open
+próximo | gələn, növbəti | next
+personas | insanlar | people
+la persona | adam, şəxs | person
+creer | inanmaq, düşünmək | to believe, to think
+necesitarán | ehtiyacı olacaq | will need
+necesita | ehtiyacı var | needs
+el conductor | sürücü | driver
+algunas | bəzi | some
+la profesión | peşə | profession
+profesiones | peşələr | professions
+otro | başqa | other, another
+otra | başqa; yenə | another, again
+otras | başqaları | other ones
+cuidamos | qoruyuruq | we look after
+quedarse | qalmaq | to stay
+el sol | günəş | sun
+importante | vacib | important
+el examen | imtahan | exam
+nerviosa | həyəcanlı (qadın) | nervous
+las notas | qiymətlər (dərs) | marks
+maravilloso | gözəl, möcüzəli | wonderful
+cumplan | yerinə yetsin | come true
+la luz | işıq | light
+luces | işıqlar | lights
+perezoso | tənbəl | lazy
+rota | xarab, sınıq | broken
+arreglarla | onu təmir etmək | to fix it
+mismo | elə, özü | same, right (now)
+las normas | qaydalar | rules
+once | on bir | eleven
+algo | nəsə | something
+funciona | işləyir (cihaz) | works
+el dueño | sahib | owner
+los platos | boşqablar | plates, dishes
+los deberes | ev tapşırığı | homework
+aprender | öyrənmək | to learn
+el equipo | komanda | team
+joven | gənc | young
+ofrecer | təklif etmək | to offer
+el tiempo | vaxt; hava | time; weather
+conmigo | mənimlə | with me
+contigo | səninlə | with you
+alguien | kimsə | someone
+la puerta | qapı | door
+el hombre | kişi, insan | man
+la cartera | pulqabı | wallet
+suya | onunku | his, hers
+encontrar | tapmaq | to find
+dio | verdi | gave
+da | verir | gives
+faltar | çatmamaq | to be missing
+gratis | pulsuz | free
+pasar | baş vermək; keçmək | to happen; to pass
+despacio | yavaş | slowly
+entiendas | başa düşəsən | you understand
+sobre | haqqında; üstündə | about; on
+la fábrica | zavod | factory
+demasiado | həddindən artıq | too (much)
+pues | onda, yaxşı | well, then
+pienso | düşünürəm | I think
+pensé | düşündüm | I thought
+falsas | yalan | false
+usamos | istifadə edirik | we use
+el ambiente | mühit | environment
+la bicicleta | velosiped | bicycle
+contaminar | çirkləndirmək | to pollute
+la cosa | şey | thing
+cosas | şeylər | things
+verdaderas | doğru | true
+el lugar | yer | place
+supiera | bilsəydi | knew
+aburriría | darıxardım | would get bored
+el rey | padşah | king
+la realidad | gerçəklik | reality
+las guerras | müharibələr | wars
+parece | görünür | seems
+el autor | müəllif | author
+preocuparte | səni narahat etmək | to worry you
+preocupe | narahat olsun | worry
+verte | səni görmək | to see you
+siento | hiss edirəm; (lo siento) bağışla | I feel; (lo siento) sorry
+haberte | (keçmiş) səni, sənə | to have … you
+primer | birinci | first
+durante | ərzində | during
+tanto | bu qədər | so much
+sabido | bilinmiş | known
+aprobado | keçmiş (imtahandan) | passed
+sigue | davam edir | continues
+preferir | üstün tutmaq | to prefer
+la distancia | məsafə | distance
+distraerse | fikri yayınmaq | to get distracted
+organizo | təşkil edirəm | I organise
+la clase | dərs, sinif | class
+eso | o, bu | that
+combinar | birləşdirmək | to combine
+la cultura | mədəniyyət | culture
+los servicios | xidmətlər | services
+la decisión | qərar | decision
+vender | satmaq | to sell
+el trecho | məsafə, yol | stretch, distance
+la vivienda | mənzil, ev | housing
+ciento | yüz | hundred
+los expertos | mütəxəssislər | experts
+la demanda | tələb | demand
+enero | yanvar | January
+junio | iyun | June
+los vientos | küləklər | winds
+la tierra | yer, torpaq | earth, land
+divorciados | boşanmış | divorced
+acuerda | yadına salır | remembers
+el cine | kino | cinema
+el cantante | müğənni | singer
+reír | gülmək | to laugh
+las palabras | sözlər | words
+ni | nə də, heç | nor, not even
+explicar | izah etmək | to explain
+la gramática | qrammatika | grammar
+Salamanca | Salamanka (şəhər) | Salamanca (city)
+la carta | məktub | letter
+formal | rəsmi | formal
+el currículum | CV, tərcümeyi-hal | CV
+envíe | göndərim | send
+tráigamela | onu mənə gətirin | bring it to me
+dirijo | müraciət edirəm | I address
+interesa | maraqlandırır | interests
+Cervantes | Servantes (yazıçı) | Cervantes (writer)
+les | sizə, onlara | to you, to them
+la atención | diqqət | attention
+Aliyeva | Əliyeva (soyad) | Aliyeva (surname)
+el curso | kurs | course
+llamar | zəng etmək, çağırmaq | to call
+Llámame | mənə zəng et | call me
 `;
 addStories([
   {

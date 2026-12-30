@@ -25,7 +25,7 @@
   // ---------- alman dili ----------
   W.de = w => {
     if (W.X.de[w]) return W.X.de[w]; let s = w, o = '', i = 0; const V = x => !!x && 'aeiouäöüy'.includes(x), end = /[bdg]$/.test(s) && !/ng$/.test(s);
-    const R = [['tsch', 'ç'], ['sch', 'ş'], ['chs', 'ks'], ['ck', 'k'], ['ph', 'f'], ['th', 't'], ['tz', 'ts'], ['qu', 'kv'], ['ss', 's'], ['ß', 's'], ['dt', 't'], ['äu', 'oy'], ['eu', 'oy'], ['ei', 'ay'], ['ai', 'ay'], ['ie', 'i'], ['aa', 'a'], ['ee', 'e'], ['oo', 'o']];
+    const R = [['tion', 'tsyon'], ['tsch', 'ç'], ['sch', 'ş'], ['chs', 'ks'], ['ck', 'k'], ['ph', 'f'], ['th', 't'], ['tz', 'ts'], ['qu', 'kv'], ['ss', 's'], ['ß', 's'], ['dt', 't'], ['äu', 'oy'], ['eu', 'oy'], ['ei', 'ay'], ['ai', 'ay'], ['ie', 'i'], ['aa', 'a'], ['ee', 'e'], ['oo', 'o']];
     while (i < s.length) {
       const c = s[i], n = s[i + 1], p = s[i - 1], rest = s.slice(i);
       if (rest === 'ig') { o += 'ixʹ'; break; } if (rest === 'er' && i && !V(p)) { o += 'a'; break; }
