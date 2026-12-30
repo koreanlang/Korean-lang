@@ -21,7 +21,19 @@
 
   // Çin sözü lüğətdə yoxdursa, onu tanış hissələrə böl: 小猫 → 小 + 猫
   const cut = (c, w) => { const o = []; for (let i = 0; i < w.length;) { let n = Math.min(4, w.length - i); while (n > 1 && !S.W[c][w.substr(i, n)]) n--; o.push(w.substr(i, n)); i += n; } return o; };
-  const one = (c, w) => S.W[c][w] || (c === 'zh' && w.length > 1 ? cut(c, w).map(x => S.W[c][x] || '').join(' ') : '');
+  // Ərəb sözünün yapışan hissələri: و، ف، ب، ك، ل، الـ əvvəldə; ـا، ـي، ـك، ـه، ـها، ـنا، ـكم، ـهم sonda. Lüğətdə yoxdursa, oxunuş kökdən düzəlir
+  const SUN = [['th', 'th'], ['dh', 'dh'], ['ş', 'ş'], ['ṣ', 'ṣ'], ['ḍ', 'ḍ'], ['ṭ', 'ṭ'], ['ẓ', 'ẓ'], ['t', 't'], ['d', 'd'], ['r', 'r'], ['z', 'z'], ['s', 's'], ['l', 'l'], ['n', 'n']];
+  const sun = r => { const h = SUN.find(([a]) => r.startsWith(a)); return h ? h[1] : 'l'; };
+  const SUF = { ي: 'ī', ك: 'uka', ه: 'uhu', ها: 'uhā', نا: 'unā', كم: 'ukum', هم: 'uhum', ا: 'an' };
+  S.ar = w => { // → [kök, oxunuş] və ya null
+    const W = S.W.ar; if (W[w]) return [w, W[w]]; let m;
+    if ((m = w.match(/^([وف])(.{2,})$/))) { const r = S.ar(m[2]); if (r) return [r[0], (m[1] === 'و' ? 'wa' : 'fa') + (/^ال/.test(m[2]) ? r[1].slice(1) : '-' + r[1])]; }
+    if ((m = w.match(/^(ال|بال|كال|لل)(.{2,})$/))) { const r = W[m[2]] ? [m[2], W[m[2]]] : null; if (r) { const v = { ال: 'a', بال: 'bi-', كال: 'ka-', لل: 'li-' }[m[1]]; return [r[0], v + sun(r[1]) + '-' + r[1]]; } }
+    if ((m = w.match(/^([بل])(.{2,})$/)) && W[m[2]]) return [m[2], (m[1] === 'ب' ? 'bi-' : 'li-') + W[m[2]]];
+    for (const x of ['كم', 'هم', 'ها', 'نا', 'ي', 'ك', 'ه', 'ا']) if (w.endsWith(x) && w.length > x.length + 1) { const b = w.slice(0, -x.length), t = b.endsWith('ت') ? b.slice(0, -1) + 'ة' : '', k = t && W[t] ? t : W[b] && !(x === 'ا' && b.endsWith('ة')) ? b : ''; if (k) return [k, W[k] + (k === t ? 't' : '') + (k !== t && /[āīūaiu]$/.test(W[k]) ? SUF[x].replace(/^u/, '') : SUF[x])].map((z, i) => i ? z.replace(/[aiu]ī$/, 'ī') : z); }
+    return null;
+  };
+  const one = (c, w) => S.W[c][w] || (c === 'ar' && (S.ar(w) || [])[1]) || (c === 'zh' && w.length > 1 ? cut(c, w).map(x => S.W[c][x] || '').join(' ') : '');
   const read = c => t => {
     const ws = split(t), o = [];
     for (let i = 0; i < ws.length; i++) {
@@ -38,6 +50,7 @@
   };
   const finder = c => (word, hit) => {
     const w = clean(word); if (!w) return null; const d = hit(w) || hit(w + '؟') || hit(w + '？'); if (d) return d;
+    if (c === 'ar') { const r = S.ar(w), k = r && (hit(r[0]) || hit(r[0] + '؟')); if (k) return k; }
     if (c === 'zh' && w.length > 1) for (const x of cut(c, w)) { const r = hit(x); if (r) return r; }
     return null;
   };
