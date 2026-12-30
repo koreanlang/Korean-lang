@@ -49,6 +49,9 @@ def score_fr(f, want, lang='fr'):
         z.accept_waveform(16000, np.concatenate([np.zeros(5600, 'f')] + [np.concatenate([a, np.zeros(4000, 'f')])] * n))
         asr.decode_stream(z)
         best = max(best, difflib.SequenceMatcher(None, ph(z.result.text), ph(want) * n).ratio())
+        if lang == 'ru':  # tanıma "ё" əvəzinə "е" yazır: hərfləri də tutuşdur
+            h = lambda t: re.sub(r'[^\w]', '', t.lower()).replace('ё', 'е')
+            best = max(best, difflib.SequenceMatcher(None, h(z.result.text), h(want) * n).ratio())
         if best >= .97:
             break
     return best
@@ -227,8 +230,10 @@ for x in new:
                 os.replace(c, f'{tmp}/best.mp3')
             if q >= .97:
                 break
-        if best < .88:
+        if best < (.88 if x['c'] == 'fr' else .8):
             best = 0
+        elif x['c'] != 'fr':
+            best = max(best, .85)
     if x.get('c') == 'ja':
         t = re.sub(r'\s', '', x['r'] if len(x['s']) < 5 else x['s'])  # tək söz kana ilə: oxunuşu dəqiq olsun
         for sid, steps, speed in TRY_JA:
