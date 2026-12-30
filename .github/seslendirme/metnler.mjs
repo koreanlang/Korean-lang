@@ -50,6 +50,7 @@ for (const s of D.stories().map(D.parseStory)) { s.lines.forEach(w => add(w.w, t
 
 const skipFile = '.github/seslendirme/alinmayanlar.json', skip = new Set(fs.existsSync(skipFile) ? JSON.parse(read(skipFile)) : []);
 const missing = [...all].map(([k, v]) => ({ f: name(k), k, ...v })).filter(x => !fs.existsSync(`ses/${x.f}.mp3`) && !skip.has(x.k));
+missing.sort((a, b) => READ.includes(b.c) - READ.includes(a.c)); // tez hazırlananlar əvvəl
 fs.writeFileSync(out, JSON.stringify(missing.slice(0, +process.env.SAY || 400)));
 console.log(`PMS: ${lessons.length} dərs, ${stories.length} hekayə. Cəmi ${all.size} mətn, səsi olmayan: ${missing.length}`);
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `say=${missing.length}\n`);

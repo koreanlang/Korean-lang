@@ -67,6 +67,8 @@ class Voice:
         self.m, self.sr = j['phoneme_id_map'], j['audio']['sample_rate']
 
     def say(self, p, scale=1.15, noise=.5, w=.6):
+        if len(p) < 7:  # tək hecalı söz: bir az uzun deyilsin
+            scale *= 1.35
         ids = [*self.m['^'], *self.m['_']]
         for ch in p:
             if ch in self.m:

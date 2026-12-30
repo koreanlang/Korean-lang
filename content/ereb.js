@@ -312,6 +312,7 @@ window.D.serq.learn('ar', `
 الطب aṭ-ṭibb | tibb | medicine
 الطبيب aṭ-ṭabīb | həkim (həmin) | the doctor
 وأدرس wa-adrus | və oxuyuram | and I study
+أهلا ahlan | xoş gəldin | welcome
 `);
 // iki söz yan-yana = oxunuş
 window.D.serq.pairs('ar', `

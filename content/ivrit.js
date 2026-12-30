@@ -325,6 +325,8 @@ window.D.serq.learn('he', `
 לומדת lomedet | öyrənir (qadın) | studies (female)
 שפות safot | dillər | languages
 הרבה harbe | çox | a lot
+ברוכים bruxim | xeyirli, uğurlu | blessed
+הבאים ha-baim | gələnlər | those who come
 `);
 // iki söz yan-yana = oxunuş
 window.D.serq.pairs('he', `

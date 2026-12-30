@@ -145,8 +145,9 @@ def save(a, sr, f):  # səssiz ucları kəs, səsi bərabərləşdir, mp3 yaz
     e = np.where(np.abs(a) > .006)[0]
     a = a[max(0, e[0] - int(.07 * sr)):e[-1] + int(.16 * sr)].copy()
     a *= min(.95 / np.abs(a).max(), .12 / np.sqrt((a[np.abs(a) > .01] ** 2).mean()))
-    a[:300] *= np.linspace(0, 1, 300)
-    a[-2000:] *= np.linspace(1, 0, 2000)
+    n = min(2000, len(a) // 3)
+    a[:min(300, n)] *= np.linspace(0, 1, min(300, n))
+    a[-n:] *= np.linspace(1, 0, n)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-ar', '24000', '-b:a', '40k',
                     '-write_xing', '0', '-map_metadata', '-1', f], input=a.astype('f').tobytes(), check=True)
 

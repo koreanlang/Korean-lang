@@ -269,6 +269,8 @@ window.D.serq.learn('fa', `
 کی key | nə vaxt | when
 داشته dâşte | (sahib) olmuş | had
 باشم bâşam | olum | (that) I be
+خوش xoş | xoş | good, happy
+آمدید âmadid | gəldiniz | you came
 `);
 // iki söz yan-yana = oxunuş
 window.D.serq.pairs('fa', `
