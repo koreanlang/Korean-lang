@@ -2,6 +2,11 @@
    Yeni dil üçün bu faylı kopyalayın (məs. tr.js), aşağıda 'en' yerinə 'tr' yazın,
    sağ tərəfi tərcümə edin və config.js-də languages siyahısına əlavə edin. */
 D.i18n['en'] = {
+  'Hərflər': 'Letters',
+  'Son hərflər': 'Final letters',
+  'Bütün hərflər': 'All letters',
+  'Bitişənlər': 'Joining letters',
+  'Sonrakına bitişməyənlər': 'Letters that do not join the next one',
   "Hecalar": "Syllables",
   "Əvvəl yazılışa baxın, sonra barmağınızla və ya siçanla özünüz yazın.": "Watch how it is written, then write it yourself with your finger or mouse.",
   "Bunu dərslərdə tapmadım. Mən bunları bacarıram: sözün tərcüməsi (\"alma koreyaca\"), koreyaca sözün mənası, qrammatika mövzusu, \"oyun\" və \"dialoq\".": "I could not find that in the lessons. I can translate a word (\"how do you say apple\"), explain a Korean word or a grammar topic, and play a \"quiz\" or a \"role\" dialogue.",

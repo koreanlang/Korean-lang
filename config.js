@@ -49,19 +49,23 @@ window.DILCATE_CONFIG = {
     { id: 'ar', icon: '🕌', name: { az: 'Ərəb dili', en: 'Arabic', ru: 'Арабский язык' }, native: 'العربية', tts: 'ar-SA', hello: 'مرحبا!', welcome: 'أهلا!',
       say: { az: 'ərəb', en: 'Arabic', ru: 'арабск' },
       labels: { lessons: 'الدروس', topics: 'المواضيع', dict: 'القاموس', test: 'الاختبار', stories: 'القصص' },
-      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' }] },
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' },
+        { id: 'a2', name: 'A2 · Elementar | A2 · Elementary | A2 · Базовый' }] },
     { id: 'fa', icon: '🌹', name: { az: 'Fars dili', en: 'Persian', ru: 'Персидский язык' }, native: 'فارسی', tts: 'fa-IR', hello: 'سلام!', welcome: 'خوش آمدید!',
       say: { az: 'fars', en: 'Persian', ru: 'персидск' },
       labels: { lessons: 'درس‌ها', topics: 'موضوع‌ها', dict: 'واژه‌نامه', test: 'آزمون', stories: 'داستان‌ها' },
-      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' }] },
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' },
+        { id: 'a2', name: 'A2 · Elementar | A2 · Elementary | A2 · Базовый' }] },
     { id: 'he', icon: '🕊️', name: { az: 'İvrit', en: 'Hebrew', ru: 'Иврит' }, native: 'עברית', tts: 'he-IL', hello: 'שלום!', welcome: 'ברוכים הבאים!',
       say: { az: 'ivrit', en: 'Hebrew', ru: 'ивритск' },
       labels: { lessons: 'שיעורים', topics: 'נושאים', dict: 'מילון', test: 'מבחן', stories: 'סיפורים' },
-      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' }] },
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' },
+        { id: 'a2', name: 'A2 · Elementar | A2 · Elementary | A2 · Базовый' }] },
     { id: 'zh', icon: '🐼', name: { az: 'Çin dili', en: 'Chinese', ru: 'Китайский язык' }, native: '中文', tts: 'zh-CN', hello: '你好！', welcome: '欢迎！',
       say: { az: 'çin', en: 'Chinese', ru: 'китайск' },
       labels: { lessons: '课程', topics: '话题', dict: '词典', test: '考试', stories: '故事' },
-      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' }] }
+      levels: [{ id: 'a1', name: 'A1 · Başlanğıc | A1 · Beginner | A1 · Начальный' },
+        { id: 'a2', name: 'A2 · Elementar | A2 · Elementary | A2 · Базовый' }] }
   ],
 
   /* Hansı giriş düymələri görünsün. Facebook və GitHub əvvəlcə Firebase-də açılmalıdır (OXU-MENI.md, 3-cü addım). */

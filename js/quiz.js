@@ -34,7 +34,7 @@
 
   Q.forLesson = L => {
     const pool = [...L.words, ...D.words().filter(w => !L.words.some(x => x.w === w.w))].filter(w => D.tr(w.tr)), near = L.words.length >= 4 ? L.words : pool, items = [];
-    const jam = L.letters.filter(H.isJamo), fill = L.course === 'ja' ? [...'あいうえ'] : [...'ㅏㅓㄱㄴ'];
+    const jam = L.letters.filter(H.isJamo), fill = D.elifba[L.course] ? L.letters : L.course === 'ja' ? [...'あいうえ'] : [...'ㅏㅓㄱㄴ'];
     D.shuffle(jam).slice(0, 7).forEach(c => items.push(Q.letter(c, jam.length > 3 ? jam : [...jam, ...fill])));
     const kinds = ['mean', 'hear', 'pick', 'mean', 'type', 'pick', 'hear'];
     D.shuffle(L.words).slice(0, jam.length ? 5 : 8).forEach((w, i) => items.push(Q.word(w, near, w.w.length > ({ ko: 6, ja: 6 }[D.settings.course] || 16) && kinds[i % 7] === 'type' ? 'pick' : kinds[i % 7])));

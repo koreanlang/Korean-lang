@@ -1,6 +1,11 @@
 /* Rus dili. Sol tərəf azərbaycanca (dəyişməyin), sağ tərəf tərcümə.
    Rəqəmə görə dəyişən söz: {n:слово|слова|слов} — 1 слово, 2 слова, 5 слов. */
 D.i18n['ru'] = {
+  'Hərflər': 'Буквы',
+  'Son hərflər': 'Конечные буквы',
+  'Bütün hərflər': 'Все буквы',
+  'Bitişənlər': 'Соединяются',
+  'Sonrakına bitişməyənlər': 'Не соединяются со следующей',
   "Hecalar": "Слоги",
   "Əvvəl yazılışa baxın, sonra barmağınızla və ya siçanla özünüz yazın.": "Сначала посмотрите, как это пишется, затем напишите сами пальцем или мышкой.",
   "Bunu dərslərdə tapmadım. Mən bunları bacarıram: sözün tərcüməsi (\"alma koreyaca\"), koreyaca sözün mənası, qrammatika mövzusu, \"oyun\" və \"dialoq\".": "Этого в уроках не нашлось. Я могу: перевести слово («как по-корейски яблоко»), объяснить корейское слово или тему по грамматике, а ещё есть «игра» и «диалог».",

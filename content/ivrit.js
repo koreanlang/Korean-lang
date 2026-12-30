@@ -211,6 +211,122 @@ window.D.serq.learn('he', `
 והים ve-ha-yam | dəniz isə | and the sea
 וגבינה u-gvina | və pendir | and cheese
 הולכת holexet | gedir (qadın) | walks (female)
+אתמול etmol
+שבוע şavua | həftə | week
+בשבוע ba-şavua | həftədə | in the week
+שעבר şe-avar | keçən | last
+הלכתי halaxti
+אכלתי axalti
+אכלנו axalnu | yedik | we ate
+שתיתי şatiti
+ושתינו ve-şatinu | və içdik | and we drank
+ראיתי raiti
+ראינו rainu | gördük, baxdıq | we saw
+קניתי kaniti
+קנית kanita | aldın | you bought
+קנתה kanta | aldı (qadın) | she bought
+קראתי karati
+קראנו karanu | oxuduq | we read
+כתבתי katavti
+וכתבתי ve-xatavti | və yazdım | and I wrote
+הייתי hayiti
+היה haya | idi | was
+היו hayu | idilər | were
+עשיתי asiti
+עשית asita | etdin | you did
+נסיעה nesia
+נסענו nasanu | getdik | we travelled
+מתנה matana
+מכתב mixtav
+מוזיאון muzeon
+למוזיאון la-muzeon | muzeyə | to the museum
+מסעדה misada
+במסעדה ba-misada | restoranda | in a restaurant
+הולדת huledet | doğum | birth
+ביום be-yom | günündə | on the day
+אחר axar | sonra | after
+ואחר ve-axar | və sonra | and after
+כך kax | belə | so
+לפני lifney
+סרט seret
+הסרט ha-seret | film (həmin) | the film
+לאמא le-ima | anaya | for mum
+בגדים bgadim
+חולצה xultsa
+החולצה ha-xultsa | köynək (həmin) | the shirt
+מכנסיים mixnasayim
+שמלה simla
+השמלה ha-simla | don (həmin) | the dress
+מהשמלה me-ha-simla | dondan | than the dress
+נעליים naalayim
+הנעליים ha-naalayim | ayaqqabı (həmin) | the shoes
+תיק tik
+התיק ha-tik | çanta (həmin) | the bag
+צבע tseva
+לבן lavan
+הלבנה ha-levana | ağ (qadın cinsi) | white (feminine)
+שחור şaxor
+השחור ha-şaxor | qara (həmin) | the black
+אדום adom
+כחול kaxol
+כחולה kxula | göy (qadın cinsi) | blue (feminine)
+זול zol
+זולה zola | ucuz (qadın cinsi) | cheap (feminine)
+יקר yakar
+יקרות yekarot | bahalı (cəm) | expensive (plural)
+מחיר mexir
+כסף kesef
+כרטיס kartis
+בכרטיס be-xartis | kartla | by card
+יותר yoter
+פחות paxot
+הכי haxi
+אפשר efşar
+למדוד limdod
+לשלם leşalem | ödəmək | to pay
+מהעיר me-ha-ir | şəhərdən | than the city
+מוכר moxer | satıcı | seller
+מאה mea | yüz | hundred
+משהו maşehu | bir şey | something
+אחותי axoti | bacım | my sister
+אבל aval | amma | but
+עכשיו axşav | indi | now
+ראש roş
+הראש ha-roş | baş | the head
+גרון garon
+הגרון ha-garon | boğaz | the throat
+בטן beten
+גב gav
+רגל regel
+עין ayin
+שן şen
+כואב koev
+חולה xole
+עייף ayef
+ועייף ve-ayef | və yorğun | and tired
+חום xom
+תרופה trufa
+צריך tsarix
+צריכה tsrixa | lazımdır (qadın) | need to (female)
+לנוח lanuax
+לישון lişon
+ללמוד lilmod
+לנסוע linsoa
+לעבוד laavod | işləmək | to work
+ולשתות ve-liştot | və içmək | and to drink
+שנה şana | il | year
+בשנה ba-şana | ildə | in the year
+הבאה ha-baa | gələn | coming
+כי ki
+אם im
+ויש ve-yeş | və var | and there is
+הנה hine | budur, buyurun | here is
+לישראל le-Yisrael | İsrailə | to Israel
+לומדת lomedet | öyrənir (qadın) | studies (female)
+שפות safot | dillər | languages
+הרבה harbe | çox | a lot
+ברוכים bruxim | xeyirli, uğurlu | blessed
+הבאים ha-baim | gələnlər | those who come
 `);
 // iki söz yan-yana = oxunuş
 window.D.serq.pairs('he', `

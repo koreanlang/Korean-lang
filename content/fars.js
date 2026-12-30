@@ -185,6 +185,92 @@ window.D.serq.learn('fa', `
 می‌بیند mibinad | görür | he, she sees
 می‌خوابد mixâbad | yatır | he, she sleeps
 هستی hasti | …-san | you are
+دیروز diruz
+دیشب dişab
+هفته hafte | həftə | week
+گذشته gozaşte | keçən | last
+رفتن raftan
+رفتم raftam | getdim | I went
+رفت raft | getdi | he, she went
+رفتیم raftim | getdik | we went
+آمدن âmadan
+دیدن didan
+دیدم didam | gördüm, baxdım | I saw
+ندیدم nadidam | görmədim | I did not see
+خوردن xordan
+خوردیم xordim | yedik | we ate
+خریدن xaridan
+خریدم xaridam | aldım | I bought
+خرید xarid | aldı | he, she bought
+خریدی xaridi | aldın | you bought
+خواندن xândan
+نوشتن neveştan
+نوشتم neveştam | yazdım | I wrote
+گفتن goftan
+گفت goft | dedi | he, she said
+سفر safar
+هدیه hediye
+نامه nâme
+موزه muze
+رستوران resturân
+تولد tavallod
+قبل qabl
+کردی kardi | etdin | you did
+بودم budam | idim | I was
+بودی budi | idin | you were
+بود bud | idi | was
+بودیم budim | idik | we were
+لباس lebâs
+پیراهن pirâhan
+شلوار şalvâr
+کفش kafş
+کیف kif
+ارزان arzân
+گران gerân
+قیمت qeymat
+پول pul
+کارت kârt
+بهتر behtar
+بزرگ‌تر bozorgtar
+کوچک‌تر kuçektar
+ارزان‌تر arzântar
+زیباترین zibâtarin
+جدید cadid
+قدیمی qadimi
+می‌توانم mitavânam
+ببینم bebinam | baxım, görüm | (that) I see
+آن ân | o | that
+بفرمایید befarmâyid | buyurun | here you are
+می‌خرم mixaram | alıram | I buy
+سر sar
+سرم saram
+گلو galu
+دل del
+کمر kamar
+دست dast
+پا pâ
+چشم çeşm
+دندان dandân
+درد dard
+بیمار bimâr
+خسته xaste
+تب tab
+دارو dâru
+باید bâyad
+استراحت esterâhat
+آینده âyande | gələn | next
+اگر agar
+بروم beravam | gedim | (that) I go
+بخوابم bexâbam | yatım | (that) I sleep
+بکنید bekonid | edin | (that) you do
+بکنم bekonam | edim | (that) I do
+بخورید bexorid | yeyin, için | (that) you eat, take
+شده şode | olub | has become
+کی key | nə vaxt | when
+داشته dâşte | (sahib) olmuş | had
+باشم bâşam | olum | (that) I be
+خوش xoş | xoş | good, happy
+آمدید âmadid | gəldiniz | you came
 `);
 // iki söz yan-yana = oxunuş
 window.D.serq.pairs('fa', `
@@ -217,6 +303,15 @@ window.D.serq.pairs('fa', `
 خانه علی=xâne-ye Ali
 گربه کوچک=gorbe kuçek
 حال تو=hâl-e to
+هفته گذشته=hafte-ye gozaşte
+سال آینده=sâl-e âyande
+تولد رضا=tavallod-e Rezâ
+فیلم خوب=film-e xub
+کفش جدید=kafş-e cadid
+کفش سیاه=kafş-e siyâh
+کفش قرمز=kafş-e qermez
+پیراهن سفید=pirâhan-e sefid
+زیباترین شهر=zibâtarin şahr
 `);
 
 addStories([

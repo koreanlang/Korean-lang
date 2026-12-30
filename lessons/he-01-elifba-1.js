@@ -8,6 +8,7 @@ addLesson({
   title: '1. Əlifba: ilk hərflər | 1. Alphabet: first letters',
   native: 'א ב ג',
   goal: 'Sağdan sola oxumaq və ilk ivrit sözlərini tanımaq | Read from right to left and recognise your first Hebrew words',
+  letters: 'א ב ג ד ה ו ח י כ ל מ ם נ ן ש ת',
 
   text: `
 az: İvrit **sağdan sola** yazılır. Cəmi 22 hərf var, hərflər **bitişmir** və böyük-kiçik fərqi yoxdur.

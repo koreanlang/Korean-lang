@@ -160,6 +160,67 @@ window.D.serq.learn('zh', `
 天 tiān | gün | day
 咪咪 Mīmi | Mimi (ad) | Mimi (name)
 都 dōu | hamısı, hamı | all, both
+昨天 zuótiān
+上个星期 shàng ge xīngqī
+去年 qùnián
+了 le
+过 guo
+没 méi
+买 mǎi
+写 xiě
+玩 wán
+旅行 lǚxíng
+已经 yǐjīng
+以前 yǐqián
+然后 ránhòu
+生日 shēngrì
+礼物 lǐwù
+博物馆 bówùguǎn
+饭店 fàndiàn
+飞机 fēijī
+吧 ba | gəl, …-aq | let us
+多 duō | çox | many
+衣服 yīfu
+衬衫 chènshān
+裤子 kùzi
+裙子 qúnzi
+鞋 xié
+件 jiàn
+颜色 yánsè
+白色 báisè
+黑色 hēisè
+红色 hóngsè
+蓝色 lánsè
+贵 guì
+便宜 piányi
+太 tài
+比 bǐ
+最 zuì
+试 shì
+可以 kěyǐ
+漂亮 piàoliang
+二百 èrbǎi | iki yüz | two hundred
+可是 kěshì | amma | but
+头 tóu
+肚子 dùzi
+眼睛 yǎnjing
+手 shǒu
+脚 jiǎo
+牙 yá
+疼 téng
+生病 shēngbìng
+累 lèi
+发烧 fāshāo
+药 yào
+医院 yīyuàn
+休息 xiūxi
+应该 yīnggāi
+打算 dǎsuan
+明年 míngnián
+因为 yīnwèi
+所以 suǒyǐ
+如果 rúguǒ
+下雨 xià yǔ | yağış yağır | it is raining
 `);
 
 addStories([

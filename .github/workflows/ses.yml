@@ -15,9 +15,10 @@ concurrency: ses
 jobs:
   ses:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 180
     env:
       YENI: /tmp/yeni.json
+      SAY: '1300'               # bir dəfəyə ən çox neçə mətn
       MODEL: /home/runner/ses-model
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +31,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /home/runner/ses-model
-          key: ses-model-3
+          key: ses-model-4
       - name: Səs modelini endir
         if: steps.tap.outputs.say != '0' && steps.model.outputs.cache-hit != 'true'
         run: |
@@ -44,12 +45,17 @@ jobs:
           echo "45894326b0394a80b928be7f80dad937e94275acd0ebbd8de356c95f4d539f9d  pk.tar.bz2" | sha256sum -c
           curl -sSfL --retry 3 -o s3.tar.bz2 $U/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2
           echo "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427  s3.tar.bz2" | sha256sum -c
-          for f in st sv pk s3; do tar xjf $f.tar.bz2 -C "$MODEL"; done
+          ses() { curl -sSfL --retry 3 -o $1.tar.bz2 $U/tts-models/$2.tar.bz2; echo "$3  $1.tar.bz2" | sha256sum -c; }
+          ses kk kokoro-multi-lang-v1_1 6875844c082121da6e448dcb1e7f22f579042589e48611907a7d4913e88bed62
+          ses ar vits-piper-ar_JO-kareem-medium 9ebbcea30e0fbd588f7b2cb45ee897d6aeb1bf5791cbc037a7b5a3f641e3dbce
+          ses fa vits-piper-fa_IR-ganji_adabi-medium c2c64b5b6e6f2a68b5e5e566ba7d0c87932b5b110ae98ad8c865774263a1155c
+          ses he vits-piper-pl_PL-gosia-medium 75bd34dcbdc4dd98d763954756b4b34b4208100497c836381542e4d73dcefa9c
+          for f in st sv pk s3 kk ar fa he; do tar xjf $f.tar.bz2 -C "$MODEL"; done
       - name: Səsləndir
         if: steps.tap.outputs.say != '0'
         run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
-          python3 -m venv "$RUNNER_TEMP/v"; "$RUNNER_TEMP/v/bin/pip" install -q sherpa-onnx==2.0.4 numpy espeakng-loader==0.2.4 phonemizer-fork==3.3.2 fugashi unidic-lite
+          python3 -m venv "$RUNNER_TEMP/v"; "$RUNNER_TEMP/v/bin/pip" install -q sherpa-onnx==2.0.4 numpy espeakng-loader==0.2.4 phonemizer-fork==3.3.2 onnxruntime pypinyin fugashi unidic-lite
           "$RUNNER_TEMP/v/bin/python" .github/seslendirme/seslendir.py "$MODEL"
       - name: Sayta yaz
         if: steps.tap.outputs.say != '0'
@@ -62,5 +68,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "Yeni sözlərin səsi"
           git pull -q --rebase -X theirs   # eyni vaxtda sayt dəyişibsə, səslər itməsin
+          node .github/seslendirme/siyahi.mjs; git add ses/siyahi.js; git diff --cached --quiet || git commit -qm "Səs siyahısı"
           git push -q
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Sayt özü yenilənəcək"
