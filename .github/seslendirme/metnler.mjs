@@ -42,7 +42,7 @@ const add = (s, split) => {
 for (const course of D.cfg.courses) { c = D.settings.course = course.id;
 Object.values(D.elifba[c] || {}).forEach(l => add(l.name));
 add(course.hello); add(course.welcome);
-for (const l of D.lessons()) { l.letters.forEach(x => c === 'ja' && !D.ja.isKana(x) || add(x)); l.words.forEach(w => add(w.w)); l.dialogue.forEach(w => add(w.w, true)); l.grammar.forEach(g => g.ex.forEach(w => add(w.w, true)));
+for (const l of D.lessons()) { l.letters.forEach(x => D.elifba[c] || c === 'ja' && !D.ja.isKana(x) || add(x)); l.words.forEach(w => add(w.w)); l.dialogue.forEach(w => add(w.w, true)); l.grammar.forEach(g => g.ex.forEach(w => add(w.w, true)));
   [...l.listen.lines, ...l.read.lines, ...l.write.ex, ...l.speak.flatMap(q => [q, ...q.ex])].forEach(w => add(w.w, true));
   D.lessonTasks(l).forEach(x => { add(x.ear); add(x.w); }); }
 for (const s of D.stories().map(D.parseStory)) { s.lines.forEach(w => add(w.w, true)); Object.keys(s.gloss).forEach(w => add(w)); }

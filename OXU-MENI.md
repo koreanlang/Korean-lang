@@ -71,13 +71,14 @@ Hazırda müəllim qız dərslərdən cavab verir: pulsuz və offline. Sərbəst
 - **Öyrədilən dil** və **səviyyələr**: `config.js` → `courses`. Dərs faylında `course: 'fr'` və `level: 'a2'` yazın; yazılmasa, dərs koreya dilinin birinci səviyyəsinə düşür. Fransızca oxunuş: `js/french.js`, əlavə sözlər: `content/fransiz.js`.
 - **Yapon dili:** səviyyələr `a1`–`b2`. Cümlədə sözlərin arasına boşluq qoyun: `私は 学生です。` Kancili yeni sözün oxunuşunu kvadrat mötərizədə yazın: `学生 [がくせい] | tələbə | student`. Mətnə toxunanda çıxan əlavə sözlər və kancilərin oxunuşu: `content/yapon.js`. Xətt ardıcıllığı (`content/yapon-xett.js`) KanjiVG layihəsindəndir (© Ulrich Apel, CC BY-SA 3.0).
 - **İspan və alman dilləri:** hazırda A1 və A2 səviyyələri var. Oxunuş qaydaları və xüsusi hərflər: `js/latin.js`. Mətnlərdə toxunanda çıxan əlavə sözlər, qaydasız formalar və oxunuşlar: `content/ispan.js`, `content/alman.js`.
-- **Ərəb, fars, ivrit və çin dilləri:** hazırda A1 səviyyəsi var. Bu dillərdə yazıdan oxunuş çıxmır, ona görə dərsdə və hekayədə işlənən **hər söz** lüğətdə olmalıdır: `content/ereb.js`, `content/fars.js`, `content/ivrit.js`, `content/cin.js` (sətir: `söz oxunuş | azərbaycanca | ingiliscə`). Çin cümlələrində sözlərin arasına boşluq qoyun. Kod: `js/serq.js`.
-- **Rus dili:** hazırda A1 və A2 səviyyələri var. Oxunuş qaydaları və klaviatura: `js/russian.js`. Yeni dərsin sözlərinin vurğusunu (`водА`), qaydasız formalarını və mətnlərdə toxunanda çıxan sözləri `content/rus.js` faylına yazın. Səsini cihazın öz rus səsi oxuyur.
+- **Ərəb, fars, ivrit və çin dilləri:** hazırda A1 və A2 səviyyələri var. Bu dillərdə yazıdan oxunuş çıxmır, ona görə dərsdə və hekayədə işlənən **hər söz** lüğətdə olmalıdır: `content/ereb.js`, `content/fars.js`, `content/ivrit.js`, `content/cin.js` (sətir: `söz oxunuş | azərbaycanca | ingiliscə`). Çin cümlələrində sözlərin arasına boşluq qoyun. Kod: `js/serq.js`.
+- **Rus dili:** hazırda A1 və A2 səviyyələri var. Oxunuş qaydaları və klaviatura: `js/russian.js`. Yeni dərsin sözlərinin vurğusunu (`водА`), qaydasız formalarını və mətnlərdə toxunanda çıxan sözləri `content/rus.js` faylına yazın. 
 
 ## 7. Tez-tez lazım olanlar
 - **Rəfdəki kartın emojisi:** dərsdə `icon: '🌸'`, paneldə "Kartın emojisi".
 - **Söz toplamaq:** hekayədə, dialoqda və qrammatika nümunəsində sözə toxunub "Lüğətə əlavə et" basılır. Sözlər Lüğət → "Öz sözlərim" mövzusuna düşür.
-- **Səslər:** `ses/` qovluğu, dərs və hekayələrin hazır səs yazılarıdır. PMS-də dərc etdiyiniz yeni dərs və hekayələri GitHub hər 3 saatdan bir özü səsləndirir (Actions → "Yeni sözləri səsləndir"). O vaxta qədər cihazın öz koreya səsi oxuyur. Səslər Supertonic 2 və 3 modelləri ilə yaradılıb (OpenRAIL-M).
+- **Yazı dəftəri (ərəb, fars, ivrit):** hərflərin xətləri, adları və səsi `js/elifba.js` faylındadır.
+- **Səslər:** `ses/` qovluğu, dərs və hekayələrin hazır səs yazılarıdır. PMS-də dərc etdiyiniz yeni dərs və hekayələri GitHub hər 3 saatdan bir özü səsləndirir (Actions → "Yeni sözləri səsləndir"). O vaxta qədər cihazın öz səsi oxuyur. Səslər: Supertonic 2 və 3 (OpenRAIL-M; koreya, fransız, yapon, rus, ispan, alman), Kokoro (Apache 2.0; çin), Piper (ərəb, fars, ivrit; oxunuş `content/` lüğətlərindən götürülür: `.github/seslendirme/oxunus.py`).
 - **Lüğətin mövzuları:** `content/topics.js`. **Hərflərin izahı:** `content/letters.js`.
 - **Rəng, loqo, ad:** Admin paneli → Dizayn.
 - **Köhnə saytın dərsləri:** Admin paneli → Köhnə sayt → "Axtar və köçür".

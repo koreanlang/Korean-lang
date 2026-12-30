@@ -8,7 +8,7 @@
   // ---------- vurğu: "водА" → вода, 3-cü hərf ----------
   R.stress = {}; R.setStress = s => s.split(/\s+/).filter(Boolean).forEach(w => { const i = [...w].findIndex(c => c !== c.toLowerCase()); R.stress[w.toLowerCase()] = i; });
   // Qaydaya sığmayan sözlər
-  const X = { что: 'şto', чтобы: 'ştóbı', конечно: 'kanéşna', его: 'yivó', него: 'nivó', кого: 'kavó', ничего: 'niçivó', сегодня: 'sivódnya', здравствуйте: 'zdrástvuyte', пожалуйста: 'pajálsta', счёт: 'şşot', сейчас: 'siyçás', алло: 'aló' };
+  const X = { что: 'şto', чтобы: 'ştóbı', чувствовать: 'çústvavatʹ', чувствуете: 'çústvuyiti', конечно: 'kanéşna', его: 'yivó', него: 'nivó', кого: 'kavó', ничего: 'niçivó', сегодня: 'sivódnya', здравствуйте: 'zdrástvuyte', пожалуйста: 'pajálsta', счёт: 'şşot', сейчас: 'siyçás', алло: 'aló' };
   const CLIT = new Set(['не', 'на', 'из', 'по', 'без', 'за', 'до', 'от', 'с', 'в', 'к', 'о', 'об']);
   const C = { б: 'b', в: 'v', г: 'q', д: 'd', ж: 'j', з: 'z', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', п: 'p', р: 'r', с: 's', т: 't', ф: 'f', х: 'x', ц: 'ts', ч: 'ç', ш: 'ş', щ: 'şş' };
   const DEAF = { б: 'p', в: 'f', г: 'k', д: 't', ж: 'ş', з: 's' }, SURD = 'пктсшщчцфх', ACUTE = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', ı: 'ı́' };

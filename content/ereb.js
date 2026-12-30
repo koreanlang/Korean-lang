@@ -205,6 +205,113 @@ window.D.serq.learn('ar', `
 عنده ʿindahu | onda var (kişi) | he has
 والمدينة wal-madīna | şəhər isə | and the city
 نذهب nadhhab | gedirik | we go
+فعلت faʿalta | etdin | you did
+فعل faʿala
+أمس ams
+كتب kataba
+كتبت katabtu | yazdım | I wrote
+كتبنا katabnā | yazdıq | we wrote
+أكتب aktub | yazıram | I write
+ذهب dhahaba
+ذهبت dhahabtu | getdim | I went
+ذهبنا dhahabnā | getdik | we went
+أكل akala
+أكلنا akalnā | yedik | we ate
+وأكلنا wa-akalnā | və yedik | and we ate
+شرب şariba
+شربت şaribtu | içdim | I drank
+قرأ qaraʾa
+قرأت qaraʾtu | oxudum | I read
+سافر sāfara
+سافرنا sāfarnā | səyahət etdik | we travelled
+زار zāra
+زرنا zurnā | ziyarət etdik | we visited
+اشترى iştarā
+اشترت iştarat | aldı (qadın) | she bought
+اشتريت iştaraytu | aldım | I bought
+رجع racaʿa
+رجعنا racaʿnā | qayıtdıq | we came back
+الأسبوع al-usbūʿ | həftə | the week
+الماضي al-māḍī | keçən | last
+قبل qabla
+بعد baʿda
+وبعد wa-baʿda | bəs sonra | and after
+ثم thumma
+هدية hadiyya
+رسالة risāla
+متحف matḥaf
+المتحف al-matḥaf | muzey (həmin) | the museum
+مطعم maṭʿam
+المطعم al-maṭʿam | restoran (həmin) | the restaurant
+نحن naḥnu | biz | we
+قميص qamīṣ
+القميص al-qamīṣ | köynək (həmin) | the shirt
+والقميص wal-qamīṣ | köynək isə | and the shirt
+فستان fustān
+الفستان al-fustān | don (həmin) | the dress
+حذاء ḥidhāʾ
+الحذاء al-ḥidhāʾ | ayaqqabı (həmin) | the shoes
+حقيبة ḥaqība
+الحقيبة al-ḥaqība | çanta (həmin) | the bag
+لون lawn
+أبيض abyaḍ
+الأبيض al-abyaḍ | ağ (həmin) | the white one
+أسود aswad
+سوداء sawdāʾ | qara (qadın cinsi) | black (feminine)
+أحمر aḥmar
+أزرق azraq
+رخيص raxīṣ
+غال ğālin
+أكبر akbar
+أصغر aṣğar
+أجمل acmal
+أرخص arxaṣ
+أفضل afḍal
+سعر siʿr
+بطاقة biṭāqa
+بالبطاقة bil-biṭāqa | kartla | by card
+ممكن mumkin
+البائع al-bāʾiʿ | satıcı | the seller
+جدا ciddan | çox | very
+خمسون xamsūn | əlli | fifty
+دولار dūlār | dollar | dollar
+أختي uxtī | bacım | my sister
+كان kāna | idi | was
+رأس raʾs
+الرأس ar-raʾs | baş | the head
+بطن baṭn
+البطن al-baṭn | qarın | the stomach
+ظهر ẓahr
+يد yad
+مريض marīḍ
+تعبان taʿbān
+وتعبان wa-taʿbān | və yorğun | and tired
+ألم alam
+حرارة ḥarāra
+دواء dawāʾ
+الدواء ad-dawāʾ | dərman (həmin) | the medicine
+مستشفى mustaşfā
+صيدلية ṣaydaliyya
+يجب yacibu | lazımdır | it is necessary
+أن an | ki | that
+أنام anām
+سأنام sa-anām | yatacağam | I will sleep
+أسافر usāfir
+سأسافر sa-usāfir | səyahət edəcəyəm | I will travel
+سأذهب sa-adhhab | gedəcəyəm | I will go
+سأعمل sa-aʿmal | işləyəcəyəm | I will work
+سوف sawfa
+إن in | əgər | if
+شاء şāʾa | istədi | willed
+الله allāh | Allah | God
+لأن li-anna
+لأني li-annī | çünki mən | because I
+إذا idhā
+السنة as-sana | il | the year
+القادمة al-qādima | gələn | the coming
+الطب aṭ-ṭibb | tibb | medicine
+الطبيب aṭ-ṭabīb | həkim (həmin) | the doctor
+وأدرس wa-adrus | və oxuyuram | and I study
 `);
 // iki söz yan-yana = oxunuş
 window.D.serq.pairs('ar', `
@@ -212,6 +319,8 @@ window.D.serq.pairs('ar', `
 طالبة من=ṭāliba min
 من فضلك=min faḍlik
 بكم القهوة=bi-kam al-qahwa
+إن شاء=in şāʾa
+شاء الله=şāʾa allāh
 `);
 
 addStories([
