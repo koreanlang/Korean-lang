@@ -8,6 +8,7 @@ addLesson({
   title: '2. Əlifba: qalan hərflər | 2. Alphabet: the other letters',
   native: 'س ع ق',
   goal: 'Bütün hərfləri tanımaq və "bu, …-dır" demək | Know all the letters and say "this is…"',
+  letters: 'س ش ص ض ط ظ ع غ ف ق ك ل م ه',
 
   text: `
 az: Bu dərsdə qalan hərflər var. Bir neçəsi Azərbaycan dilində yoxdur:

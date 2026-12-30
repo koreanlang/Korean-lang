@@ -8,6 +8,7 @@ addLesson({
   title: '2. Əlifba: qalan hərflər | 2. Alphabet: the other letters',
   native: 'ס ע פ',
   goal: 'Bütün hərfləri tanımaq, müəyyən artikli və cinsi öyrənmək | Know all the letters, the word "the" and gender',
+  letters: 'ז ט ך ס ע פ ף צ ץ ק ר',
 
   text: `
 az: Bu dərsdə əlifbanı bitiririk. Maraqlısı odur ki, ivritdə bəzi səslərin iki hərfi var: **ת ט** = t, **כ ק** = k, **ס ש** = s, **ח כ** = x.

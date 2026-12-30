@@ -201,7 +201,9 @@
     svg.addEventListener('pointerdown', e => { if (cur >= st.length) return; e.preventDefault(); svg.setPointerCapture(e.pointerId); pts = [at(e)]; });
     svg.addEventListener('pointermove', e => { if (!pts) return; pts.push(at(e)); user.setAttribute('d', path(pts)); });
     const up = () => {
-      if (!pts) return; const u = pts; pts = null; user.setAttribute('d', ''); if (u.length < 3 || len(u) < 4) return;
+      if (!pts) return; let u = pts; pts = null; user.setAttribute('d', '');
+      if (len(st[cur]) < 6 && Math.hypot(u[0][0] - st[cur][0][0], u[0][1] - st[cur][0][1]) < 12 && len(u) < 14) { draw(cur, 0); cur++; next(); if (cur === st.length) { host.classList.add('done'); opt.onDone && opt.onDone(miss); } else opt.onStroke && opt.onStroke(cur); return; } // nöqtə: toxunmaq bəsdir
+      if (u.length < 3 || len(u) < 4) return;
       if (H.match(u, st[cur])) { draw(cur, 0); cur++; next(); if (cur === st.length) { host.classList.add('done'); opt.onDone && opt.onDone(miss); } else opt.onStroke && opt.onStroke(cur); return; }
       miss++; let why = D.t('Xəttin üstü ilə, nömrədən başlayaraq çəkin');
       if (H.match(u.slice().reverse(), st[cur])) why = D.t('İstiqamət tərsdir: nömrədən başlayın');

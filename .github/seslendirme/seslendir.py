@@ -1,7 +1,10 @@
-"""yeni.json-dakı mətnləri səsləndirir (Supertonic 2, yaponca Supertonic 3), nitq tanıma ilə yoxlayır və ses/ qovluğuna yazır."""
+"""yeni.json-dakı mətnləri səsləndirir (koreyaca, fransızca Supertonic 2; yaponca, rusca, ispanca, almanca Supertonic 3; çincə Kokoro; ərəbcə, farsca, ivritcə Piper), nitq tanıma ilə yoxlayır və ses/ qovluğuna yazır."""
 import difflib, glob, json, os, re, subprocess, sys, tempfile, unicodedata
 import numpy as np
 import sherpa_onnx as so
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import oxunus  # noqa: E402
 
 MODEL = sys.argv[1]
 st = glob.glob(MODEL + '/sherpa-onnx-supertonic-tts*/')[0]
@@ -35,8 +38,10 @@ def french():
     return fr
 
 
-def score_fr(f, want):
+def score_fr(f, want, lang='fr'):
     asr, ph = french()
+    if lang != 'fr':
+        ph = phon(lang)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ar', '16000', '-ac', '1', '-'], capture_output=True, check=True).stdout
     a, best = np.frombuffer(raw, 'f'), 0
     for n in ((1,) if len(want.split()) > 2 else (3, 1)):  # tək söz üç dəfə təkrarlananda daha dəqiq tanınır
@@ -47,6 +52,43 @@ def score_fr(f, want):
         if best >= .97:
             break
     return best
+
+
+# Rusca, ispanca, almanca: Supertonic 3 oxuyur, Parakeet v3 eşidir, eSpeak hər iki yazını səsə çevirir
+PH = {}
+
+
+def phon(lang):
+    if lang not in PH:
+        import logging
+        from phonemizer.backend import EspeakBackend
+        french()  # eSpeak kitabxanasını hazırlayır
+        es = EspeakBackend({'ru': 'ru', 'es': 'es', 'de': 'de'}[lang], language_switch='remove-flags', logger=logging.getLogger('espeak'))
+        PH[lang] = lambda t: re.sub(r'[\s‿ː-]', '', (es.phonemize([t], strip=True) or [''])[0]).translate(str.maketrans({'ɛ': 'e', 'ɔ': 'o', 'ɪ': 'i', 'ʊ': 'u', 'ɐ': 'a', 'ʌ': 'a', 'æ': 'a', 'ə': 'a'}))
+    return PH[lang]
+
+
+def chinese():
+    global zh
+    if not zh:
+        k = glob.glob(MODEL + '/kokoro-multi-lang*/')[0]
+        zh = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(num_threads=2, kokoro=so.OfflineTtsKokoroModelConfig(
+            model=k + 'model.onnx', voices=k + 'voices.bin', tokens=k + 'tokens.txt', data_dir=k + 'espeak-ng-data', lexicon=k + 'lexicon-us-en.txt,' + k + 'lexicon-zh.txt')))), \
+            so.OfflineRecognizer.from_sense_voice(model=sv + 'model.int8.onnx', tokens=sv + 'tokens.txt', language='zh', use_itn=False, num_threads=2)
+    return zh
+
+
+zh, PIPER = None, {}
+
+
+def score_zh(f, want):  # eyni səslənən ieroqliflər bir sayılır: pinyin (tonsuz) tutuşdurulur
+    from pypinyin import lazy_pinyin
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ar', '16000', '-ac', '1', '-'], capture_output=True, check=True).stdout
+    z, s = np.zeros(5000, 'f'), chinese()[1].create_stream()
+    s.accept_waveform(16000, np.concatenate([z, np.frombuffer(raw, 'f'), z]))
+    chinese()[1].decode_stream(s)
+    py = lambda t: ''.join(lazy_pinyin(re.sub(r'[^\w]', '', t)))
+    return difflib.SequenceMatcher(None, py(s.result.text), py(want)).ratio()
 
 
 # Yaponca: Supertonic 3 oxuyur, SenseVoice eşidir, hər iki yazı kanaya çevrilib tutuşdurulur
@@ -95,7 +137,7 @@ def score_ja(f, x):
 def gen(text, sid, steps, speed, lang='ko'):
     g = so.GenerationConfig()
     g.sid, g.num_steps, g.speed, g.extra = sid, steps, speed, {'lang': lang}
-    o = (japanese()[0] if lang == 'ja' else tts).generate(text, g)
+    o = (tts if lang in ('ko', 'fr') else japanese()[0]).generate(text, g)
     return np.array(o.samples, 'f'), o.sample_rate
 
 
@@ -152,14 +194,33 @@ for x in new:
     k, f, best = x['k'], f"ses/{x['f']}.mp3", 0
     assert re.fullmatch(r'[0-9a-z]+', x['f'])
     good = .999 if len(k) == 1 else .97 if len(k) < 5 else .93
-    if x.get('c') == 'fr':
-        for sid, steps, speed in TRY_FR:
-            a, sr = gen(x['s'] if re.search(r'[.?!]$', x['s']) else x['s'] + '.', sid, steps, speed, 'fr')
+    if x.get('c') in oxunus.VOICE:  # oxunuş dərsdə yazılıb, ona görə nitq tanıma ilə yoxlamağa ehtiyac yoxdur
+        c, p = x['c'], oxunus.ipa(x['c'], x['r'])
+        if p:
+            v = PIPER.get(c) or PIPER.setdefault(c, oxunus.Voice(MODEL + '/' + oxunus.VOICE[c]))
+            a, sr = v.say(p if p[-1] in '.?!' else p + '.')
+            save(a, sr, f'{tmp}/best.mp3')
+            best = 1
+    if x.get('c') == 'zh':
+        t = re.sub(r'\s', '', x['s'])
+        for sid, speed in (3, .85), (4, .85), (10, .8), (58, .85):
+            o = chinese()[0].generate(t if t[-1] in '。？！' else t + '。', sid=sid, speed=speed)
+            c = f'{tmp}/c.mp3'
+            save(np.array(o.samples, 'f'), o.sample_rate, c)
+            q = score_zh(c, x['s'])
+            if q > best:
+                best = q
+                os.replace(c, f'{tmp}/best.mp3')
+            if q >= .97:
+                break
+    if x.get('c') in ('fr', 'ru', 'es', 'de'):
+        for sid, steps, speed in TRY_FR if x['c'] == 'fr' else TRY_FR[:6]:
+            a, sr = gen(x['s'] if re.search(r'[.?!]$', x['s']) else x['s'] + '.', sid, steps, speed, x['c'])
             if (np.abs(a) > .03).sum() < 800:
                 continue
             c = f'{tmp}/c.mp3'
             save(a, sr, c)
-            q = score_fr(c, x['s'])
+            q = score_fr(c, x['s'], x['c'])
             if q > best:
                 best = q
                 os.replace(c, f'{tmp}/best.mp3')
@@ -195,7 +256,7 @@ for x in new:
             os.replace(c, f'{tmp}/best.mp3')
         if q >= good:
             break
-    if best >= (.999 if len(k) == 1 or (x.get('c') == 'ja' and len(k) == 4) else .85) and best:
+    if best >= (.999 if len(k) == 1 or (x.get('c') == 'ja' and len(k) == 4) else .7 if x.get('c') == 'zh' and len(k) < 6 else .85) and best:
         subprocess.run(['cp', f'{tmp}/best.mp3', f], check=True)
         done += 1
     else:
@@ -204,7 +265,7 @@ for x in new:
 
 names = ' '.join(sorted(n[:-4] for n in os.listdir('ses') if n.endswith('.mp3')))
 with open('ses/siyahi.js', 'w', encoding='utf-8') as o:
-    o.write('/* Hazır səslərin siyahısı. Səslər Supertonic 2 və 3 ilə yaradılıb (OpenRAIL-M). Bu faylı GitHub özü yeniləyir. */\n')
+    o.write('/* Hazır səslərin siyahısı. Səslər Supertonic 2 və 3 (OpenRAIL-M), Kokoro (Apache 2.0) və Piper ilə yaradılıb. Bu faylı GitHub özü yeniləyir. */\n')
     o.write(f"D.audio.setPack('{names}');\n")
 if skip:
     json.dump(sorted(set(skip)), open(SKIP, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

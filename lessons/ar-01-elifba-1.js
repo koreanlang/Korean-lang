@@ -8,6 +8,7 @@ addLesson({
   title: '1. Əlifba: ilk hərflər | 1. Alphabet: first letters',
   native: 'ا ب ت',
   goal: 'Sağdan sola oxumaq və ilk ərəb sözlərini tanımaq | Read from right to left and recognise your first Arabic words',
+  letters: 'ا ب ت ث ج ح خ د ذ ر ز ن و ي',
 
   text: `
 az: Ərəb yazısı **sağdan sola** gedir və hərflər bir-birinə bitişir. 28 hərf var, böyük-kiçik fərqi yoxdur.
